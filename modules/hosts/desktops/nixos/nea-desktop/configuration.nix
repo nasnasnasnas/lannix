@@ -107,6 +107,15 @@
     security.pam.services.login.enableGnomeKeyring = true;
     security.polkit.enable = true;
     hardware.i2c.enable = true;
+    # RAM RGB sits on the chipset SMBus (i2c-piix4). This board's ACPI tables
+    # claim the same 0xB00 I/O range (\GSA1.SMBI), so the kernel refuses to
+    # register the adapter and OpenRGB sees no DRAM. Windows ignores the
+    # conflict; "lax" makes Linux do the same.
+    boot.kernelParams = ["acpi_enforce_resources=lax"];
+    services.hardware.openrgb = {
+      enable = true;
+      motherboard = "amd";
+    };
     hardware.logitech.wireless = {
       enable = true;
       enableGraphical = true;
@@ -172,7 +181,7 @@
       flags = ["--print-build-logs"];
       dates = "04:00";
       randomizedDelaySec = "45min";
-      allowReboot = true;
+      allowReboot = false;
     };
     system.stateVersion = "25.05";
   };

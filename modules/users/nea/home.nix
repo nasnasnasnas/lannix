@@ -9,6 +9,8 @@ in {
     home.packages = with pkgs; [
       htop
     ];
+    # user-local binaries installed outside nix (e.g. agy, the Antigravity CLI)
+    home.sessionPath = ["$HOME/.local/bin"];
 
     programs.fish.enable = true;
     programs.git = {
