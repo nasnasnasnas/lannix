@@ -156,6 +156,7 @@ in
         unstable.jetbrains.goland
         unstable.antigravity-ide-fhs
         unstable.antigravity-hub
+        unstable.lite-xl
 
         btop
         unstable.typst
