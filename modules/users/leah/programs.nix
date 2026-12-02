@@ -149,9 +149,9 @@ in
 
         unstable.jetbrains.webstorm
         unstable.jetbrains.idea
-        unstable.jetbrains.rider
+        # unstable.jetbrains.rider
         unstable.jetbrains.rust-rover
-        unstable.jetbrains.clion
+        # unstable.jetbrains.clion
         unstable.jetbrains.phpstorm
         unstable.jetbrains.goland
         unstable.antigravity-ide-fhs
