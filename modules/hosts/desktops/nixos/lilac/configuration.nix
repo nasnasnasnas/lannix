@@ -41,7 +41,6 @@
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
 
-    boot.initrd.kernelModules = [ "amdgpu" ];
     # boot.kernelParams = [
     #   "quiet"
     #   "splash"
@@ -86,7 +85,7 @@
     # Enable the X11 windowing system.
     # services.xserver.enable = true;
     #     services.xserver.enable = true;
-    services.xserver.videoDrivers = [ "amdgpu" ];
+    services.xserver.videoDrivers = [ "modesetting" ];
 
     # Configure keymap in X11
     services.xserver.xkb = {
@@ -184,9 +183,6 @@
     security.pam.services.swaylock = { };
     programs.seahorse.enable = true;
     security.polkit.enable = true;
-
-    services.tlp.enable = false;
-    services.power-profiles-daemon.enable = true;
 
     # services.cpupower-gui.enable = true;
 

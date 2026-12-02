@@ -10,24 +10,34 @@
     {
       imports = [
         (modulesPath + "/installer/scan/not-detected.nix")
-        inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
+        inputs.nixos-hardware.nixosModules.framework-intel-core-ultra-series3
       ];
-
-      # Permit panel self-refresh for lower display power use; upstream disables
-      # it as a workaround for display hangs. Requires a rebuild and reboot.
-      hardware.amdgpu.dcDebugMask.disablePsr = false;
 
       boot.initrd.availableKernelModules = [
         "nvme"
+        "vmd"
         "xhci_pci"
         "thunderbolt"
         "usbhid"
         "usb_storage"
         "sd_mod"
       ];
-      boot.initrd.kernelModules = [ ];
-      boot.kernelModules = [ "kvm-amd" ];
+      boot.initrd.kernelModules = [ "xe" ];
+      boot.kernelModules = [ "kvm-intel" ];
       boot.extraModulePackages = [ ];
+
+      hardware.intelgpu = {
+        driver = "xe";
+      };
+
+      hardware.graphics = {
+        enable = true;
+        enable32Bit = true;
+
+        extraPackages = with pkgs; [
+          intel-media-driver
+        ];
+      };
 
       fileSystems."/" = {
         device = "/dev/disk/by-uuid/83ce626e-dae6-44a7-8599-fb3db1d1a585";
@@ -61,6 +71,8 @@
       # networking.interfaces.wlp192s0.useDHCP = lib.mkDefault true;
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-      hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+      hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+      hardware.enableRedistributableFirmware = true;
+      hardware.firmware = [ pkgs.sof-firmware ];
     };
 }

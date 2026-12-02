@@ -4,7 +4,7 @@
 
     home-manager.users.leah = {pkgs, ...}: {
       services.easyeffects = {
-        enable = true;
+        enable = false;
         preset = "framework13";
         extraPresets = {
           framework13 = builtins.fromJSON ''
