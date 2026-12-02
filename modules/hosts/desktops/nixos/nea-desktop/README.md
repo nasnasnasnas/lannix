@@ -105,6 +105,8 @@ to a `lix` store path.
   Open it with `noctalia msg panel-toggle vn1k/icons:manager`.
 - Ghostty's terminal palette follows Noctalia; its window and tabs use light UI.
 - Feishin is installed from nixpkgs-unstable.
+- Sable is installed system-wide from the pinned `sable` flake input
+  (`sable-desktop`); Element remains installed.
 - JetBrains Toolbox comes from nixpkgs-unstable; stable's 3.1.0.62320 archive
   is no longer available from JetBrains.
 - RustRover is installed system-wide from nixpkgs-unstable

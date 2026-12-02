@@ -42,6 +42,7 @@
       # Stable predates --repair; keep Vencord recovery available on the desktop.
       unstable.vesktop
       unstable.element-desktop
+      inputs.sable.packages.${pkgs.stdenv.hostPlatform.system}.sable-desktop
       unstable.telegram-desktop
       unstable.signal-desktop
       microsoft-edge
