@@ -208,6 +208,6 @@
   },
   "ghcr.io/etkecc/ketesa": {
     "tag": "latest",
-    "digest": "sha256:db8c817f015d2e63150fd13325e36b41ec4de750704e6f34a2ad6ada300cbe72"
+    "digest": "sha256:6bf76f5576c6755d6783d015789d2b0db2fce4c364c9c3cd6b397fc88bc18bb6"
   }
 }
