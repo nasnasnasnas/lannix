@@ -806,15 +806,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795998723,
-        "narHash": "sha256-+7hWonNIZq1SDbkq/ui9SPtn0RyJaR6fk89I+pGL2Sg=",
+        "lastModified": 1788968931,
+        "narHash": "sha256-ir2bZRoAIkUx27rCiSRZCtTnrXNRmQr7De6aaZfTsHM=",
         "owner": "pfassina",
         "repo": "lazyvim-nix",
-        "rev": "431f7278d2b9461cc5451b564b8d86bcf7e024b9",
+        "rev": "5927b39c7a46fd32d5c5592ecff99ca37b6d721e",
         "type": "github"
       },
       "original": {
         "owner": "pfassina",
+        "ref": "v16.0.1",
         "repo": "lazyvim-nix",
         "type": "github"
       }
