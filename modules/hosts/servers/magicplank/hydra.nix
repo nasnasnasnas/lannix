@@ -7,7 +7,7 @@
         hydraOidcClientSecret = {
           reference = "op://Secrets/Hydra OIDC/client secret";
           path = "/var/lib/hydra/secrets/puppy-id-client-secret";
-          group = "hydra";
+          # group = "hydra"; # hydra group is made by services.hydra
           mode = "0640";
         };
       };
