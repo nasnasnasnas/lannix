@@ -44,7 +44,10 @@
       services.intel-lpmd = {
         enable = true;
         configOverrides = {
-          
+          Mode = 0;
+          PerformanceDef = -1;
+          BalancedDef = 0;
+          PowersaverDef = 0;
         };
       };
 
