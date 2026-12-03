@@ -90,7 +90,7 @@ in
         unstable.kdePackages.kamoso
         cheese
         wl-clipboard
-        libreoffice-unstable
+        libreoffice
         clang
         # libreoffice-collabora
         onlyoffice-desktopeditors
