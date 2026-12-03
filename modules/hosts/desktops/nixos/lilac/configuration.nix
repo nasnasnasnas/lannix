@@ -4,7 +4,6 @@
       home-manager
       leah # (adds leah user + home manager config)
       inputs.nix-flatpak.nixosModules.nix-flatpak
-      inputs.solaar.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
       inputs.bootvine.nixosModules.default
     ];
