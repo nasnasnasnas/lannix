@@ -58,7 +58,7 @@
       unstable.kdePackages.kamoso
       cheese
       wl-clipboard
-      libreoffice-fresh
+      libreoffice-unstable
       clang
       github-desktop
       nvs

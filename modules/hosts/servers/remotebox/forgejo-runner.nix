@@ -28,8 +28,7 @@
       };
     };
 
-    services.gitea-actions-runner = {
-      package = pkgs.forgejo-runner;
+    services.forgejo-runner = {
       instances.forgejo = {
         enable = true;
         name = "forgejo-runner-remotebox";

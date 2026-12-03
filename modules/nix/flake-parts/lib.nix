@@ -46,6 +46,7 @@
             nixpkgs.config.nvidia.acceptLicense = true;
             nixpkgs.config.permittedInsecurePackages = [
               "olm-3.2.16"
+              "firefox-esr-140-bin-unwrapped-140.17.0esr" # zotero
             ];
           })
         ];

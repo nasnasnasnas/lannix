@@ -37,8 +37,7 @@
       ports = ["127.0.0.1:2376:2375"];
     };
 
-    services.gitea-actions-runner = {
-      package = pkgs.forgejo-runner;
+    services.forgejo-runner = {
       instances.forgejo = {
         enable = true;
         name = "forgejo-runner-magicplank";

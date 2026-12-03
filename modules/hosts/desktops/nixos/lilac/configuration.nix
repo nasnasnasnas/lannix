@@ -59,8 +59,6 @@
 
     services.bootvine.enable = true;
 
-    boot.initrd.systemd.enable = true;
-
     nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.default];
     boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-x86_64-v3";
 
@@ -194,7 +192,6 @@
 
     hardware.logitech.wireless = {
       enable = true;
-      enableGraphical = true;
     };
     programs.solaar = {
       enable = true;
