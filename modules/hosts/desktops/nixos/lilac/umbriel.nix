@@ -93,7 +93,6 @@
           input = {
             keyboard.numlock_toggle = true;
             touchpad = {
-              tap = true;
               disable_while_typing = true;
               natural_scroll = true;
               sensitivity = 0.3;
