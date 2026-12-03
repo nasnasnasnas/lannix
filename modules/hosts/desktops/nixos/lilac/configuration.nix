@@ -196,7 +196,10 @@
       enable = true;
       enableGraphical = true;
     };
-    services.solaar.enable = true;
+    programs.solaar = {
+      enable = true;
+      userService.enable = true;
+    };
     hardware.keyboard.qmk.enable = true;
 
     services.geoclue2 = {
