@@ -12,6 +12,11 @@
     environment.systemPackages = with pkgs; [
       # Add your system packages here
       ddcutil
+
+      # intel core ultra 3
+      unstable.turbostat
+      unstable.linuxPackages.cpupower
+      unstable.intel-gpu-tools
     ];
 
     nix.settings.trusted-users = ["leah"];

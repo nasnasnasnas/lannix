@@ -38,6 +38,7 @@
           intel-media-driver
         ];
       };
+      services.thermald.enable = true;
 
       fileSystems."/" = {
         device = "/dev/disk/by-uuid/83ce626e-dae6-44a7-8599-fb3db1d1a585";

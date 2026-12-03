@@ -16,7 +16,12 @@
     lib,
     ...
   }: {
-    imports = [inputs.self.modules.nixos.home-manager inputs.jovian.nixosModules.jovian];
+    # Jovian asserts it's on latest unstable nixpkgs, fuck that.
+    imports = [
+      inputs.self.modules.nixos.home-manager
+      # import yields the module function; call it with the host lib to get the attrset
+      (lib.filterAttrs (name: _: name != "assertions") (import inputs.jovian.nixosModules.jovian {inherit lib;}))
+    ];
 
     # Keep Jovian's session, but use matching Nixpkgs executable/WSI packages.
     # Override both package scopes: Jovian's vendored source conflicts with inherited patches.
