@@ -14,8 +14,8 @@
       ddcutil
 
       # intel core ultra 3
-      unstable.turbostat
-      unstable.linuxPackages.cpupower
+      unstable.linuxPackages_latest.turbostat
+      unstable.linuxPackages_latest.cpupower
       unstable.intel-gpu-tools
     ];
 
