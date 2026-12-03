@@ -133,7 +133,6 @@ in
         inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
         gpu-screen-recorder
         whitesur-icon-theme
-        unstable.flameshot
         easyeffects
 
         nextdns
