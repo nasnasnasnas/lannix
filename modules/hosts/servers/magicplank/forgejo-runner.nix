@@ -5,7 +5,7 @@
       secrets = {
         forgejoRunnerToken = {
           path = "/var/lib/opnix/secrets/forgejo-runner/token";
-          reference = "op://Secrets/Forgejo Runner Registration Token/password";
+          reference = "op://Secrets/magicplank Forgejo Runner Token/credential";
           mode = "0640";
         };
       };
