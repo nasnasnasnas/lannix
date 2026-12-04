@@ -24,22 +24,20 @@ in
       # (livekit.yaml has external_tls: true). The cert is provisioned by the cert-primer
       # site in the livekit caddyRaw block.
       extraPorts = [ "5349:5349" ];
-      globalConfig = ''
-        {
-            layer4 {
-                :5349 {
-                    @turns tls sni turn.matrix-rtc.szp.lol
-                    route @turns {
-                        tls
-                        proxy livekit:5349
-                    }
+      globalOptions = ''
+        layer4 {
+            :5349 {
+                @turns tls sni turn.matrix-rtc.szp.lol
+                route @turns {
+                    tls
+                    proxy livekit:5349
                 }
             }
         }
-
+      '';
+      extraSites = ''
         # Home Assistant runs off-host at 10.1.0.12:8123; reverse-proxy the public
-        # domain to it. (Domain registered in configuration.nix host.caddyDomains so
-        # DNS generation creates the home.szpunar.cloud A record.)
+        # domain to it. (Registered in configuration.nix host.caddyDomains.)
         home.szpunar.cloud {
             reverse_proxy 10.1.0.12:8123
 

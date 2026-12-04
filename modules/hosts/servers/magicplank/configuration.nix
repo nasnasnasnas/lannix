@@ -121,7 +121,7 @@
       # for attic
       networking.hosts."127.0.0.1" = [ "attic.szpunar.cloud" ];
 
-      # Host/off-host sites in services.nix caddy.globalConfig need explicit DNS registration.
+      # Host/off-host sites in services.nix caddy.extraSites need explicit DNS registration.
       host.caddyDomains = [
         "https://home.szpunar.cloud"
       ];
