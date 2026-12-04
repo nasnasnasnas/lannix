@@ -32,7 +32,7 @@
 
             # WPE WebKit sandboxes its web processes with bubblewrap, which is
             # not on PATH here, so it falls back to WebKitGTK and browsers fail.
-            ${lib.getExe' pkgs.makeWrapper "wrapProgram"} "$out/bin/tern" \
+            wrapProgram "$out/bin/tern" \
               --prefix PATH : ${lib.makeBinPath [ pkgs.bubblewrap ]}
           '';
         });
