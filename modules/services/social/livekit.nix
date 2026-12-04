@@ -59,6 +59,7 @@
       ];
       caddyRaw = ''
         ${rtcDomain} {
+            import access_log
             @auth path /sfu/get /get_token /delegate_delayed_leave /sfu_webhook /healthz
             handle @auth {
                 # Preflight: answer OPTIONS directly, WITH the CORS headers (a bare 204 would
@@ -95,6 +96,7 @@
         # Cert primer: makes Caddy obtain/manage a cert for the TURNS hostname (via DNS-01) so
         # the layer4 TLS terminator on :5349 (host caddy.globalConfig) can reuse it.
         ${turnDomain} {
+            import access_log
             tls {
                 dns cloudflare {env.CF_API_TOKEN}
                 resolvers 1.1.1.1

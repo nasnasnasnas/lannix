@@ -54,6 +54,22 @@
           ''
         ) config.server-observability.extraPrometheusScrapeTargets
       );
+      caddyAccessLogFile = config.server-observability.caddyAccessLogFile;
+      caddyAccessLogs = lib.optionalString (caddyAccessLogFile != null) ''
+        loki.source.file "caddy_access" {
+          targets = [${
+            renderAlloyAttrs {
+              __path__ = caddyAccessLogFile;
+              host = config.networking.hostName;
+              job = "caddy-access";
+            }
+          }]
+          file_match {
+            enabled = true
+          }
+          forward_to = [loki.write.default.receiver]
+        }
+      '';
       dockerLogContainers = config.server-observability.dockerLogContainers;
       dockerContainerPattern = lib.concatStringsSep "|" (map lib.escapeRegex dockerLogContainers);
       dockerLogs = lib.optionalString (dockerLogContainers != [ ]) ''
@@ -112,6 +128,11 @@
           type = lib.types.attrsOf (lib.types.attrsOf lib.types.str);
           default = { };
           description = "Static labels applied to every target in the corresponding additional scrape job.";
+        };
+        caddyAccessLogFile = lib.mkOption {
+          type = lib.types.nullOr lib.types.str;
+          default = null;
+          description = "Absolute path to Caddy's active JSON access log file, if collected.";
         };
         dockerLogContainers = lib.mkOption {
           type = lib.types.listOf lib.types.str;
@@ -220,6 +241,7 @@
             forward_to = []
           }
 
+          ${caddyAccessLogs}
           ${dockerLogs}
 
           loki.write "default" {

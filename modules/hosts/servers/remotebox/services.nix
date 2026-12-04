@@ -27,7 +27,7 @@
               NTFY_ATTACHMENT_CACHE_DIR = "/var/cache/ntfy/attachments";
               NTFY_CACHE_FILE = "/var/cache/ntfy/cache.db";
               NTFY_UPSTREAM_BASE_URL = "https://ntfy.sh";
-              NTFY_AUTH_USERS = "lavender:$$2b$$10$$N2R2AHYr0XXYNxs7.72h6O7HiniUKwTGSlHGVBL9db4jZ2nY7J2HG:admin";
+              NTFY_AUTH_USERS = "lavender:$$2b$$10$$N2R2AHYr0XXYNxs7.72h6O7HiniUKwTGSlHGVBL9db4jZ2nY7J2HG:admin,nea:$$2b$$10$$XqpuxjeIEHpIqigSdaU0o.3DlgaQWjRtj.IAan3D5JUvqU87LZdmK:admin";
               NTFY_AUTH_ACCESS = "*:*:write-only,*:public-*:read-write";
             };
           })

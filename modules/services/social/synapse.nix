@@ -37,6 +37,7 @@
       # Keep shared-secret provisioning off the public listener.
       caddyRaw = ''
         ${builtins.concatStringsSep ", " domains} {
+            import access_log
             @mas path_regexp ^/_matrix/client/[^/]+/(login|logout|refresh)(/|$)
             handle @mas {
                 reverse_proxy matrix-auth:8080
@@ -63,7 +64,7 @@
         "/run/secrets/mas-shared-secret" = masSharedSecret;
       }
       // appserviceRegistrations;
-      ports = if metricsPort != null then ["127.0.0.1:${toString metricsPort}:9000"] else [];
+      ports = if metricsPort != null then [ "127.0.0.1:${toString metricsPort}:9000" ] else [ ];
       volumes = [
         "${dataDir}:/data"
         "${homeserverConfig}:/config/homeserver.yaml:ro"

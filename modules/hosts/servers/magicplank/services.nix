@@ -40,6 +40,7 @@ in
         # domain to it. (Registered in configuration.nix host.caddyDomains.)
         home.szpunar.cloud {
             reverse_proxy 10.1.0.12:8123
+            import access_log
 
             tls {
                 dns cloudflare {env.CF_API_TOKEN}
@@ -50,6 +51,7 @@ in
         # Hydra runs on the host; localhost here would be the Caddy container.
         hydra.szpunar.cloud {
             reverse_proxy host.docker.internal:3000
+            import access_log
 
             tls {
                 dns cloudflare {env.CF_API_TOKEN}

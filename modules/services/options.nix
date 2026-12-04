@@ -305,6 +305,7 @@ in
         caddyNetworkName,
         allServices,
         caddy ? { },
+        accessLogFile ? null,
       }:
       let
         servicesWithDomains = builtins.filter (s: (s.domains or [ ]) != [ ]) allServices;
@@ -327,6 +328,7 @@ in
 
         caddyfileContent = config.flake.lib.mkCaddyfile {
           entries = caddyEntries;
+          inherit accessLogFile;
           globalOptions = caddy.globalOptions or "";
           extraSites = caddy.extraSites or "";
         };
@@ -335,7 +337,7 @@ in
         caddyServiceDef = config.flake.services.caddy (
           {
             networks = [ caddyNetworkName ];
-            inherit caddyfilePath;
+            inherit caddyfilePath accessLogFile;
           }
           // caddyFactoryArgs
         );
@@ -371,8 +373,22 @@ in
         entries,
         globalOptions ? "",
         extraSites ? "",
+        accessLogFile ? null,
       }:
       let
+        accessLogOutput =
+          if accessLogFile == null then
+            "output stderr"
+          else
+            ''
+              output file ${accessLogFile} {
+                  mode 0640
+                  roll_size 50MiB
+                  roll_interval 24h
+                  roll_keep 3
+                  roll_keep_for 72h
+              }
+            '';
         mkBlocks =
           _name: entry:
           if (entry.caddyRaw or null) != null then
@@ -384,6 +400,7 @@ in
               reverseProxy = "reverse_proxy ${entry.container_name}:${toString entry.port}";
               httpsBlock = lib.optionalString (httpsDomains != [ ]) ''
                 ${lib.concatStringsSep ", " httpsDomains} {
+                    import access_log
                     ${reverseProxy}
 
                     tls {
@@ -397,6 +414,7 @@ in
               '';
               httpBlock = lib.optionalString (httpDomains != [ ]) ''
                 ${lib.concatStringsSep ", " httpDomains} {
+                    import access_log
                     ${reverseProxy}
                 }
               '';
@@ -416,6 +434,19 @@ in
         ++ [
           "}"
           ""
+          ''
+            (access_log) {
+                log {
+                    ${accessLogOutput}
+                    format filter {
+                        wrap json
+                        request>uri regexp "^([^?]*)([?].*)?$" "$1"
+                        request>headers delete
+                        resp_headers delete
+                    }
+                }
+            }
+          ''
         ]
         ++ lib.optional (extraSites != "") extraSites
         ++ lib.attrValues (lib.mapAttrs mkBlocks entries)
@@ -571,14 +602,16 @@ in
         allProcessedServices = lib.concatMap (pp: pp.processed.services) processedProjects;
 
         # ---- host-wide aggregation (once) ----
-        caddyMetricsEnabled = config.server-observability.enable;
+        observabilityEnabled = config.server-observability.enable;
+        caddyAccessLogFile = "/var/log/caddy/access.log";
         caddyMetricsPort = "19180";
         caddyMetricsTarget = "127.0.0.1:${caddyMetricsPort}";
         caddyProject = flakeConfig.flake.lib.mkCaddyProject {
           inherit caddyNetworkName;
+          accessLogFile = if observabilityEnabled then caddyAccessLogFile else null;
           caddy =
             caddy
-            // lib.optionalAttrs caddyMetricsEnabled {
+            // lib.optionalAttrs observabilityEnabled {
               # Host Alloy scrapes a metrics-only listener, not Caddy's admin API.
               extraPorts = (caddy.extraPorts or [ ]) ++ [ "${caddyMetricsTarget}:${caddyMetricsPort}" ];
               extraSites = (caddy.extraSites or "") + ''
@@ -777,10 +810,17 @@ in
 
         host.caddyDomains = lib.concatMap (s: s.domains or [ ]) allServices;
         host.publicIPs = publicIPs;
-        server-observability = lib.mkIf caddyMetricsEnabled {
+        server-observability = lib.mkIf observabilityEnabled {
+          inherit caddyAccessLogFile;
           extraPrometheusScrapeTargets.caddy = [ caddyMetricsTarget ];
           extraPrometheusScrapeTargetLabels.caddy.instance = hostName;
         };
+        systemd.tmpfiles.rules = lib.optionals observabilityEnabled [
+          # Setgid keeps each newly rotated log readable by Alloy.
+          "d ${builtins.dirOf caddyAccessLogFile} 2750 root alloy m:3d -"
+          # Age out backups even if Caddy stops writing, but never unlink its active log.
+          "x ${caddyAccessLogFile} - - - - -"
+        ];
 
         postgres-puppy.databases = lib.unique (
           lib.concatMap (
