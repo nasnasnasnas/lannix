@@ -34,8 +34,13 @@
 
       extraPackages = with pkgs; [
         intel-media-driver
+        vpl-gpu-rt
       ];
     };
+    environment.sessionVariables = {
+      LIBVA_DRIVER_NAME = "iHD"; # Prefer the modern iHD backend
+    };
+
     services.thermald.enable = true;
     services.power-profiles-daemon.enable = true;
     services.tlp.enable = false;
