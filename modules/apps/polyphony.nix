@@ -1,14 +1,14 @@
 # Native Polyphony package for Leah's Linux profile; no Flatpak runtime required.
-# Playback requires a paid Apple Music subscription. Update both source pins
-# together, using this Polyphony revision's python3-orchestrator.json rather than
-# orchestrator's HEAD for polyphony/_orchestrator.nix.
+# Playback requires a paid Apple Music subscription. Keep the Orchestrator
+# revision in polyphony/_orchestrator.nix aligned with python3-orchestrator.json.
 { ... }: {
   perSystem = { pkgs, lib, ... }: {
     packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       polyphony =
         let
           python = pkgs.python3;
-          orchestrator = pkgs.callPackage ./polyphony/_orchestrator.nix { };
+          rev = "f9335f46148602253313f44c09dd3fcd1890fc14";
+          orchestrator = pkgs.callPackage ./polyphony/_orchestrator.nix { polyphonyRev = rev; };
           discord-rpc = python.pkgs.buildPythonPackage {
             pname = "discord-rpc";
             version = "0-unstable-43beada";
@@ -25,11 +25,11 @@
         in
         pkgs.stdenv.mkDerivation {
           pname = "polyphony";
-          version = "1-unstable-2026-11-14";
+          version = "1-unstable-2026-11-24";
           src = pkgs.fetchgit {
             url = "https://gitlab.gnome.org/jannuary/polyphony.git";
-            rev = "c703c030931ddb8c264b5d47e1430202cc1532dc";
-            hash = "sha256-BQ0EflrAXGZB8bukAVM2No3BtrZfoMxBWmUxO2B0lmg=";
+            inherit rev;
+            hash = "sha256-G83+aOGLdT5E7ZkkLJcssAnmPZ5+gICPs3YWpJJhwMg=";
           };
           # XDG_DATA_HOME is optional outside Flatpak; GLib supplies its default.
           postPatch = ''

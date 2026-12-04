@@ -13,6 +13,7 @@
   cargo,
   rustc,
   stdenv,
+  polyphonyRev,
 }:
 let
   # Both upstream native loaders support these 64-bit Linux architectures.
@@ -68,11 +69,18 @@ let
   };
 
   # Pinned Git LFS assets from Polyphony's matching Flatpak manifest.
-  assetBase = "https://gitlab.gnome.org/jannuary/polyphony/-/raw/c703c030931ddb8c264b5d47e1430202cc1532dc";
-  vendor = fetchurl {
-    url = "${assetBase}/apple-music-vendor.tar.xz";
-    hash = "sha256-+09RuOK7VZJdzIQco89Fuzd0jAtBuAzrkiP3RGUfWHg=";
+  assetBase = "https://gitlab.gnome.org/jannuary/polyphony/-/raw/${polyphonyRev}";
+  vendorAssets = {
+    x86_64-linux = {
+      url = "${assetBase}/apple-music-vendor-x86_64.tar.xz";
+      hash = "sha256-+09RuOK7VZJdzIQco89Fuzd0jAtBuAzrkiP3RGUfWHg=";
+    };
+    aarch64-linux = {
+      url = "${assetBase}/apple-music-vendor-aarch64.tar.xz";
+      hash = "sha256-1CQvHMVzSvjk35PlKJvKCqo7zSRWGzAi2J5ulbAieW4=";
+    };
   };
+  vendor = fetchurl vendorAssets.${stdenv.hostPlatform.system};
   dubDeps = fetchurl {
     url = "${assetBase}/dub-deps.tar.xz";
     hash = "sha256-EWNos0s47VPex+O8HYQmfxYjQGrj27A03DSWDmyPCUo=";
