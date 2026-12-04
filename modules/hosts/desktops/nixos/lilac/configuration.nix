@@ -4,7 +4,6 @@
       home-manager
       leah # (adds leah user + home manager config)
       inputs.nix-flatpak.nixosModules.nix-flatpak
-      inputs.solaar.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
       inputs.bootvine.nixosModules.default
     ];
@@ -59,8 +58,6 @@
     # };
 
     services.bootvine.enable = true;
-
-    boot.initrd.systemd.enable = true;
 
     nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.default];
     boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-x86_64-v3";
@@ -195,9 +192,11 @@
 
     hardware.logitech.wireless = {
       enable = true;
-      enableGraphical = true;
     };
-    services.solaar.enable = true;
+    programs.solaar = {
+      enable = true;
+      userService.enable = true;
+    };
     hardware.keyboard.qmk.enable = true;
 
     services.geoclue2 = {

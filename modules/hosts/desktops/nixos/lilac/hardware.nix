@@ -39,6 +39,17 @@
         ];
       };
       services.thermald.enable = true;
+      services.power-profiles-daemon.enable = true;
+      services.tlp.enable = false;
+      services.intel-lpmd = {
+        enable = true;
+        configOverrides = {
+          Mode = 0;
+          PerformanceDef = -1;
+          BalancedDef = 0;
+          PowersaverDef = 0;
+        };
+      };
 
       fileSystems."/" = {
         device = "/dev/disk/by-uuid/83ce626e-dae6-44a7-8599-fb3db1d1a585";

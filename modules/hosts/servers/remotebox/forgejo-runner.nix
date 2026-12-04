@@ -28,12 +28,11 @@
       };
     };
 
-    services.gitea-actions-runner = {
-      package = pkgs.forgejo-runner;
+    services.forgejo-runner = {
       instances.forgejo = {
         enable = true;
-        name = "forgejo-runner-remotebox";
-        tokenFile = "/var/lib/opnix/secrets/forgejo-runner/token-env";
+        settings.server.connections.default.uuid = "7b8262bf-c031-41a9-bdd0-ce7b80292851";
+        secrets.server.connections.default.token_url = "/var/lib/opnix/secrets/forgejo-runner/token";
         url = "https://git.szpunar.cloud/";
         labels = [
           "remotebox-native:host"

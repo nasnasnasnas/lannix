@@ -90,7 +90,8 @@ in
         unstable.kdePackages.kamoso
         cheese
         wl-clipboard
-        libreoffice-fresh
+        libreoffice
+        clang
         # libreoffice-collabora
         onlyoffice-desktopeditors
         rustup
@@ -132,7 +133,6 @@ in
         inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
         gpu-screen-recorder
         whitesur-icon-theme
-        unstable.flameshot
         easyeffects
 
         nextdns
