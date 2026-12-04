@@ -302,12 +302,11 @@ in
     # host and returns the caddy service def plus the external proxy network definition.
     mkCaddyProject =
       {
-        hostName,
+        caddyNetworkName,
         allServices,
         caddy ? { },
       }:
       let
-        caddyNetworkName = "${hostName}-caddy-network";
         servicesWithDomains = builtins.filter (s: (s.domains or [ ]) != [ ]) allServices;
         caddyEntries = builtins.listToAttrs (
           map (s: {
@@ -403,7 +402,15 @@ in
             httpsBlock + httpBlock;
       in
       lib.concatStringsSep "\n" (
-        lib.optional (globalConfig != "") globalConfig ++ lib.attrValues (lib.mapAttrs mkBlocks entries)
+        [
+          ''
+            metrics {
+              per_host
+            }
+          ''
+        ]
+        ++ lib.optional (globalConfig != "") globalConfig
+        ++ lib.attrValues (lib.mapAttrs mkBlocks entries)
       );
 
     # Factory that returns a NixOS module setting host.caddyDomains and
@@ -442,6 +449,7 @@ in
         publicIPs ? [ ],
         caddy ? { },
         caddyExtraBackends ? [ ],
+        caddyNetworkIPv6 ? false,
       }:
       {
         config,
@@ -450,7 +458,8 @@ in
       }:
       let
         hostName = config.networking.hostName;
-        caddyNetworkName = "${hostName}-caddy-network";
+        # Docker cannot enable IPv6 on the existing bridge in place.
+        caddyNetworkName = "${hostName}-caddy-network${lib.optionalString caddyNetworkIPv6 "-v6"}";
         allProjects = lib.mapAttrsToList (projectKey: p: p // { inherit projectKey; }) projects;
         allServices = lib.concatMap (p: p.services) allProjects;
         allContainerNames = map (s: s.container_name) allServices;
@@ -555,7 +564,7 @@ in
 
         # ---- host-wide aggregation (once) ----
         caddyProject = flakeConfig.flake.lib.mkCaddyProject {
-          inherit hostName caddy;
+          inherit caddyNetworkName caddy;
           allServices = allProcessedServices;
         };
         allSecretAttrs = flakeConfig.flake.lib.mkServiceSecretRegistrations (
@@ -580,11 +589,12 @@ in
                   n:
                   let
                     name = lib.escapeShellArg n;
+                    ipv6Flag = lib.optionalString (caddyNetworkIPv6 && n == caddyNetworkName) "--ipv6 ";
                   in
                   ''
                     if ! ${pkgs.docker}/bin/docker network inspect ${name} >/dev/null 2>&1; then
                       if ${pkgs.docker}/bin/docker network inspect ${name} 2>&1 | ${pkgs.gnugrep}/bin/grep -q 'network ${name} not found'; then
-                        ${pkgs.docker}/bin/docker network create ${name}
+                        ${pkgs.docker}/bin/docker network create ${ipv6Flag}${name}
                       else
                         echo "docker network inspect ${name} failed unexpectedly" >&2
                         exit 1

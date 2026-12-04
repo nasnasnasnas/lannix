@@ -22,6 +22,12 @@
             build-system = [ python.pkgs.setuptools ];
             pythonImportsCheck = [ "discordrpc" ];
           };
+          pythonEnv = python.withPackages (ps: [
+            ps.pygobject3
+            ps.pylast
+            discord-rpc
+            orchestrator
+          ]);
         in
         pkgs.stdenv.mkDerivation {
           pname = "polyphony";
@@ -31,8 +37,11 @@
             inherit rev;
             hash = "sha256-G83+aOGLdT5E7ZkkLJcssAnmPZ5+gICPs3YWpJJhwMg=";
           };
-          # XDG_DATA_HOME is optional outside Flatpak; GLib supplies its default.
           postPatch = ''
+            # Meson can pick its own Python, which lacks the app's modules.
+            substituteInPlace src/polyphony.in \
+              --replace-fail '#!@PYTHON@' '#!${pythonEnv}/bin/python3'
+            # XDG_DATA_HOME is optional outside Flatpak; GLib supplies its default.
             substituteInPlace src/main.py \
               --replace-fail "Path(os.getenv('XDG_DATA_HOME'))" \
                 "Path(GLib.get_user_data_dir())"
@@ -64,12 +73,7 @@
             gst_all_1.gst-plugins-good
             gst_all_1.gst-plugins-bad
             gst_all_1.gst-libav
-            (python.withPackages (ps: [
-              ps.pygobject3
-              ps.pylast
-              discord-rpc
-              orchestrator
-            ]))
+            pythonEnv
           ];
           preFixup = ''
             gappsWrapperArgs+=(

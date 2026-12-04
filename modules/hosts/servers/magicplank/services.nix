@@ -15,6 +15,7 @@ in
 {
   flake.modules.nixos.magicplank = inputs.self.lib.mkHostServices {
     publicIPs = [ "107.219.61.126" ];
+    caddyNetworkIPv6 = true;
     caddyExtraBackends = [ "auth-service" ];
     # Synapse and its RTC application service live in separate Compose projects.
     externalNetworks = [ "matrix-rtc-net" ];
