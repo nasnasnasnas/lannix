@@ -7,7 +7,7 @@
       polyphony =
         let
           python = pkgs.python3;
-          rev = "f9335f46148602253313f44c09dd3fcd1890fc14";
+          rev = "108d4e5eb40fb7de6c682a519f80d6187e49a30f";
           orchestrator = pkgs.callPackage ./polyphony/_orchestrator.nix { polyphonyRev = rev; };
           discord-rpc = python.pkgs.buildPythonPackage {
             pname = "discord-rpc";
@@ -31,11 +31,11 @@
         in
         pkgs.stdenv.mkDerivation {
           pname = "polyphony";
-          version = "1-unstable-2026-11-24";
+          version = "2";
           src = pkgs.fetchgit {
             url = "https://gitlab.gnome.org/jannuary/polyphony.git";
             inherit rev;
-            hash = "sha256-G83+aOGLdT5E7ZkkLJcssAnmPZ5+gICPs3YWpJJhwMg=";
+            hash = "sha256-GLibgOJub0P2OIA/2DD8pdjnq+iEl9qhOqH8f0AcM4g=";
           };
           postPatch = ''
             # Meson can pick its own Python, which lacks the app's modules.
@@ -73,12 +73,17 @@
             gst_all_1.gst-plugins-good
             gst_all_1.gst-plugins-bad
             gst_all_1.gst-libav
+            # gtk4paintablesink for motion artwork; only that crate is needed.
+            (gst_all_1.gst-plugins-rs.override { plugins = [ "gtk4" ]; })
             pythonEnv
           ];
           preFixup = ''
             gappsWrapperArgs+=(
               --set POLYPHONY_ORCHESTRATOR_ASSETS "${orchestrator}/share/orchestrator"
             )
+            # Python otherwise recompiles every module on each start.
+            ${pythonEnv.interpreter} -m compileall -q --invalidation-mode unchecked-hash \
+              "$out/share/polyphony/polyphony"
           '';
 
           meta = {
