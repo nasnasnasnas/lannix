@@ -19,10 +19,8 @@
       server-observability = {
         enable = true;
         extraPrometheusScrapeTargets = {
-          caddy = [ "127.0.0.1:19180" ];
           synapse = [ "127.0.0.1:19000/_synapse/metrics" ];
         };
-        extraPrometheusScrapeTargetLabels.caddy.instance = "magicplank";
       };
 
       systemd.tmpfiles.rules = [

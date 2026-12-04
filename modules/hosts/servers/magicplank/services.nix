@@ -23,10 +23,7 @@ in
       # Expose TURNS and terminate its TLS at layer4, proxying plain to livekit:5349
       # (livekit.yaml has external_tls: true). The cert is provisioned by the cert-primer
       # site in the livekit caddyRaw block.
-      extraPorts = [
-        "5349:5349"
-        "127.0.0.1:19180:19180" # Alloy; keep the admin API unpublished.
-      ];
+      extraPorts = [ "5349:5349" ];
       globalOptions = ''
         layer4 {
             :5349 {
@@ -39,10 +36,6 @@ in
         }
       '';
       extraSites = ''
-        http://:19180 {
-            metrics /metrics
-        }
-
         # Home Assistant runs off-host at 10.1.0.12:8123; reverse-proxy the public
         # domain to it. (Registered in configuration.nix host.caddyDomains.)
         home.szpunar.cloud {

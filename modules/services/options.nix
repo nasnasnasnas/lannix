@@ -571,8 +571,23 @@ in
         allProcessedServices = lib.concatMap (pp: pp.processed.services) processedProjects;
 
         # ---- host-wide aggregation (once) ----
+        caddyMetricsEnabled = config.server-observability.enable;
+        caddyMetricsPort = "19180";
+        caddyMetricsTarget = "127.0.0.1:${caddyMetricsPort}";
         caddyProject = flakeConfig.flake.lib.mkCaddyProject {
-          inherit caddyNetworkName caddy;
+          inherit caddyNetworkName;
+          caddy =
+            caddy
+            // lib.optionalAttrs caddyMetricsEnabled {
+              # Host Alloy scrapes a metrics-only listener, not Caddy's admin API.
+              extraPorts = (caddy.extraPorts or [ ]) ++ [ "${caddyMetricsTarget}:${caddyMetricsPort}" ];
+              extraSites = (caddy.extraSites or "") + ''
+
+                http://:${caddyMetricsPort} {
+                    metrics /metrics
+                }
+              '';
+            };
           allServices = allProcessedServices;
         };
         allSecretAttrs = flakeConfig.flake.lib.mkServiceSecretRegistrations (
@@ -762,6 +777,11 @@ in
 
         host.caddyDomains = lib.concatMap (s: s.domains or [ ]) allServices;
         host.publicIPs = publicIPs;
+        server-observability = lib.mkIf caddyMetricsEnabled {
+          extraPrometheusScrapeTargets.caddy = [ caddyMetricsTarget ];
+          extraPrometheusScrapeTargetLabels.caddy.instance = hostName;
+        };
+
         postgres-puppy.databases = lib.unique (
           lib.concatMap (
             s: if s.postgres or false then [ s.postgresEnv.overrideDatabase or s.container_name ] else [ ]
