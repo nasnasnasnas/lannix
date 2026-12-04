@@ -445,6 +445,7 @@ in
                         resp_headers delete
                     }
                 }
+                log_append <user_agent {http.request.header.User-Agent}
             }
           ''
         ]
