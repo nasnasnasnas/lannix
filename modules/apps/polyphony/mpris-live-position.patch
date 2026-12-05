@@ -1,0 +1,57 @@
+diff --git a/src/playback/playback_backend.py b/src/playback/playback_backend.py
+--- a/src/playback/playback_backend.py
++++ b/src/playback/playback_backend.py
+@@ -125,13 +125,20 @@ class PlaybackBackend:
+         return codec
+ 
++    def query_position_ns(self) -> int | None:
++        """Read the pipeline clock when this stream has a position."""
++        if self._closed or not self._poll_position:
++            return None
++        success, position = self.pipeline.query_position(Gst.Format.TIME)
++        return position if success and position >= 0 else None
++
+     def _start_position_poll(self):
+         def poll():
+             if self._closed:
+                 return GLib.SOURCE_REMOVE
+-            if self._poll_position:
+-                success, pos = self.pipeline.query_position(Gst.Format.TIME)
+-                if success and self._position_callback:
+-                    self._position_callback(pos)
++            if self._position_callback:
++                position = self.query_position_ns()
++                if position is not None:
++                    self._position_callback(position)
+             return GLib.SOURCE_CONTINUE
+ 
+         self._position_source = GLib.timeout_add(500, poll)
+diff --git a/src/playback/player.py b/src/playback/player.py
+--- a/src/playback/player.py
++++ b/src/playback/player.py
+@@ -261,6 +261,13 @@ class Player(GObject.GObject):
+     def _on_backend_codec(self, codec_label: str) -> None:
+         self.codec_label = codec_label or ""
+ 
++    def playback_position_us(self) -> int:
++        """Use a fresh sample for external readers, independent of UI polling."""
++        position = self.backend.query_position_ns()
++        if position is None:
++            return self.timestamp_milli * Gst.MSECOND // Gst.USECOND
++        return position // Gst.USECOND
++
+     def _on_backend_position(self, position: int) -> None:
+         # GStreamer positions are in nanoseconds
+         self.timestamp_milli = position // Gst.MSECOND
+diff --git a/src/playback/mpris.py b/src/playback/mpris.py
+--- a/src/playback/mpris.py
++++ b/src/playback/mpris.py
+@@ -277,7 +277,7 @@ class MPRIS(Server):
+         elif property_name == "Volume":
+             return GLib.Variant("d", self.player.volume_linear)
+         elif property_name == "Position":
+-            return GLib.Variant("x", self.player.timestamp_milli * MICROSECOND)
++            return GLib.Variant("x", self.player.playback_position_us())
+ 
+     def GetAll(self, interface):
+         ret = {}
