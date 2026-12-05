@@ -20,10 +20,10 @@
 
       # Sunbird's runtime loader for x86-64 Linux. Upstream only publishes
       # CRC-32s in version.json, so this SHA-256 was taken from the same file
-      # (CRC 2948595208 matches version.json for 2026.12.03.1301-45b555e).
+      # (CRC 3987481335 matches version.json for 2026.12.04.2002-49ae9ed).
       sunbirdLoader = pkgs.fetchurl {
         url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so";
-        hash = "sha256-KWJ2Vrw8wLy3UDr9zCRxgvaT0qgY9XRvfxLQHUipevQ=";
+        hash = "sha256-QCCnnICezAJvqhYnePQAVzV3ejwpVBQAwBF2z6Up7Ls=";
       };
 
       extracted = pkgs.appimageTools.extract {
