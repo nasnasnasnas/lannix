@@ -16,7 +16,31 @@
       unstable.linuxPackages_latest.turbostat
       unstable.linuxPackages_latest.cpupower
       unstable.intel-gpu-tools
+
+      # COSMIC used to install these. Still used here, so they are explicit now.
+      playerctl # niri.kdl XF86AudioPlay/Next/Prev
+      alsa-utils # alsamixer
+      xdg-user-dirs # xdg-user-dirs-update, xdg-user-dir
+      glib # gsettings/gio, called by Noctalia at runtime
+      adwaita-icon-theme # fallback cursor theme above; greeter runs outside the user profile
     ];
+
+    # COSMIC used to switch these on too. All of them are still consumed by
+    # Umbriel/Noctalia, so make them explicit instead of a side effect of a
+    # desktop environment we no longer run.
+    services.upower.enable = true; # Noctalia battery widget
+    hardware.bluetooth.enable = true; # librepods (AirPods Max)
+    services.geoclue2.enable = true; # submitData below is inert without it
+    services.avahi.enable = true; # CUPS mDNS printer discovery
+    xdg.sounds.enable = true; # Noctalia notification sounds
+    services.orca.enable = true; # Super+Alt+S bind; also pulls at-spi2-core
+    # QT_QPA_PLATFORMTHEME below names qt5ct; without this the plugin is absent.
+    qt = {
+      enable = true;
+      platformTheme = "qt5ct";
+    };
+    # COSMIC supplied the "Cosmic" fallback cursor theme; use the GTK default.
+    xdg.icons.fallbackCursorThemes = [ "Adwaita" ];
 
     # Tern installs its ABKit WPE WebKit engine under ~/.local/share/tern/abkit,
     # outside any Nix store path, so its ABHost/ABWebProcess helpers keep the
