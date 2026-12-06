@@ -13,7 +13,7 @@
   },
   "dock.mau.dev/mautrix/signal": {
     "tag": "latest",
-    "digest": "sha256:e044a477531da4bf07162275e0d40fa5a80f2955fe3838f2b2630b1757de674e"
+    "digest": "sha256:cce550bb3d7872b5e87f0f72fd2d2bb3a576ec639680b5cc7ef97de1d969d31a"
   },
   "dock.mau.dev/mautrix/telegram": {
     "tag": "latest",
