@@ -151,7 +151,7 @@
   },
   "registry.activitypub.software/transfem-org/sharkey": {
     "tag": "latest",
-    "digest": "sha256:5bb3c083c657b7568db6f1a439fcd71e789260fbffde06f29e0327fe1dd6b933"
+    "digest": "sha256:25afd91e5fe816c76405410e768556fa3762f95c28135b6c3c6ed4ce0a3e94c2"
   },
   "victoriametrics/victoria-logs": {
     "tag": "latest",
