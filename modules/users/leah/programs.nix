@@ -178,7 +178,7 @@ in
 
         unstable.signal-desktop
 
-        inputs.sable.packages.${pkgs.stdenv.hostPlatform.system}.sable-desktop
+        inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.sable
       ];
 
       programs.zsh.enable = true;
