@@ -179,14 +179,14 @@
     # use gnome keyring
     services.gnome.gnome-keyring.enable = true;
     security.pam.services = {
-      greetd = {
-        enableGnomeKeyring = true;
-        fprintAuth = false;
-      };
-      greetd-password = {
-        enableGnomeKeyring = true;
-        fprintAuth = false;
-      };
+      # nixpkgs 26.11 builds /etc/pam.d/greetd as `auth substack login`, so the
+      # greetd service has no auth rules of its own and its fprintAuth option is
+      # inert. login takes fprintAuth from services.fprintd.enablePam (true), so
+      # pam_fprintd sits `sufficient` ahead of pam_unix: greetd waits on the
+      # reader instead of taking the typed password, and pam_gnome_keyring never
+      # gets it, leaving the login keyring locked. Same workaround nixpkgs uses
+      # for GDM. swaylock keeps fingerprint auth.
+      login.fprintAuth = false;
       login.enableGnomeKeyring = true;
       sddm.enableGnomeKeyring = true;
     };
