@@ -189,8 +189,11 @@ to a `lix` store path.
   to load Leah's configured Fish/Starship environment. Keep this workaround:
   the default tab shell did not load that environment, and passing Fish as
   an explicit launch command changes Tern's close-confirmation behavior.
-  `lilac` no longer enables nix-ld: the package patches Tern's ELF interpreter
-  and runtime library paths directly.
+  Tern's packaged ELF interpreter covers Tern itself; the ABKit engine it
+  downloads at runtime (`~/.local/share/tern/abkit`) does not, so `lilac`
+  enables `programs.nix-ld` for those generic `/lib64` helpers (`ABHost`,
+  `ABWebProcess`, `ABNetworkProcess`, which need `libstdc++`). Without it the
+  stub interpreter refuses them and every page's web process dies.
   Leah's Linux Fish initialization recovers a missing `NIRI_SOCKET` from the
   systemd user environment when its socket exists. Tern's daemon has the
   variable, but its new shells omit it; changing `tern-remote` ordering does

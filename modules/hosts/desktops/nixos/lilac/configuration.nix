@@ -18,6 +18,12 @@
       unstable.intel-gpu-tools
     ];
 
+    # Tern installs its ABKit WPE WebKit engine under ~/.local/share/tern/abkit,
+    # outside any Nix store path, so its ABHost/ABWebProcess helpers keep the
+    # generic /lib64 interpreter and need libstdc++ from the host. Without nix-ld
+    # the stub interpreter refuses them and every page's web process dies.
+    programs.nix-ld.enable = true;
+
     nix.settings.trusted-users = ["leah"];
 
     users.users.root.openssh.authorizedKeys.keys = [
