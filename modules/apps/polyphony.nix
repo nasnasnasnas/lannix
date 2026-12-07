@@ -37,7 +37,10 @@
             inherit rev;
             hash = "sha256-GLibgOJub0P2OIA/2DD8pdjnq+iEl9qhOqH8f0AcM4g=";
           };
-          patches = [ ./polyphony/mpris-live-position.patch ];
+          patches = [
+            ./polyphony/mpris-live-position.patch
+            ./polyphony/queue-row-batches.patch
+          ];
           postPatch = ''
             # Meson can pick its own Python, which lacks the app's modules.
             substituteInPlace src/polyphony.in \
