@@ -133,6 +133,22 @@
           })
         ];
       };
+      
+      shelter = {
+        services = with inputs.self.services; [
+          (shelter {
+            domains = ["https://shelter.webscale.now"];
+            envSecrets.GITHUB_CLIENT_SECRET = "op://Secrets/Shelter Production Secrets/credential";
+            environment = {
+              SHELTER_ORIGIN = "https://shelter.webscale.now";
+              GITHUB_CLIENT_ID = "Ov23liwNN2lagFDFP5EJ";
+              SHELTER_ADMIN_GITHUB_LOGINS = "nealol,lavender-sys";
+              SHELTER_CACHE_MIB = "256";
+              SHELTER_CLONE_CACHE_MIB = "128";
+            };
+          })
+        ];
+      };
 
       mollysocket = {
         services = with inputs.self.services; [

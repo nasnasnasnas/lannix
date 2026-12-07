@@ -2,8 +2,7 @@
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { EventEmitter, on } from 'node:events';
-import { createReadStream } from 'node:fs';
-import { copyFile, mkdir, mkdtemp, rename, rm } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, open, rename, rm } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { backup, DatabaseSync } from 'node:sqlite';
@@ -133,31 +132,40 @@ async function download(profile, directory, signal) {
     const page = (method, params) => send(method, params, sessionId);
     const release = await latestRelease(send, events, page);
     console.error(`Downloading ${release.name}…`);
-    await send('Browser.setDownloadBehavior', { behavior: 'allowAndName', downloadPath: directory, eventsEnabled: true });
-    await page('Network.enable');
-    const progress = events();
+
+    // Fetch with Helium's session without navigating to the attachment.
+    const { frameTree } = await page('Page.getFrameTree');
+    const { resource } = await page('Network.loadNetworkResource', {
+      frameId: frameTree.frame.id,
+      url: release.url,
+      options: { disableCache: true, includeCredentials: true },
+    });
+    const { stream, netErrorName, httpStatusCode } = resource;
+    if (!resource.success || !stream) {
+      const detail = netErrorName || (httpStatusCode && `HTTP ${httpStatusCode}`);
+      throw new Error(`Stencil did not return an archive download${detail ? ` (${detail})` : ''}`);
+    }
+
+    const path = join(directory, release.name);
+    const output = await open(path, 'wx');
+    const hash = createHash('sha256');
     try {
-      const { frameId, isDownload, errorText } = await page('Page.navigate', { url: release.url });
-      let status;
-      if (!isDownload && !errorText) {
-        for await (const [{ method, params }] of progress) {
-          if (method === 'Network.responseReceived' && params.frameId === frameId && params.type === 'Document') {
-            status = params.response.status;
-            break;
-          }
+      for (;;) {
+        const { data, base64Encoded, eof } = await page('IO.read', { handle: stream, size: 1024 * 1024 });
+        if (data) {
+          const bytes = Buffer.from(data, base64Encoded ? 'base64' : 'utf8');
+          await output.writeFile(bytes);
+          hash.update(bytes);
         }
-      }
-      if (!isDownload) throw new Error(`Stencil did not return an archive download${errorText || status ? ` (${errorText || `HTTP ${status}`})` : ''}`);
-      let guid;
-      for await (const [{ method, params }] of progress) {
-        if (method === 'Browser.downloadWillBegin' && params.frameId === frameId) guid = params.guid;
-        if (method !== 'Browser.downloadProgress' || !guid || params.guid !== guid) continue;
-        if (params.state === 'canceled') throw new Error('Helium could not finish downloading the archive');
-        if (params.state === 'completed') return { ...release, path: join(directory, guid) };
+        if (eof) break;
       }
     } finally {
-      await progress.return();
+      await output.close();
     }
+    await page('IO.close', { handle: stream });
+    const digest = hash.digest();
+    if (digest.toString('hex') !== release.sha256) throw new Error('Downloaded archive does not match Stencil’s SHA-256');
+    return { version: release.version, name: release.name, path, hash: `sha256-${digest.toString('base64')}` };
   });
 }
 
@@ -179,13 +187,9 @@ async function main() {
     profile = await mkdtemp(join(tmpdir(), 'tern-helium-'));
     await snapshotSession(profile);
     const archive = await download(profile, temporary, signal);
-    const hash = createHash('sha256');
-    for await (const chunk of createReadStream(archive.path, { signal })) hash.update(chunk);
-    const digest = hash.digest();
-    if (digest.toString('hex') !== archive.sha256) throw new Error('Downloaded archive does not match Stencil’s SHA-256');
     const path = join(directory, archive.name);
     await rename(archive.path, path);
-    console.log(JSON.stringify({ version: archive.version, path, hash: `sha256-${digest.toString('base64')}` }));
+    console.log(JSON.stringify({ version: archive.version, path, hash: archive.hash }));
   } finally {
     const cleanup = [rm(temporary, { recursive: true, force: true })];
     if (profile) cleanup.push(rm(profile, { recursive: true, force: true }));

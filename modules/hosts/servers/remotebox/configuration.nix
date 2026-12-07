@@ -99,6 +99,11 @@
     programs.nix-ld = {
       enable = true;
     };
+    
+    systemd.tmpfiles.rules = [
+      "d /srv/shelter 0755 1000 100 -"
+      "d /home/magicbox/data/shelter 0750 1000 100 -"
+    ];
 
     # modules.fd.enable = true; # Enable fd file search
 
