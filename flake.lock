@@ -676,11 +676,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1796618905,
-        "narHash": "sha256-cXIUqsBm7ebIoMGfsKA3qfu0SJQqJ6005yHYG1S9Zsw=",
+        "lastModified": 1796644182,
+        "narHash": "sha256-IicRswtls4w4dqyVnbpUNA+g82UkKs8QeyJ89PpBDYY=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "8144a864f221492df8b4374920aa68ec62a36eab",
+        "rev": "261e280597c5309b066116bae0d1e3b32a72a46f",
         "type": "github"
       },
       "original": {
@@ -692,11 +692,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1796621945,
-        "narHash": "sha256-UGJ20JH3eV3CuXZAsfSAJfvRXBBOy4+/lplgY/LvIQ4=",
+        "lastModified": 1796637641,
+        "narHash": "sha256-ALLDiHh5rOmcabVBQ5pX3H6z0jMmyocbHQjwnTjiMo8=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "74674dd89c42f60d4b8a61e9e9d1db29e7e4139b",
+        "rev": "b2dc787dad4d4d2ae65d64bd1bec5c6c78f1427a",
         "type": "github"
       },
       "original": {
@@ -805,11 +805,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1796604418,
-        "narHash": "sha256-1zBbc8D1ZU+CZdwH2yO8e3rYrkAj2EnI3JDThr9qYpU=",
+        "lastModified": 1796632994,
+        "narHash": "sha256-QD2pliGxqkxR3tnsKUY8uxaz2tU99DJZ9oBnXbijzFw=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "3d1aa2959243879016500dbbb65276a96a1f0155",
+        "rev": "461dff56ddbc1b0bce660a80638014beabf05722",
         "type": "github"
       },
       "original": {
@@ -887,11 +887,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796513996,
-        "narHash": "sha256-CQL+HmYcifw3fJevF5RblzisI2PtHKJ1e7bgZ3/G6Xo=",
+        "lastModified": 1796600980,
+        "narHash": "sha256-4lev5bEMuB6PAaqtaFmd+ix8qGxlD9joVgwLmB7IgVk=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "478b9f7d63f69c4db8a502626db02bd6c457cfbc",
+        "rev": "862213d0afe9cf678ab7d0c622067ee869e3b353",
         "type": "github"
       },
       "original": {
@@ -1095,11 +1095,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1796622165,
-        "narHash": "sha256-oQv4/ibBiWG/rgWQGmWxL43Ogj3rx8oGnUgxMIm2kyI=",
+        "lastModified": 1796644096,
+        "narHash": "sha256-Ic/OBUeW2vSc/v2axdxEKg2CzATVR4SvqOoiUU7M4PA=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "08f5c4f16de47c564094ead8acae63bc1ec9433e",
+        "rev": "4c890ad77977cc4a2d62cb11e0dc237b09fa4e61",
         "type": "github"
       },
       "original": {
@@ -1143,11 +1143,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796497244,
-        "narHash": "sha256-GaA1T3133ba67LHkcnSEELOVLJjlrnKm3ZtBelxnkEw=",
+        "lastModified": 1796525482,
+        "narHash": "sha256-tBU01U4strQiZdyREKbHyNpVVuzfDZ3+eaUkja+A3mI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d9de78928f73d383d88bf4a88ed919277fad33fb",
+        "rev": "e155c0251757310b6e327168e99feb40543989e1",
         "type": "github"
       },
       "original": {
@@ -1298,11 +1298,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796621604,
-        "narHash": "sha256-hh4XprSO9s9y7TZNAssz6pE23bFa6bHqOZbDEnJCFQU=",
+        "lastModified": 1796642674,
+        "narHash": "sha256-D+0WXhT9hgN8JUjhPphDzbjz8FX+PcLj723U/U/TFsI=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "72d16a4da381d0a95df762298decd38a9cb060c1",
+        "rev": "4352e2606f455eb6333acd3851415a68184cb7f2",
         "type": "github"
       },
       "original": {
@@ -1460,10 +1460,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796560543,
-        "narHash": "sha256-MIyi+2MhG2Xt3h9gSKfj1mCFJSOBQbMcdReUTtnqLUw=",
+        "lastModified": 1796626031,
+        "narHash": "sha256-gGoPQJU2YaCVA+2f1mOLbV+nym5FNAABjGpnBxe/6FM=",
+        "rev": "d6a8da77b86688349013096a548314d7f2e351e7",
         "type": "tarball",
-        "url": "https://git.sable.moe/SableClient/sable-next/archive/main.tar.gz"
+        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/d6a8da77b86688349013096a548314d7f2e351e7.tar.gz?rev=d6a8da77b86688349013096a548314d7f2e351e7"
       },
       "original": {
         "type": "tarball",
