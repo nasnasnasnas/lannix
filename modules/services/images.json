@@ -204,11 +204,14 @@
   },
   "oci.element.io/element-admin": {
     "tag": "latest",
-    "digest": "sha256:76b1273e2e321f733acff62d3126ce514498c47c768acace7f0949f89dccb032"
+    "digest": "sha256:7c28db576c6182e75a92eee96c74727793a97f2e24647380127d2f3e699e50ab"
   },
   "ghcr.io/etkecc/ketesa": {
     "tag": "latest",
     "digest": "sha256:6bf76f5576c6755d6783d015789d2b0db2fce4c364c9c3cd6b397fc88bc18bb6"
   },
-  "alpine": { "tag": "3", "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc" }
+  "alpine": {
+    "tag": "3",
+    "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
 }
