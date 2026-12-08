@@ -9,31 +9,46 @@
       ...
     }:
     let
-      # Discord Phoenix alpha build (X-AppImage-Version) from sunbird.tools'
-      # mirror. The site publishes the SHA-256; compare it when bumping.
-      version = "0.1.0.2383";
+      # Sunbird's supported Discord Phoenix development build, pinned in
+      # assets.sunbird.tools/discord.json to Discord's own package host.
+      # Compare the SHA-256 there when bumping. Discord stopped shipping
+      # AppImages: "full.distro" is a brotli-compressed tar of the unpacked
+      # client (bin/discord-phoenix, RUNPATH $ORIGIN/../lib/discord-phoenix).
+      version = "0.1.0.2498";
 
       phoenix = pkgs.fetchurl {
-        url = "https://dl.redeem.saarland/desktop/gef01fa9/linux-x64.AppImage";
-        hash = "sha256-fnaAoyiDIgMgkk+hsIZiS0HeIwP44hjSH4ZyP8kW01k=";
+        url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro";
+        hash = "sha256-HBLOjhvHxbapC8wt4s+F9R3gOUfHZTjxF+Q3zo+lI9c=";
       };
 
       # Sunbird's runtime loader for x86-64 Linux. Upstream only publishes
       # CRC-32s in version.json, so this SHA-256 was taken from the same file
-      # (CRC 3987481335 matches version.json for 2026.12.04.2002-49ae9ed).
+      # (CRC 256728859 matches version.json for 2026.12.08.1245-89e405e2b).
       sunbirdLoader = pkgs.fetchurl {
         url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so";
-        hash = "sha256-QCCnnICezAJvqhYnePQAVzV3ejwpVBQAwBF2z6Up7Ls=";
+        hash = "sha256-oATc3veZGv+tT30+uqU2FXZuZ3Tm5eCVXvt7J48EuLA=";
       };
 
-      extracted = pkgs.appimageTools.extract {
-        pname = "discord-phoenix";
-        inherit version;
-        src = phoenix;
-      };
+      # appimageTools' wrapper execs $contents/AppRun, which the distro tar
+      # no longer ships, so unpack it (dropping the files/ prefix and its
+      # root-level delta manifest) and add that one-line launcher back.
+      extracted =
+        pkgs.runCommand "discord-phoenix-${version}-extracted"
+          {
+            nativeBuildInputs = with pkgs; [
+              brotli
+              gnutar
+            ];
+          }
+          ''
+            mkdir -p $out
+            brotli -d -c ${phoenix} | tar -x -C $out --strip-components=1
+            printf '#!/bin/sh\nhere="$(dirname "$(readlink -f "$0")")"\nexec "$here/bin/discord-phoenix" "$@"\n' > $out/AppRun
+            chmod +x $out/AppRun
+          '';
     in
     {
-      # The AppImage payload runs inside an FHS environment (its binary links
+      # The client payload runs inside an FHS environment (its binary links
       # against /usr/lib libs and has no bundled copies). LD_PRELOAD is set with
       # `--setenv` inside bubblewrap rather than in a wrapper script, so the
       # loader is present in the environment Discord's own entry point sees.
@@ -86,7 +101,7 @@
           mkdir -p "''${XDG_DATA_HOME:-$HOME/.local/share}/discord-phoenix/sunbird"
         '';
         extraInstallCommands = ''
-          install -Dm644 ${extracted}/com.discord.libdiscord.png \
+          install -Dm644 ${extracted}/share/icons/hicolor/256x256/apps/com.discord.libdiscord.png \
             $out/share/icons/hicolor/256x256/apps/com.discord.libdiscord.png
         '';
         passthru = { inherit sunbirdLoader; };
