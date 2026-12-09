@@ -105,7 +105,7 @@
   },
   "linuxserver/prowlarr": {
     "tag": "latest",
-    "digest": "sha256:f9151e5bc1025c6d0a630d503210cdcb6bb55a7cc098562609d96a408d838902"
+    "digest": "sha256:425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67"
   },
   "linuxserver/radarr": {
     "tag": "latest",
@@ -210,5 +210,8 @@
     "tag": "latest",
     "digest": "sha256:6bf76f5576c6755d6783d015789d2b0db2fce4c364c9c3cd6b397fc88bc18bb6"
   },
-  "alpine": { "tag": "3", "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc" }
+  "alpine": {
+    "tag": "3",
+    "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
 }
