@@ -4,7 +4,7 @@
   ...
 }:
 let
-  username = "leah";
+  username = "lavender";
 in
 {
   flake.modules.nixos."${username}" = { pkgs, ... }: {

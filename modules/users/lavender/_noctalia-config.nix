@@ -740,29 +740,29 @@
       interval_seconds = 300;
     };
     default = {};
-    directory = "/home/leah/Pictures/Wallpapers";
+    directory = "/home/lavender/Pictures/Wallpapers";
     fillColor = "#b89cff";
     last = {
-      path = "/home/leah/Pictures/Wallpapers/wallhaven-21gek6.png";
+      path = "/home/lavender/Pictures/Wallpapers/wallhaven-21gek6.png";
     };
     monitors = {
       DP-1 = {
-        path = "/home/leah/Pictures/Wallpapers/wallhaven-w51qzx.png";
+        path = "/home/lavender/Pictures/Wallpapers/wallhaven-w51qzx.png";
       };
       DP-2 = {
-        path = "/home/leah/Pictures/Wallpapers/wallhaven-zppwkv.jpg";
+        path = "/home/lavender/Pictures/Wallpapers/wallhaven-zppwkv.jpg";
       };
       DP-7 = {
-        path = "/home/leah/Pictures/Wallpapers/wallhaven-w51qzx.png";
+        path = "/home/lavender/Pictures/Wallpapers/wallhaven-w51qzx.png";
       };
       DP-8 = {
-        path = "/home/leah/Pictures/Wallpapers/wallhaven-w51qzx.png";
+        path = "/home/lavender/Pictures/Wallpapers/wallhaven-w51qzx.png";
       };
       WL-1 = {
-        path = "/home/leah/Pictures/Wallpapers/wallhaven-w51qzx.png";
+        path = "/home/lavender/Pictures/Wallpapers/wallhaven-w51qzx.png";
       };
       eDP-1 = {
-        path = "/home/leah/Pictures/Wallpapers/wallhaven-21gek6.png";
+        path = "/home/lavender/Pictures/Wallpapers/wallhaven-21gek6.png";
       };
     };
     overviewEnabled = true;

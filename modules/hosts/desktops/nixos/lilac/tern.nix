@@ -11,7 +11,7 @@
       systemd.user.services.tern-remote = {
         description = "Tern remote sessions";
         wantedBy = [ "default.target" ];
-        unitConfig.ConditionUser = "leah";
+        unitConfig.ConditionUser = "lavender";
         serviceConfig = {
           Type = "exec";
           ExecStart = "${lib.getExe pkgs.tern} remote serve --user";

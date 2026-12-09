@@ -1,5 +1,5 @@
 {inputs, ...}: let
-  username = "leah";
+  username = "lavender";
 in {
   flake.modules.homeManager."${username}" = {pkgs, ...}: {
     programs.ghostty = {

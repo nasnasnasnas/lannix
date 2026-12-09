@@ -4,7 +4,7 @@
   ...
 }:
 let
-  username = "leah";
+  username = "lavender";
 in
 {
   flake.modules.nixos."${username}" =
@@ -17,7 +17,7 @@ in
       programs.firefox.enable = true;
       programs._1password.enable = true;
       programs._1password-gui.enable = true;
-      programs._1password-gui.polkitPolicyOwners = [ "leah" ];
+      programs._1password-gui.polkitPolicyOwners = [ "lavender" ];
       programs.steam.enable = true;
       programs.steam.package = pkgs.steam.override {
         extraPkgs =

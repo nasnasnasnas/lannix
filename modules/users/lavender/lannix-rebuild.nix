@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.homeManager.leah = {pkgs, ...}: let
+  flake.modules.homeManager.lavender = {pkgs, ...}: let
     # pkexec clears PATH; rebuild and activation tools need the NixOS system
     # commands. Use only root-managed paths, never the caller's user profile.
     privilegedRebuild = pkgs.writeShellScript "lannix-rebuild-root" ''
@@ -16,7 +16,7 @@
         # pipefail propagates authentication cancellation and rebuild failures.
         text = ''
           /run/wrappers/bin/pkexec ${privilegedRebuild} \
-            switch --flake /home/leah/lannix --log-format internal-json -j 4 --cores 8 2>&1 | nom --json
+            switch --flake /home/lavender/lannix --log-format internal-json -j 4 --cores 8 2>&1 | nom --json
         '';
       })
       pkgs.nix-output-monitor

@@ -21,9 +21,9 @@
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM+9gEtoUZS0D6LAu7Jz8WnIRrKNna2zfH6F7QxzaeZa"
       ];
     };
-    users.users.leah = {
+    users.users.lavender = {
       isNormalUser = true;
-      description = "Leah Szpunar";
+      description = "Lavender Szpunar";
       shell = pkgs.fish;
       extraGroups = ["networkmanager" "wheel" "kvm" "libvirtd"];
     };

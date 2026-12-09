@@ -2,7 +2,7 @@
   flake.modules.nixos.lilac = { pkgs, ... }: {
     imports = with inputs.self.modules.nixos; [
       home-manager
-      leah # (adds leah user + home manager config)
+      lavender # (adds leah user + home manager config)
       inputs.nix-flatpak.nixosModules.nix-flatpak
       inputs.noctalia-greeter.nixosModules.default
       inputs.bootvine.nixosModules.default
@@ -54,13 +54,13 @@
     # the stub interpreter refuses them and every page's web process dies.
     programs.nix-ld.enable = true;
 
-    nix.settings.trusted-users = [ "leah" ];
+    nix.settings.trusted-users = [ "lavender" ];
 
     users.users.root.openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM+9gEtoUZS0D6LAu7Jz8WnIRrKNna2zfH6F7QxzaeZa"
     ];
 
-    users.users.leah = {
+    users.users.lavender = {
       extraGroups = [
         "networkmanager"
         "wheel"
@@ -164,7 +164,7 @@
     services.displayManager.noctalia-greeter = {
       enable = true;
       package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      passwordless-sync-users = [ "leah" ];
+      passwordless-sync-users = [ "lavender" ];
 
       # Optional configuration
       greeter-args = "--session Umbriel";
@@ -177,7 +177,7 @@
       enable = true;
       package = pkgs.unstable.tailscale;
       extraSetFlags = [
-        "--operator=leah"
+        "--operator=lavender"
       ];
     };
     networking.nameservers = [

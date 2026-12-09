@@ -5,7 +5,7 @@
 
     # Rebuild with --flake path:.#lilac while this file is untracked, then
     # select Umbriel in Noctalia Greeter. Niri remains the default session.
-    home-manager.users.leah = {
+    home-manager.users.lavender = {
       pkgs,
       lib,
       ...

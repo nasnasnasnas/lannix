@@ -2,7 +2,7 @@
   flake.modules.nixos.lilac = {pkgs, ...}: {
     programs.dconf.enable = true;
 
-    home-manager.users.leah = {pkgs, ...}: {
+    home-manager.users.lavender = {pkgs, ...}: {
       services.easyeffects = {
         enable = false;
         preset = "framework13";

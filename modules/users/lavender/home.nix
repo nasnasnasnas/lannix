@@ -1,6 +1,6 @@
 { inputs, ... }:
 let
-  username = "leah";
+  username = "lavender";
 in
 {
   flake.modules.homeManager."${username}" = { pkgs, ... }: {
@@ -32,7 +32,7 @@ in
             "/run/current-system/sw/bin/op-ssh-sign";
       };
       settings.user = {
-        name = "leah";
+        name = "lavender.sys";
         email = "catgirl@catgirlin.space";
       };
     };
