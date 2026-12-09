@@ -85,6 +85,9 @@
       url = "https://git.sable.moe/SableClient/sable-next/archive/main.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    disko.url = "github:nix-community/disko/latest";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   # imports = [
