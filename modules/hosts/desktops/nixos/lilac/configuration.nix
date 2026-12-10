@@ -25,11 +25,12 @@
       adwaita-icon-theme # fallback cursor theme above; greeter runs outside the user profile
     ];
 
-    zramSwap = {
-      enable = true;
-      algorithm = "zstd";
-    };
     systemd.oomd.enable = true;
+    boot.zswap = {
+      enable = true;
+      compressor = "zstd";
+      maxPoolPercent = 20;
+    };
 
     # COSMIC used to switch these on too. All of them are still consumed by
     # Umbriel/Noctalia, so make them explicit instead of a side effect of a
