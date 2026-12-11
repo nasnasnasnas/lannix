@@ -91,7 +91,10 @@
             };
           };
           input = {
-            keyboard.numlock_toggle = true;
+            keyboard = {
+              numlock_toggle = true;
+              options = "compose:rctrl";
+            };
             touchpad = {
               tap = false;
               disable_while_typing = true;
