@@ -93,7 +93,7 @@
           input = {
             keyboard = {
               numlock_toggle = true;
-              options = "compose:rctrl";
+              options = "compose:ralt";
             };
             touchpad = {
               tap = false;

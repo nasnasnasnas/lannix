@@ -14,19 +14,25 @@
       # Compare the SHA-256 there when bumping. Discord stopped shipping
       # AppImages: "full.distro" is a brotli-compressed tar of the unpacked
       # client (bin/discord-phoenix, RUNPATH $ORIGIN/../lib/discord-phoenix).
-      version = "0.1.0.2498";
+      version = "2.0.100825";
 
       phoenix = pkgs.fetchurl {
-        url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro";
-        hash = "sha256-HBLOjhvHxbapC8wt4s+F9R3gOUfHZTjxF+Q3zo+lI9c=";
+        url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100825/full.distro";
+        hash = "sha256-DXwvix5nLvluDtKT46Urf/IEvJfuE2pXh/3+V73aVAI=";
       };
 
       # Sunbird's runtime loader for x86-64 Linux. Upstream only publishes
       # CRC-32s in version.json, so this SHA-256 was taken from the same file
-      # (CRC 256728859 matches version.json for 2026.12.08.1245-89e405e2b).
+      # (CRC-32 743906688 matches version.json for 2026.12.10.1147-771cf46b9).
       sunbirdLoader = pkgs.fetchurl {
         url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so";
-        hash = "sha256-oATc3veZGv+tT30+uqU2FXZuZ3Tm5eCVXvt7J48EuLA=";
+        hash = "sha256-vwpo/y7fbVGxsEVItaSmar1DZQ8n5QAqVdc65SY+OmU=";
+      };
+
+      # Phoenix no longer bundles a desktop icon. Use Sunbird's own artwork.
+      sunbirdIcon = pkgs.fetchurl {
+        url = "https://sunbird.tools/favicon.svg";
+        hash = "sha256-WlPDiMRBnWC3s7iOrmoAgcq2UmmUJStxDKEhlwHqe8s=";
       };
 
       # appimageTools' wrapper execs $contents/AppRun, which the distro tar
@@ -101,8 +107,7 @@
           mkdir -p "''${XDG_DATA_HOME:-$HOME/.local/share}/discord-phoenix/sunbird"
         '';
         extraInstallCommands = ''
-          install -Dm644 ${extracted}/share/icons/hicolor/256x256/apps/com.discord.libdiscord.png \
-            $out/share/icons/hicolor/256x256/apps/com.discord.libdiscord.png
+          install -Dm644 ${sunbirdIcon} $out/share/icons/hicolor/scalable/apps/sunbird.svg
         '';
         passthru = { inherit sunbirdLoader; };
         meta = {
@@ -128,7 +133,7 @@
         genericName = "Discord Phoenix (modded)";
         comment = "Discord Phoenix with the Sunbird plugin loader";
         exec = "${pkgs.discord-phoenix}/bin/discord-phoenix %U";
-        icon = "com.discord.libdiscord";
+        icon = "sunbird";
         terminal = false;
         startupWMClass = "com.discord.libdiscord";
         categories = [
