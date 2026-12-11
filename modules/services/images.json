@@ -134,7 +134,7 @@
   "postgres:15-alpine": {
     "name": "postgres",
     "tag": "15-alpine",
-    "digest": "sha256:71280c83ff4f237f613c69f706729310e1ab65f70f6c06824bc53ba6b7480875"
+    "digest": "sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d"
   },
   "postgres:latest": {
     "name": "postgres",
@@ -210,5 +210,8 @@
     "tag": "latest",
     "digest": "sha256:6bf76f5576c6755d6783d015789d2b0db2fce4c364c9c3cd6b397fc88bc18bb6"
   },
-  "alpine": { "tag": "3", "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc" }
+  "alpine": {
+    "tag": "3",
+    "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
 }
