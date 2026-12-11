@@ -3,10 +3,10 @@
     packages.tern =
       inputs.tern.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
         (old: rec {
-          version = "0.9.51";
+          version = "0.9.52";
           src = pkgs.requireFile {
             name = "Tern-${version}-linux-x86_64.tar.gz";
-            hash = "sha256-cCPEsyzU0HRz3AnBZkigoYulBzdtJEcPKBGTvILfnXE=";
+            hash = "sha256-j0iwKz20nkYWQwMimaCoec1gHmZy4rIXb8D0aSwWQ7Y=";
             message = ''
               From the repo root, run ./download-tern.mjs while signed in to
               https://build.stencil.so/ in Helium. Import the pinned archive:
