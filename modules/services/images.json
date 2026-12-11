@@ -13,7 +13,7 @@
   },
   "dock.mau.dev/mautrix/signal": {
     "tag": "latest",
-    "digest": "sha256:cce550bb3d7872b5e87f0f72fd2d2bb3a576ec639680b5cc7ef97de1d969d31a"
+    "digest": "sha256:ee224c7678d71096d8cf076b17d31ee6e307314e7513bd73928fd9f58185e663"
   },
   "dock.mau.dev/mautrix/telegram": {
     "tag": "latest",
@@ -210,5 +210,8 @@
     "tag": "latest",
     "digest": "sha256:6bf76f5576c6755d6783d015789d2b0db2fce4c364c9c3cd6b397fc88bc18bb6"
   },
-  "alpine": { "tag": "3", "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc" }
+  "alpine": {
+    "tag": "3",
+    "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
 }
