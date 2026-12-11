@@ -155,7 +155,7 @@
   },
   "victoriametrics/victoria-logs": {
     "tag": "latest",
-    "digest": "sha256:7bec543b83cbff641e4b568c6f28d8e9cd779e4eab3add9f8806c32af23ea1e1"
+    "digest": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
   },
   "victoriametrics/victoria-metrics": {
     "tag": "latest",
@@ -210,5 +210,8 @@
     "tag": "latest",
     "digest": "sha256:6bf76f5576c6755d6783d015789d2b0db2fce4c364c9c3cd6b397fc88bc18bb6"
   },
-  "alpine": { "tag": "3", "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc" }
+  "alpine": {
+    "tag": "3",
+    "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
 }
