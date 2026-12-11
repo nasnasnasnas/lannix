@@ -8,7 +8,7 @@ let
 in
 {
   flake.modules.nixos."${username}" =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     let
       agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
     in
@@ -18,6 +18,14 @@ in
       programs._1password.enable = true;
       programs._1password-gui.enable = true;
       programs._1password-gui.polkitPolicyOwners = [ "lavender" ];
+      users.groups.onepassword-mcp = { };
+      security.wrappers."1password-mcp" = {
+        source = "${config.programs._1password-gui.package}/share/1password/1password-mcp";
+        owner = "root";
+        group = "onepassword-mcp";
+        setuid = false;
+        setgid = true;
+      };
       programs.steam.enable = true;
       programs.steam.package = pkgs.steam.override {
         extraPkgs =
