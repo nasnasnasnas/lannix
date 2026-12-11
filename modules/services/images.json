@@ -125,7 +125,7 @@
   },
   "nextcloud": {
     "tag": "stable",
-    "digest": "sha256:143c5910670b7364debbbbe99a82924d96dfe0a5fcc00c2c8639b366ffc4916c"
+    "digest": "sha256:894cc8727c7fcbfa49f538ed327ec1c795208f0be32a34bca979af33d382bc7b"
   },
   "nzbdav/nzbdav": {
     "tag": "latest",
@@ -210,5 +210,8 @@
     "tag": "latest",
     "digest": "sha256:6bf76f5576c6755d6783d015789d2b0db2fce4c364c9c3cd6b397fc88bc18bb6"
   },
-  "alpine": { "tag": "3", "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc" }
+  "alpine": {
+    "tag": "3",
+    "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
 }
