@@ -41,7 +41,7 @@
   },
   "ghcr.io/nealol/caddy-cloudflare-l4": {
     "tag": "latest",
-    "digest": "sha256:55e89f86f4dd21fc9bb97bae3a68e6c90b4384cf5b870e981afbe07f46198d9a"
+    "digest": "sha256:85c8d4bf2b8332c13104339f8b41c2bb7a808483565308b1985f5353d77a4ad8"
   },
   "ghcr.io/nealol/realtime-server": {
     "tag": "latest",
@@ -210,5 +210,8 @@
     "tag": "latest",
     "digest": "sha256:6bf76f5576c6755d6783d015789d2b0db2fce4c364c9c3cd6b397fc88bc18bb6"
   },
-  "alpine": { "tag": "3", "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc" }
+  "alpine": {
+    "tag": "3",
+    "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
 }
