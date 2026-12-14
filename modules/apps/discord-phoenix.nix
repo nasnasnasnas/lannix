@@ -9,24 +9,22 @@
       ...
     }:
     let
-      # Sunbird's supported Discord Phoenix development build, pinned in
-      # assets.sunbird.tools/discord.json to Discord's own package host.
-      # Compare the SHA-256 there when bumping. Discord stopped shipping
-      # AppImages: "full.distro" is a brotli-compressed tar of the unpacked
-      # client (bin/discord-phoenix, RUNPATH $ORIGIN/../lib/discord-phoenix).
-      version = "2.0.100825";
+      # Use the Linux x86-64 client recommended by Sunbird's prerelease manifest:
+      # https://assets.sunbird.tools/prerelease/discord.json
+      # Discord's full.distro is a brotli-compressed tar of the unpacked client.
+      version = "2.0.101321";
 
       phoenix = pkgs.fetchurl {
-        url = "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100825/full.distro";
-        hash = "sha256-DXwvix5nLvluDtKT46Urf/IEvJfuE2pXh/3+V73aVAI=";
+        url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/${version}/full.distro";
+        hash = "sha256-UMvHljG9H0JvAbd1MzwMLVeapOVlwifYu7X+OMYShXc=";
       };
 
-      # Sunbird's runtime loader for x86-64 Linux. Upstream only publishes
-      # CRC-32s in version.json, so this SHA-256 was taken from the same file
-      # (CRC-32 743906688 matches version.json for 2026.12.10.1147-771cf46b9).
+      # Sunbird's prerelease loader 2026.12.13.2208-6e2a14fcb-pre.1797199733.
+      # The URL rolls forward; this binary matches CRC-32 1133220015 in
+      # https://assets.sunbird.tools/prerelease/version.json.
       sunbirdLoader = pkgs.fetchurl {
-        url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so";
-        hash = "sha256-vwpo/y7fbVGxsEVItaSmar1DZQ8n5QAqVdc65SY+OmU=";
+        url = "https://assets.sunbird.tools/prerelease/plugins/libphoenix-linux-x86_64.so";
+        hash = "sha256-5/weCBCQSCToHVmQXyagXa+0BAdl3SfiZoQeyZPqLVs=";
       };
 
       # Phoenix no longer bundles a desktop icon. Use Sunbird's own artwork.
