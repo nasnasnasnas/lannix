@@ -1319,11 +1319,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797006564,
-        "narHash": "sha256-ZIxlb+eLgLyDe3Z/JlithN7qTXldtfKMn+niHoqaKDM=",
+        "lastModified": 1797207850,
+        "narHash": "sha256-vrQ/7uxsixsIc7CtP5KwsNisIXo1374Fl5y1XZ4pPAI=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "57659b37357561282d5a07512cdad4e0698b601b",
+        "rev": "145bd7ac084a8d430b1124523faace1d8a80fd1b",
         "type": "github"
       },
       "original": {
