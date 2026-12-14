@@ -46,6 +46,7 @@
           general.autostart = [
             "noctalia"
             "kdeconnect-indicator"
+            "1password"
           ];
           # One shared Tern daemon: the launcher restores its primary window
           # outside the pad before opening a secondary scratchpad frontend.

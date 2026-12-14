@@ -67,7 +67,6 @@ in
         #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
         wget
         git
-        gh
         unstable.bun
         unstable.nodejs_24
         unstable.vscode-fhs
@@ -105,7 +104,6 @@ in
         rustup
         clang
         github-desktop
-        gh
         fuzzel
         waybar
 
@@ -137,7 +135,6 @@ in
         libnotify
         flyctl
 
-        inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
         gpu-screen-recorder
         whitesur-icon-theme
         easyeffects

@@ -41,6 +41,14 @@ in
   # linux-only home manager bits (niri, noctalia, ...); imported by the nixos
   # user module in configuration.nix but left out of the darwin one
   flake.modules.homeManager."${username}-linux" = { pkgs, ... }: {
+    imports = [ inputs._1password-shell-plugins.hmModules.default ];
+
+    programs._1password-shell-plugins = {
+      enable = true;
+      package = null;
+      plugins = [ pkgs.gh ];
+    };
+
     home.packages = [
       pkgs.polyphony
       # Tern uses Zenity for close-confirmation dialogs on Linux.

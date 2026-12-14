@@ -288,6 +288,7 @@ layout {
 spawn-at-startup "noctalia"
 //spawn-sh-at-startup "exec /nix/store/*-polkit-gnome-*/libexec/polkit-gnome-authentication-agent-1"
 spawn-at-startup "kdeconnect-indicator"
+spawn-at-startup "1password"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
