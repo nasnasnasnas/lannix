@@ -5,26 +5,9 @@
       secrets = {
         forgejoRunnerToken = {
           path = "/var/lib/opnix/secrets/forgejo-runner/token";
-          reference = "op://Secrets/Forgejo Runner Registration Token/password";
+          reference = "op://Secrets/magicplank Forgejo Runner Token/credential";
           mode = "0640";
         };
-      };
-    };
-
-    systemd.services.forgejo-runner-token-env = {
-      description = "Prepare forgejo runner token env file";
-      after = [ "opnix-secrets.service" ];
-      requires = [ "opnix-secrets.service" ];
-      before = [ "gitea-runner-forgejo.service" ];
-      wantedBy = [ "gitea-runner-forgejo.service" ];
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-        ExecStart = pkgs.writeShellScript "forgejo-runner-token-env" ''
-          install -Dm 0640 /dev/null /var/lib/opnix/secrets/forgejo-runner/token-env
-          printf 'TOKEN=%s' "$(cat /var/lib/opnix/secrets/forgejo-runner/token)" \
-            > /var/lib/opnix/secrets/forgejo-runner/token-env
-        '';
       };
     };
 
@@ -42,12 +25,11 @@
       ports = [ "127.0.0.1:2376:2375" ];
     };
 
-    services.gitea-actions-runner = {
-      package = pkgs.forgejo-runner;
+    services.forgejo-runner = {
       instances.forgejo = {
         enable = true;
-        name = "forgejo-runner-magicplank";
-        tokenFile = "/var/lib/opnix/secrets/forgejo-runner/token-env";
+        settings.server.connections.default.uuid = "f7bc9d3c-de41-4225-8047-bbdcb7736b4b";
+        secrets.server.connections.default.token_url = "/var/lib/opnix/secrets/forgejo-runner/token";
         url = "https://git.szpunar.cloud/";
         labels = [
           "node-22:docker://node:22-bookworm"

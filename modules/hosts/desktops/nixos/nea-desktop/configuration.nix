@@ -17,10 +17,13 @@
     users.users.nea = {
       description = "Nea Szpunar";
       extraGroups = ["networkmanager" "wheel" "kvm" "libvirtd"];
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM+9gEtoUZS0D6LAu7Jz8WnIRrKNna2zfH6F7QxzaeZa"
+      ];
     };
-    users.users.leah = {
+    users.users.lavender = {
       isNormalUser = true;
-      description = "Leah Szpunar";
+      description = "Lavender Szpunar";
       shell = pkgs.fish;
       extraGroups = ["networkmanager" "wheel" "kvm" "libvirtd"];
     };
@@ -34,9 +37,21 @@
       dns = "none";
     };
     networking.nameservers = ["1.1.1.1" "1.0.0.1"];
+
+    # LAN/key-based access. Over the tailnet, Tailscale SSH (--ssh) intercepts
+    # port 22 on the 100.x address and authenticates via the tailnet ACL's
+    # `ssh` rules instead of authorized_keys.
+    services.openssh = {
+      enable = true;
+      settings = {
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        PermitRootLogin = "no";
+      };
+    };
     services.tailscale = {
       enable = true;
-      extraSetFlags = ["--operator=nea"];
+      extraSetFlags = ["--operator=nea" "--ssh"];
     };
     time.timeZone = "America/Indiana/Indianapolis";
     i18n.defaultLocale = "en_US.UTF-8";
@@ -92,6 +107,15 @@
     security.pam.services.login.enableGnomeKeyring = true;
     security.polkit.enable = true;
     hardware.i2c.enable = true;
+    # RAM RGB sits on the chipset SMBus (i2c-piix4). This board's ACPI tables
+    # claim the same 0xB00 I/O range (\GSA1.SMBI), so the kernel refuses to
+    # register the adapter and OpenRGB sees no DRAM. Windows ignores the
+    # conflict; "lax" makes Linux do the same.
+    boot.kernelParams = ["acpi_enforce_resources=lax"];
+    services.hardware.openrgb = {
+      enable = true;
+      motherboard = "amd";
+    };
     hardware.logitech.wireless = {
       enable = true;
       enableGraphical = true;
@@ -157,7 +181,7 @@
       flags = ["--print-build-logs"];
       dates = "04:00";
       randomizedDelaySec = "45min";
-      allowReboot = true;
+      allowReboot = false;
     };
     system.stateVersion = "25.05";
   };

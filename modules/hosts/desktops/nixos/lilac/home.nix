@@ -1,8 +1,8 @@
 { inputs, ... }: {
-  flake.modules.homeManager.leah-lilac = { pkgs, lib, ... }: {
+  flake.modules.homeManager.lavender-lilac = { pkgs, lib, ... }: {
     imports = with inputs.self.modules.homeManager; [
-      leah-lilac-easyeffects
-      leah-lilac-umbriel
+      lavender-lilac-easyeffects
+      lavender-lilac-umbriel
     ];
     home.packages = [ pkgs.ddcutil ];
     systemd.user.services.tailscale-systray = {
@@ -16,13 +16,13 @@
         ExecStart = "${pkgs.unstable.tailscale}/bin/tailscale systray";
       };
     };
-    # Native clients connect as leah@lilac:8376 over Tailscale (UDP/QUIC).
+    # Native clients connect as lavender@lilac:8376 over Tailscale (UDP/QUIC).
     # User mode retains Tern's ~/.ssh/authorized_keys authentication policy.
-    # Diagnose locally with: tern remote doctor leah@127.0.0.1
+    # Diagnose locally with: tern remote doctor lavender@127.0.0.1
     systemd.user.services.tern-remote = {
       Unit = {
         Description = "Tern remote sessions";
-        ConditionUser = "leah";
+        ConditionUser = "lavender";
       };
       Install.WantedBy = [ "default.target" ];
       Service = {

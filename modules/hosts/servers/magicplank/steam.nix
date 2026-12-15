@@ -20,7 +20,8 @@
     {
       imports = [
         inputs.self.modules.nixos.home-manager
-        inputs.jovian.nixosModules.jovian
+        # Jovian's root module requires unstable; keep its imports on this host's pinned NixOS.
+        (builtins.removeAttrs (import inputs.jovian.nixosModules.jovian { inherit lib; }) [ "assertions" ])
       ];
 
       # Keep Jovian's session, but use matching Nixpkgs executable/WSI packages.

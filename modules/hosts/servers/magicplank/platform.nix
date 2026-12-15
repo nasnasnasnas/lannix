@@ -1,10 +1,6 @@
 { inputs, ... }: {
   flake.modules.nixos.magicplank =
-    {
-      pkgs,
-      lib,
-      ...
-    }:
+    { pkgs, ... }:
     {
       # imports = with inputs.self.modules.nixos; [
       #   system-cli
@@ -16,7 +12,10 @@
       #   #inputs.arion.nixosModules.arion
       # ];
 
-      server-observability.enable = true;
+      server-observability = {
+        enable = true;
+        extraPrometheusScrapeTargets.synapse = [ "127.0.0.1:19000/_synapse/metrics" ];
+      };
 
       systemd.tmpfiles.rules = [
         "d /home/magicbox/data/grafana 0755 magicbox users -"
@@ -24,8 +23,6 @@
         "d /home/magicbox/data/victorialogs 0755 magicbox users -"
         "d /home/magicbox/data/victoriametrics 0755 magicbox users -"
       ];
-
-      nix.settings.system-features = lib.mkAfter [ "gccarch-znver5" ];
 
       environment.systemPackages = with pkgs; [
         git
@@ -55,8 +52,8 @@
         enable = true;
       };
 
-      # nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.default ];
-      boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-zen4";
+      # Share Lilac's x86_64-v3 kernel build instead of building a separate Zen 4 kernel.
+      boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-x86_64-v3";
 
       # nix.settings.substituters = [ "https://attic.xuyh0120.win/lantian" ];
       # nix.settings.trusted-public-keys = [ "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=" ];
@@ -92,7 +89,7 @@
       nix.gc = {
         automatic = true;
         dates = "weekly";
-        options = "--delete-older-than 30d";
+        options = "--delete-older-than 7d";
       };
 
       # Tailscale
@@ -104,6 +101,7 @@
         7881
         5349
       ];
+      networking.firewall.allowedUDPPorts = [ 443 ]; # HTTP/3
       networking.firewall.allowedUDPPortRanges = [
         {
           from = 50100;
@@ -114,9 +112,7 @@
       # for attic
       networking.hosts."127.0.0.1" = [ "attic.szpunar.cloud" ];
 
-      # Caddy reverse-proxies this to off-host Home Assistant at 10.1.0.12:8123
-      # (site block in services.nix caddy.globalConfig). Registered here so DNS
-      # generation emits the home.szpunar.cloud A record -> this host's publicIPs.
+      # Host/off-host sites in services.nix caddy.extraSites need explicit DNS registration.
       host.caddyDomains = [ "https://home.szpunar.cloud" ];
       services.resolved.enable = true;
       services.tailscale = {
@@ -145,6 +141,5 @@
       #   };
       # };
       programs.kdeconnect.enable = true;
-
     };
 }

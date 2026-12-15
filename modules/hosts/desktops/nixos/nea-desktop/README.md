@@ -95,16 +95,32 @@ to a `lix` store path.
 - The top bar's left and right margins match Niri's 8 px window gaps.
 - Noctalia carries two patches: `noctalia-translucent-tooltips.patch` makes
   tooltips follow `shell.panel.transparency_mode` with compositor blur, and
-  `noctalia-dock-dot-color.patch` adds `dock.dot_color`. Both patches target
-  the locked Noctalia 5.4.1 source. Tooltips use xdg popups, so the tooltip
-  manager owns their background-effect protocol object and releases it before
-  destroying the popup; blur is not a `PopupSurface` method.
+  `noctalia-dock-dot-color.patch` adds `dock.dot_color`. The dock schema hunk
+  targets `config_schema_dock.cpp` after upstream's schema split. Tooltips use
+  xdg popups, so the tooltip manager owns their background-effect protocol
+  object and releases it before destroying the popup; blur is not a
+  `PopupSurface` method. The tooltip patch leaves upstream's radius fields
+  untouched, including the style-managed radii introduced after 5.5.0.
 - The community `vn1k/icons` plugin is enabled; Noctalia exports it on start.
   Open it with `noctalia msg panel-toggle vn1k/icons:manager`.
 - Ghostty's terminal palette follows Noctalia; its window and tabs use light UI.
 - Feishin is installed from nixpkgs-unstable.
+- Sable is installed system-wide from the pinned `sable` flake input
+  (`sable-desktop`); Element remains installed.
 - JetBrains Toolbox comes from nixpkgs-unstable; stable's 3.1.0.62320 archive
   is no longer available from JetBrains.
+- RustRover is installed system-wide from nixpkgs-unstable
+  (`jetbrains.rust-rover`).
+- Obsidian is installed system-wide at 1.15.1, the latest public release.
+  `programs.nix` overrides the locked unstable package's version and source;
+  remove the override once nixpkgs-unstable includes this release or newer.
+- Kache is installed as binaries only from nixpkgs-unstable (locked at 2.0.1).
+  `programs.nix` supplies the package's missing pkg-config, zstd, and SQLite
+  build dependencies. No `kache init`, Cargo wrapper configuration, compiler
+  shims, or daemon service is enabled; ordinary Cargo builds are unchanged.
+  If installed in the user profile before a system rebuild, remove that copy
+  with `nix profile remove kache` after switching to the system package so it
+  does not shadow later system updates.
 - Spotify comes from `Gerg-L/spicetify-nix` (`spicetify.nix`) with the
   Catppuccin theme in its light `latte` scheme; `pkgs.spotify` must not be
   added elsewhere. Spotify still draws its dark-UI overlays under Latte, so
@@ -148,13 +164,20 @@ to a `lix` store path.
   compilation belongs on the CI runner rather than the desktop.
 - Tern is shared with `lilac` through `modules/apps/tern.nix`, which defines
   `packages.tern` and the common NixOS desktop integration. It uses
-  `theoparis/nix-tern`, overridden to package the downloaded 0.9.12 beta and use
-  Fish. Import the downloaded archive before building, then follow the CI
-  source caching instructions below:
+  `theoparis/nix-tern`, overridden to package the Stencil Linux x86_64
+  archive and use Fish. To update the pin, sign in to
+  [Stencil Builds](https://build.stencil.so/) in Helium’s Default profile,
+  then run from the repo root:
 
   ```sh
-  nix-prefetch-url file://$HOME/Downloads/Tern-0.9.12-linux-x86_64.tar.gz
+  ./download-tern.mjs
   ```
+
+  The script needs Node.js 24+ and access to Helium’s GNOME keyring. It checks
+  the archive against Stencil’s SHA-256, saves it under `~/Downloads` (or an
+  optional output directory), and prints JSON with its `version`, `path`, and
+  Nix `hash`. Update the version and hash in `modules/apps/tern.nix`, then
+  import and upload the archive as described below.
 
   The expected hash is pinned in `modules/apps/tern.nix`; the archive is not
   part of this repo. `nix build .#tern` builds the shared package without a
@@ -166,8 +189,11 @@ to a `lix` store path.
   to load Leah's configured Fish/Starship environment. Keep this workaround:
   the default tab shell did not load that environment, and passing Fish as
   an explicit launch command changes Tern's close-confirmation behavior.
-  `lilac` no longer enables nix-ld: the package patches Tern's ELF interpreter
-  and runtime library paths directly.
+  Tern's packaged ELF interpreter covers Tern itself; the ABKit engine it
+  downloads at runtime (`~/.local/share/tern/abkit`) does not, so `lilac`
+  enables `programs.nix-ld` for those generic `/lib64` helpers (`ABHost`,
+  `ABWebProcess`, `ABNetworkProcess`, which need `libstdc++`). Without it the
+  stub interpreter refuses them and every page's web process dies.
   Leah's Linux Fish initialization recovers a missing `NIRI_SOCKET` from the
   systemd user environment when its socket exists. Tern's daemon has the
   variable, but its new shells omit it; changing `tern-remote` ordering does
@@ -188,6 +214,69 @@ to a `lix` store path.
 - Existing unmanaged Home Manager files are saved with `.lannix-backup` suffixes
   during migration.
 
+## Remote desktop over Tailscale
+
+`wayvnc.nix` installs WayVNC for Nea and starts its user service with Niri's
+`graphical-session.target`; logout stops it. It shares an existing monitor,
+not a separate desktop or the login greeter. Keep the desktop awake and logged
+into Niri.
+
+Apply the configuration, then start it in the current session:
+
+```sh
+sudo nixos-rebuild switch --flake path:.#nea-desktop
+systemctl --user daemon-reload
+systemctl --user start wayvnc
+```
+
+The `path:.` flake reference includes the new module even before Git tracks it.
+Subsequent Niri logins start WayVNC automatically.
+
+From another device connected to the same tailnet:
+
+1. Install a VNC viewer, such as TigerVNC on a computer or AVNC on Android.
+2. Connect to **100.116.128.43**, TCP port **5900**, with no VNC password.
+   For TigerVNC, the explicit-port syntax is:
+
+   ```sh
+   vncviewer 100.116.128.43::5900
+   ```
+
+3. Use the existing Niri desktop with remote keyboard and pointer input.
+   A viewer that requires VNC-layer encryption/passwords must allow a
+   connection with no VNC authentication; Tailscale encrypts the transport.
+   macOS's built-in Screen Sharing does not support this no-auth setup;
+   use TigerVNC instead.
+
+WayVNC binds only this host's Tailscale IPv4, never `0.0.0.0`. The firewall
+opens 5900 only on `tailscale0`; no router forwarding, Funnel, or Serve is
+needed. **Every peer permitted by Tailscale ACLs/grants to reach this port can
+control Nea's session.** Restrict that access to trusted devices/users.
+If the node is deleted and re-enrolled with a different Tailscale IPv4,
+update `services.wayvnc.settings.address` in `wayvnc.nix`.
+
+WayVNC initially shares its first available output. List and switch monitors
+from a terminal on the desktop (or an existing SSH session as Nea):
+
+```sh
+wayvncctl output-list
+wayvncctl output-set DP-2
+```
+
+Service controls and diagnostics:
+
+```sh
+systemctl --user status wayvnc
+journalctl --user -u wayvnc -n 50 --no-pager
+systemctl --user stop wayvnc
+systemctl --user start wayvnc
+```
+
+Stopping the service disconnects viewers; the next Niri login starts it again.
+If a connection fails, check Tailscale connectivity and that the tailnet policy
+allows TCP 5900 to this desktop. Use the IPv4 above rather than a hostname that
+may resolve to an IPv6 address, since this listener is IPv4-only.
+
 ## CI source caching
 
 CI already reads `https://attic.szpunar.cloud/lannix` and trusts its signing
@@ -198,7 +287,9 @@ the finished Tern package does not include its build-time source archive.
 The cache is intentionally public, including these download artifacts; Tern
 still requires its own Stencil account sign-in.
 
-1. Import the downloaded archives using the `nix-prefetch-url` commands above.
+1. Import Tern’s downloaded archive using `nix store add-file` with the
+   printed `path`. Save the resulting Nix store path for the push below.
+   For other archives, use their import commands above.
 2. Install `attic-client` or enter a Nix shell containing it.
 3. Log in to `https://attic.szpunar.cloud/` using an Attic client token with
    pull and push permission for `lannix` (the same kind of token as Forgejo's
@@ -218,17 +309,22 @@ still requires its own Stencil account sign-in.
    bash -c 'read -rsp "Attic push token: " token; printf "\n"; attic login personal https://attic.szpunar.cloud/ "$token"'
    ```
 
-4. Push both pinned source paths:
+4. Push each changed source path. For Tern, use the path printed by
+   `nix store add-file`:
 
    ```sh
-   attic push --no-closure personal:lannix \
-     /nix/store/03x5k70db4v66hsg735whxmk81ryynvc-Tern-0.9.12-linux-x86_64.tar.gz \
-     /nix/store/53f03jfyqldh2801kargkg2z9kl6wg7g-macOS27.tar.gz
+   attic push --no-closure personal:lannix /nix/store/<imported-Tern-archive>
    ```
 
    Here `personal` is the server name chosen during `attic login`. Repeat the
    upload when an archive pin changes. Retain the local downloads and GC roots
    as a backup if cache retention eventually removes an unused source.
+
+   To cache the finished shared Tern package and its runtime closure as well:
+
+   ```sh
+   nix build .#tern --no-link --print-out-paths | xargs attic push personal:lannix
+   ```
 
 5. Retry CI. Its existing Attic push step caches successful build outputs;
    no runner SSH provisioning or new cache is needed.

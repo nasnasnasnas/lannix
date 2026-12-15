@@ -4,7 +4,7 @@
     imports = [ inputs.nirinit.nixosModules.nirinit ];
 
     services.nirinit = {
-      enable = true;
+      # enable = true;
       # Do not restore 1Password or launch a second Noctalia shell.
       settings.skip.apps = [
         "1password"

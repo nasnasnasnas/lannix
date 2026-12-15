@@ -2,16 +2,17 @@
   perSystem = { pkgs, lib, ... }: {
     packages.tern =
       inputs.tern.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
-        (old: {
-          version = "0.9.12";
+        (old: rec {
+          version = "0.9.54";
           src = pkgs.requireFile {
-            name = "Tern-0.9.12-linux-x86_64.tar.gz";
-            hash = "sha256-9n6MK/9DfzNlrjpHi7wY9jr7blO9bnzVVrrHziTRNpM=";
+            name = "Tern-${version}-linux-x86_64.tar.gz";
+            hash = "sha256-fKXt59k1gZwZCwLjXJMJX5N8N5384yqiUbK4i7fISsY=";
             message = ''
-              Download Tern 0.9.12 from https://build.stencil.so/ and run:
-                nix-prefetch-url file://$HOME/Downloads/Tern-0.9.12-linux-x86_64.tar.gz
-              Push the imported archive to the lannix Attic cache for CI;
-              see modules/hosts/desktops/nixos/nea-desktop/README.md.
+              From the repo root, run ./download-tern.mjs while signed in to
+              https://build.stencil.so/ in Helium. Import the pinned archive:
+                nix store add-file "$HOME/Downloads/Tern-${version}-linux-x86_64.tar.gz"
+              For CI, also push the imported archive to Attic; see
+              modules/hosts/desktops/nixos/nea-desktop/README.md.
             '';
           };
           # Retain upstream's WebKit/GIO environment, including its matching TLS backend.
@@ -28,6 +29,11 @@
                 pkgs.libpulseaudio
               ]
             }" "$out/opt/tern/tern"
+
+            # WPE WebKit sandboxes its web processes with bubblewrap, which is
+            # not on PATH here, so it falls back to WebKitGTK and browsers fail.
+            wrapProgram "$out/bin/tern" \
+              --prefix PATH : ${lib.makeBinPath [ pkgs.bubblewrap ]}
           '';
         });
   };

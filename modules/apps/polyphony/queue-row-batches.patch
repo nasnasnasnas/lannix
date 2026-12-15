@@ -1,0 +1,165 @@
+diff --git a/src/pages/list.py b/src/pages/list.py
+--- a/src/pages/list.py
++++ b/src/pages/list.py
+@@ -1,5 +1,6 @@
+ from ..apple.data_refresh import fetch_data, watch_data
+ import re
++from collections import OrderedDict
+ from gi.repository import GObject, Gio, Gtk, Adw, GLib, Gdk, Graphene, Pango
+ from ..widgets.motion import MotionArtwork
+ from ..models.song import Song
+@@ -384,8 +385,12 @@
+     player = GObject.Property(type=GObject.GObject, default=None)
+     station_from_song = GObject.Property(type=bool, default=False)
+ 
++    _QUEUE_ROW_BUDGET_US = 4_000
++
+     def __init__(self, **kwargs):
+         super().__init__(**kwargs)
++        self._pending_queue_rows = OrderedDict()
++        self._queue_tick = 0
+         if "tracklist" in kwargs:
+             self.tracklist = kwargs["tracklist"]
+             self.title = self.tracklist.name
+@@ -401,10 +406,19 @@
+             model = Gtk.NoSelection.new(self.tracklist)
+ 
+             factory = Gtk.SignalListItemFactory()
+-            factory.connect("setup", self._setup_row)
+-            factory.connect("bind", self._bind_row)
++            is_queue = isinstance(self.tracklist, QueueList)
+ 
+             self.listview = Gtk.ListView.new()
++            if is_queue:
++                factory.connect("setup", self._setup_queue_row)
++                factory.connect("bind", self._enqueue_queue_row)
++                factory.connect("unbind", self._unbind_queue_row)
++                self.listview.connect("map", self._schedule_queue_rows)
++                self.listview.connect("unmap", self._pause_queue_rows)
++            else:
++                factory.connect("setup", self._setup_row)
++                factory.connect("bind", self._bind_row)
++                factory.connect("unbind", self._unbind_row)
+             self.listview.set_css_classes(["list-win"])
+             self.listview.set_single_click_activate(True)
+             self.listview.set_factory(factory)
+@@ -418,7 +432,7 @@
+             clamp.set_child(self.listview)
+             self.set_child(self.scrolled)
+             self.listview.connect("activate", self._activate_row)
+-            if isinstance(self.tracklist, QueueList):
++            if is_queue:
+                 header_factory = Gtk.SignalListItemFactory()
+                 header_factory.connect("setup", self._setup_section_header)
+                 header_factory.connect("bind", self._bind_section_header)
+@@ -475,21 +489,69 @@
+             box._button.set_tooltip_text(_("Clear Up Next"))
+             box._button.set_visible(True)
+ 
++    def _setup_queue_row(self, _factory, list_item):
++        # Keep the queue's row height before the 45px artwork and margins exist.
++        list_item.set_child(Adw.Bin(height_request=57))
++        list_item.set_activatable(False)
++
++    def _enqueue_queue_row(self, _factory, list_item):
++        self._pending_queue_rows[list_item] = None
++        self._schedule_queue_rows(self.listview)
++
++    def _unbind_queue_row(self, _factory, list_item):
++        self._pending_queue_rows.pop(list_item, None)
++        row = list_item.get_child().get_child()
++        if row is not None:
++            row.set_visible(False)
++            row.unbind_player()
++        list_item.set_activatable(False)
++
++    def _schedule_queue_rows(self, listview):
++        if self._pending_queue_rows and not self._queue_tick and listview.get_mapped():
++            self._queue_tick = listview.add_tick_callback(self._populate_queue_rows)
++
++    def _pause_queue_rows(self, listview):
++        if self._queue_tick:
++            listview.remove_tick_callback(self._queue_tick)
++            self._queue_tick = 0
++
++    def _populate_queue_rows(self, _listview, _clock):
++        # A queue splice can rebind a viewport's worth of rows at once. Only
++        # do the expensive widget work when visible, in short frame batches.
++        pending = self._pending_queue_rows
++        deadline = GLib.get_monotonic_time() + self._QUEUE_ROW_BUDGET_US
++        while pending:
++            list_item, _ = pending.popitem(last=False)
++            slot = list_item.get_child()
++            row = slot.get_child()
++            if row is None:
++                row = SongRow()
++                slot.set_child(row)
++            self._populate_row(row, list_item.get_item())
++            list_item.set_activatable(row.get_sensitive())
++            row.set_visible(True)
++            if pending and GLib.get_monotonic_time() >= deadline:
++                return GLib.SOURCE_CONTINUE
++        self._queue_tick = 0
++        return GLib.SOURCE_REMOVE
++
+     def _setup_row(self, factory, list_item):
+         row = SongRow()
+         list_item.set_child(row)
+         row.bind_property("sensitive", list_item, "activatable")
+ 
+     def _bind_row(self, factory, list_item):
+-        row = list_item.get_child()
+-        item = list_item.get_item()
++        self._populate_row(list_item.get_child(), list_item.get_item())
++
++    def _unbind_row(self, _factory, list_item):
++        list_item.get_child().unbind_player()
++
++    def _populate_row(self, row, item):
+         artist_name = ""
+         tracklist_type = "playlists"
+         if isinstance(self.tracklist, TrackList):
+             artist_name = self.tracklist.artist_name
+             tracklist_type = self.tracklist.list_type
+-        # Filled in right away: a row bound later would show blank for a
+-        # frame, and could be rebound to another item in the meantime
+         if item.type in ("songs", "library-songs"):
+             row.populate_from_song(item, self.player, artist_name, tracklist_type,
+                                    self.tracklist if isinstance(self.tracklist, TrackList) else None)
+diff --git a/src/widgets/song_row.py b/src/widgets/song_row.py
+--- a/src/widgets/song_row.py
++++ b/src/widgets/song_row.py
+@@ -38,7 +38,7 @@
+ 
+     def __init__(self, song=None, player=None, **kwargs):
+         super().__init__(**kwargs)
+-        self._song_player = None
++        self._song_handler = 0
+         self._remove_playlist_id = ""
+         self._remove_tracklist = None
+         self._type_class = ""
+@@ -113,17 +113,19 @@
+             self.artwork.set_visible(False)
+             self.track_number.set_visible(True)
+         self.duration.set_label(self.get_duration())
+-        # Rows are recycled by the ListView; connect to the player once per
+-        # row instead of once per bind.
+-        if self.player is not self._song_player:
+-            self.player.connect("notify::song", self._song_cb)
+-            self._song_player = self.player
++        self._song_handler = player.connect("notify::song", self._song_cb)
+         if self.song.type == "songs" or self.song.type == "library-songs":
+             if not self.song.playback_params:
+                 self.set_sensitive(False)
+         self.set_tooltip_text(self.tooltip())
+         self._song_cb()
+ 
++    def unbind_player(self) -> None:
++        if self._song_handler:
++            self.player.disconnect(self._song_handler)
++            self._song_handler = 0
++            self.player = None
++
+     def populate_from_album(self, album: Resource, player: None, tracklist_artist_name: str or None, tracklist_type: str or None) -> None:
+         self._reset(album)
+         self.title.set_label(album.name)

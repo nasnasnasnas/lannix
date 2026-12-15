@@ -1,5 +1,10 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   flake-file.inputs = {
+    _1password-shell-plugins = {
+      url = "github:1Password/shell-plugins";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     arion = {
       url = "github:hercules-ci/arion";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,11 +39,7 @@
 
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
-    lazyvim.url = "github:pfassina/lazyvim-nix";
-
-    solaar = {
-      url = "https://flakehub.com/f/Svenum/Solaar-Flake/*.tar.gz";
-    };
+    lazyvim.url = "github:pfassina/lazyvim-nix/v16.0.1"; # TODO: Go back to main once #117 is resolved
 
     llm-agents.url = "github:numtide/llm-agents.nix";
     omp.url = "github:can1357/oh-my-pi";
@@ -83,6 +84,15 @@
       # master tracks nixos-unstable.
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    # Use the archive to avoid Lix 2.94's Git fetcher failing on packed refs.
+    sable = {
+      url = "https://git.sable.moe/SableClient/sable-next/archive/main.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
+    disko.url = "github:nix-community/disko/latest";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   # imports = [

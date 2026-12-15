@@ -1,11 +1,11 @@
 { inputs, ... }: {
   flake.modules.nixos.lilac = { pkgs, ... }: {
     imports = [ inputs.bootvine.nixosModules.default ];
-    nix.settings.trusted-users = [ "leah" ];
+    nix.settings.trusted-users = [ "lavender" ];
     users.users.root.openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM+9gEtoUZS0D6LAu7Jz8WnIRrKNna2zfH6F7QxzaeZa"
     ];
-    users.users.leah.extraGroups = [
+    users.users.lavender.extraGroups = [
       "wheel"
       "docker"
     ];
@@ -16,11 +16,23 @@
       PermitRootLogin = "prohibit-password";
     };
     boot.loader.systemd-boot.enable = true;
+    boot.loader.systemd-boot.configurationLimit = 5;
     boot.loader.efi.canTouchEfiVariables = true;
     services.bootvine.enable = true;
-    boot.initrd.systemd.enable = true;
     nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.default ];
-    boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-zen4";
+    boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-x86_64-v3";
+    services.logind.settings.Login.HandlePowerKey = "suspend";
+    systemd.oomd.enable = true;
+    boot.zswap = {
+      enable = true;
+      compressor = "zstd";
+      maxPoolPercent = 20;
+    };
+    security.sudo.enable = false;
+    security.run0 = {
+      enable = true;
+      sudo-shim.enable = true;
+    };
     time.timeZone = "America/Indiana/Indianapolis";
     i18n.defaultLocale = "en_US.UTF-8";
     i18n.extraLocaleSettings = {

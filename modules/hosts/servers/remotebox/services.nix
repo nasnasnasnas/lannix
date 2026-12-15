@@ -27,7 +27,7 @@
               NTFY_ATTACHMENT_CACHE_DIR = "/var/cache/ntfy/attachments";
               NTFY_CACHE_FILE = "/var/cache/ntfy/cache.db";
               NTFY_UPSTREAM_BASE_URL = "https://ntfy.sh";
-              NTFY_AUTH_USERS = "lavender:$$2b$$10$$N2R2AHYr0XXYNxs7.72h6O7HiniUKwTGSlHGVBL9db4jZ2nY7J2HG:admin";
+              NTFY_AUTH_USERS = "lavender:$$2b$$10$$N2R2AHYr0XXYNxs7.72h6O7HiniUKwTGSlHGVBL9db4jZ2nY7J2HG:admin,nea:$$2b$$10$$XqpuxjeIEHpIqigSdaU0o.3DlgaQWjRtj.IAan3D5JUvqU87LZdmK:admin";
               NTFY_AUTH_ACCESS = "*:*:write-only,*:public-*:read-write";
             };
           })
@@ -130,6 +130,39 @@
             container_name = "uptime-kuma";
             domains = ["https://status.szpunar.cloud"];
             dataDir = "/home/magicbox/data/uptime-kuma";
+          })
+        ];
+      };
+      
+      shelter = {
+        services = with inputs.self.services; [
+          (shelter {
+            domains = ["https://shelter.webscale.now"];
+            envSecrets.GITHUB_CLIENT_SECRET = "op://Secrets/Shelter Production Secrets/credential";
+            environment = {
+              SHELTER_ORIGIN = "https://shelter.webscale.now";
+              GITHUB_CLIENT_ID = "Ov23liwNN2lagFDFP5EJ";
+              SHELTER_ADMIN_GITHUB_LOGINS = "nealol,lavender-sys";
+              SHELTER_CACHE_MIB = "256";
+              SHELTER_CLONE_CACHE_MIB = "128";
+            };
+          })
+        ];
+      };
+
+      mollysocket = {
+        services = with inputs.self.services; [
+          (mollysocket {
+            domains = ["https://mollysocket.szpunar.cloud"];
+            dataDir = "/home/magicbox/data/mollysocket";
+            environment = {
+              MOLLY_ALLOWED_UUIDS = ''
+                ["6473b563-46c7-4656-8b6f-04c9862da699"]
+              '';
+            };
+            envSecrets = {
+              MOLLY_VAPID_PRIVKEY = "op://Secrets/MollySocket Secrets/VAPID Key";
+            };
           })
         ];
       };

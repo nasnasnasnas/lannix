@@ -2,16 +2,21 @@
   flake.modules.nixos.lilac = { pkgs, ... }: {
     imports = [
       inputs.nix-flatpak.nixosModules.nix-flatpak
-      inputs.solaar.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
     ];
     environment.systemPackages = with pkgs; [
+      # Umbriel and Noctalia still use these without COSMIC.
+      playerctl
+      alsa-utils
+      xdg-user-dirs
+      glib
+      adwaita-icon-theme
       (catppuccin-sddm.override {
         flavor = "mocha";
         accent = "lavender";
         font = "Noto Sans";
         fontSize = "13";
-        background = "${../../../../users/leah/nas-flag-wallpaper.png}";
+        background = "${../../../../users/lavender/nas-flag-wallpaper.png}";
         loginBackground = true;
       })
     ];
@@ -30,10 +35,19 @@
     services.displayManager.noctalia-greeter = {
       enable = true;
       package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      passwordless-sync-users = [ "leah" ];
-      greeter-args = "--session Niri";
+      passwordless-sync-users = [ "lavender" ];
+      greeter-args = "--session Umbriel";
     };
+    services.upower.enable = true; # Noctalia battery widget
     services.printing.enable = true;
+    services.avahi.enable = true; # CUPS mDNS printer discovery
+    xdg.sounds.enable = true; # Noctalia notification sounds
+    services.orca.enable = true; # Super+Alt+S bind
+    qt = {
+      enable = true;
+      platformTheme = "qt5ct";
+    };
+    xdg.icons.fallbackCursorThemes = [ "Adwaita" ];
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
     services.pipewire = {
@@ -44,14 +58,9 @@
     };
     services.gnome.gnome-keyring.enable = true;
     security.pam.services = {
-      greetd = {
-        enableGnomeKeyring = true;
-        fprintAuth = false;
-      };
-      greetd-password = {
-        enableGnomeKeyring = true;
-        fprintAuth = false;
-      };
+      # greetd delegates auth to the login stack. Its fingerprint rule would
+      # block password entry and leave GNOME Keyring locked.
+      login.fprintAuth = false;
       login.enableGnomeKeyring = true;
       sddm.enableGnomeKeyring = true;
       swaylock = { };

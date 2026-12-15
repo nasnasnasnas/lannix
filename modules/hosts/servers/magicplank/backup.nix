@@ -19,6 +19,7 @@
         "/home/magicbox/data/victoriametrics"
         # Consistent logical dumps below replace these live PostgreSQL files.
         "/home/magicbox/data/synapse-db"
+        "/home/magicbox/data/mas-db"
         "/home/magicbox/data/sharkey-db"
         "/home/magicbox/data/immich-db"
         "/home/magicbox/data/sharkey-redis"
@@ -51,6 +52,14 @@
           pg_dump_command = "${pkgs.docker}/bin/docker exec -u postgres synapse-db pg_dump";
           pg_restore_command = "${pkgs.docker}/bin/docker exec -i -u postgres synapse-db pg_restore";
           psql_command = "${pkgs.docker}/bin/docker exec -i -u postgres synapse-db psql";
+        }
+        {
+          name = "mas";
+          label = "mas-db";
+          username = "mas";
+          pg_dump_command = "${pkgs.docker}/bin/docker exec -u postgres mas-db pg_dump";
+          pg_restore_command = "${pkgs.docker}/bin/docker exec -i -u postgres mas-db pg_restore";
+          psql_command = "${pkgs.docker}/bin/docker exec -i -u postgres mas-db psql";
         }
         {
           name = "misskey";

@@ -3,10 +3,10 @@
   flake.modules.nixos.lilac = {
     imports = with inputs.self.modules.nixos; [
       home-manager
-      leah
-      leah-desktop
+      lavender
+      lavender-desktop
     ];
-    home-manager.users.leah.imports = [ inputs.self.modules.homeManager.leah-lilac ];
+    home-manager.users.lavender.imports = [ inputs.self.modules.homeManager.lavender-lilac ];
     system.stateVersion = "25.05";
   };
 }

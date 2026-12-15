@@ -3,7 +3,7 @@
     imports = [ inputs.umbriel.nixosModules.default ];
     programs.umbriel.enable = true;
   };
-  flake.modules.homeManager.leah-lilac-umbriel =
+  flake.modules.homeManager.lavender-lilac-umbriel =
     {
       pkgs,
       lib,
@@ -48,6 +48,7 @@
             general.autostart = [
               "noctalia"
               "kdeconnect-indicator"
+              "1password --silent"
             ];
             # One shared Tern daemon: the launcher restores its primary window
             # outside the pad before opening a secondary scratchpad frontend.
@@ -67,12 +68,13 @@
             };
             output = {
               eDP-1 = {
-                mode = "2880x1920@60.001";
+                mode = "2880x1920@120.000";
                 scale = 1.7;
                 position = [
                   2560
                   1100
                 ];
+                vrr = "always";
               };
               "ASUSTek COMPUTER INC ASUS PA279CV W2LMTR019526" = {
                 mode = "3840x2160@60.000";
@@ -92,9 +94,12 @@
               };
             };
             input = {
-              keyboard.numlock_toggle = true;
+              keyboard = {
+                numlock_toggle = true;
+                options = "compose:ralt";
+              };
               touchpad = {
-                tap = true;
+                tap = false;
                 disable_while_typing = true;
                 natural_scroll = true;
                 sensitivity = 0.3;
@@ -147,7 +152,7 @@
                 block_capture = true;
               }
             ];
-            # Shortcuts follow Leah's niri.kdl; Umbriel-specific approximations
+            # Shortcuts follow Lavender's niri.kdl; Umbriel-specific approximations
             # are documented beside their bindings in _umbriel-keybinds.nix.
           };
     };

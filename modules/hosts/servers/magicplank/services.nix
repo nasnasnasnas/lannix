@@ -5,34 +5,53 @@ let
     "/etc/caddy/observability/magicplank.auth"
     "/etc/caddy/observability/remotebox.auth"
   ];
+  matrixAuth = {
+    networks = [ "synapse-net" ];
+    configSecret = "op://Secrets/Matrix Authentication Service/notesPlain";
+    databasePasswordSecret = "op://Secrets/Matrix Authentication Service/database-password";
+    sharedSecret = "op://Secrets/Matrix Authentication Service/matrix-secret";
+  };
 in
 {
   flake.modules.nixos.magicplank = inputs.self.lib.mkHostServices {
     publicIPs = [ "107.219.61.126" ];
+    caddyNetworkIPv6 = true;
     caddyExtraBackends = [ "auth-service" ];
+    # Synapse and its RTC application service live in separate Compose projects.
+    externalNetworks = [ "matrix-rtc-net" ];
     caddy = {
       # Expose TURNS and terminate its TLS at layer4, proxying plain to livekit:5349
       # (livekit.yaml has external_tls: true). The cert is provisioned by the cert-primer
       # site in the livekit caddyRaw block.
       extraPorts = [ "5349:5349" ];
-      globalConfig = ''
-        {
-            layer4 {
-                :5349 {
-                    @turns tls sni turn.matrix-rtc.szp.lol
-                    route @turns {
-                        tls
-                        proxy livekit:5349
-                    }
+      globalOptions = ''
+        layer4 {
+            :5349 {
+                @turns tls sni turn.matrix-rtc.szp.lol
+                route @turns {
+                    tls
+                    proxy livekit:5349
                 }
             }
         }
-
+      '';
+      extraSites = ''
         # Home Assistant runs off-host at 10.1.0.12:8123; reverse-proxy the public
-        # domain to it. (Domain registered in configuration.nix host.caddyDomains so
-        # DNS generation creates the home.szpunar.cloud A record.)
+        # domain to it. (Registered in platform.nix host.caddyDomains.)
         home.szpunar.cloud {
             reverse_proxy 10.1.0.12:8123
+            import access_log
+
+            tls {
+                dns cloudflare {env.CF_API_TOKEN}
+                resolvers 1.1.1.1
+            }
+        }
+
+        # Hydra runs on the host; localhost here would be the Caddy container.
+        hydra.szpunar.cloud {
+            reverse_proxy host.docker.internal:3000
+            import access_log
 
             tls {
                 dns cloudflare {env.CF_API_TOKEN}
@@ -151,15 +170,25 @@ in
               "https://matrix.szp.lol"
               "https://szp.lol"
             ];
-            networks = [ "synapse-net" ];
+            networks = [
+              "synapse-net"
+              "matrix-rtc-net"
+            ];
+            metricsPort = 19000;
             dataDir = "/home/magicbox/data/synapse";
             secretsFragment = "op://Secrets/Synapse Config Secrets/notesPlain";
             signingKeySecret = "op://Secrets/Synapse Signing Key/notesPlain";
+            masSharedSecret = matrixAuth.sharedSecret;
+            depends_on = {
+              synapse-db.condition = "service_healthy";
+              matrix-auth.condition = "service_started";
+            };
             appserviceRegistrations = {
               "/data/heisenbridge.yaml" = "op://Secrets/Heisenbridge Registration/notesPlain";
               "/data/mautrix-telegram.yaml" = "op://Secrets/Mautrix Telegram Registration/notesPlain";
               "/data/mautrix-signal.yaml" = "op://Secrets/Mautrix Signal Registration/notesPlain";
               "/data/mautrix-discord.yaml" = "op://Secrets/Mautrix Discord Registration/notesPlain";
+              "/data/lk-jwt.yaml" = "op://Secrets/Matrix RTC Registration/notesPlain";
             };
           })
 
@@ -173,6 +202,28 @@ in
             envSecrets = {
               POSTGRES_PASSWORD = "op://Secrets/Synapse DB/password";
             };
+          })
+
+          (matrix-auth (
+            matrixAuth
+            // {
+              domains = [ "https://matrix-auth.szp.lol" ];
+            }
+          ))
+          (dedicated-postgres {
+            container_name = "mas-db";
+            networks = [ "synapse-net" ];
+            dataDir = "/home/magicbox/data/mas-db";
+            db = "mas";
+            user = "mas";
+            envSecrets.POSTGRES_PASSWORD = matrixAuth.databasePasswordSecret;
+          })
+
+          (element-admin {
+            domains = [ "https://element-admin.szp.lol" ];
+          })
+          (ketesa {
+            domains = [ "https://ketesa.szp.lol" ];
           })
 
           (heisenbridge {
@@ -213,8 +264,10 @@ in
       matrix-rtc = {
         services = [
           (lk-jwt {
-            livekitUrl = "https://matrix-rtc.szp.lol/livekit/sfu";
-            fullAccessHomeservers = "szp.lol";
+            networks = [ "matrix-rtc-net" ];
+            livekitUrl = "wss://matrix-rtc.szp.lol/livekit/sfu";
+            serverName = "szp.lol";
+            registrationSecret = "op://Secrets/Matrix RTC Registration/notesPlain";
             envSecrets = {
               LIVEKIT_KEY = "op://Secrets/LiveKit/key";
               LIVEKIT_SECRET = "op://Secrets/LiveKit/secret";

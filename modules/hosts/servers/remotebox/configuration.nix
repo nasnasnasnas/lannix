@@ -100,6 +100,11 @@
         options = "--delete-older-than 30d";
       };
 
+      systemd.tmpfiles.rules = [
+        "d /srv/shelter 0755 1000 100 -"
+        "d /home/magicbox/data/shelter 0750 1000 100 -"
+      ];
+
       nix.settings.trusted-users = [ "magicbox" ];
 
       services.dbus.packages = [ pkgs.systemd ];

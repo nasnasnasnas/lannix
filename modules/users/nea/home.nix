@@ -9,6 +9,8 @@ in {
     home.packages = with pkgs; [
       htop
     ];
+    # user-local binaries installed outside nix (e.g. agy, the Antigravity CLI)
+    home.sessionPath = ["$HOME/.local/bin"];
 
     programs.fish.enable = true;
     programs.git = {
@@ -18,7 +20,7 @@ in {
         format = "ssh";
         signByDefault = true;
         signer =
-          if pkgs.stdenv.isDarwin
+          if pkgs.stdenv.hostPlatform.isDarwin
           then "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
           else "/run/current-system/sw/bin/op-ssh-sign";
       };

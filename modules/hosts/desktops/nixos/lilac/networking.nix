@@ -1,13 +1,13 @@
 { ... }: {
   flake.modules.nixos.lilac = { pkgs, ... }: {
     networking.networkmanager.enable = true;
-    networking.networkmanager.wifi.backend = "iwd";
+    networking.networkmanager.wifi.backend = "wpa_supplicant";
     networking.networkmanager.wifi.powersave = true;
-    users.users.leah.extraGroups = [ "networkmanager" ];
+    users.users.lavender.extraGroups = [ "networkmanager" ];
     services.tailscale = {
       enable = true;
       package = pkgs.unstable.tailscale;
-      extraSetFlags = [ "--operator=leah" ];
+      extraSetFlags = [ "--operator=lavender" ];
     };
     environment.systemPackages = [ pkgs.nextdns ];
     networking.nameservers = [
