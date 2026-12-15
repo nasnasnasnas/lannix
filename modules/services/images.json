@@ -196,7 +196,7 @@
   },
   "ghcr.io/mollyim/mollysocket": {
     "tag": "latest",
-    "digest": "sha256:88ba83c76d98e49d673862367365647930f0fba3f804028421a8a64efddc99de"
+    "digest": "sha256:08414b359955ce7a731902db682badf6c7778b8511e28b004512a57c30be0e0d"
   },
   "ghcr.io/element-hq/matrix-authentication-service": {
     "tag": "latest",
