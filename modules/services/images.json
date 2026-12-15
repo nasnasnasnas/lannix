@@ -1,7 +1,7 @@
 {
   "codeberg.org/forgejo/forgejo": {
     "tag": "17",
-    "digest": "sha256:879f4f10a98e3e167b32cde5f7ae3af0163d50bfacf567559a27a0e95a95670c"
+    "digest": "sha256:7bf5cf75fd7041545a81f44581a2cc4683d8ecd71e9600c95cdc9294185306b8"
   },
   "crccheck/hello-world": {
     "tag": "latest",
@@ -13,19 +13,19 @@
   },
   "dock.mau.dev/mautrix/signal": {
     "tag": "latest",
-    "digest": "sha256:cce550bb3d7872b5e87f0f72fd2d2bb3a576ec639680b5cc7ef97de1d969d31a"
+    "digest": "sha256:69f4efa37aaf20f1d4e2d579872b8c09496be3161e70c248193b11f93779157c"
   },
   "dock.mau.dev/mautrix/telegram": {
     "tag": "latest",
-    "digest": "sha256:be5fa9d3b6b71ba1a782ee7535a45908527176d5820923260e21cfbc583d4f94"
+    "digest": "sha256:ce24ab67f50cee176c2ff4251c31c5a263be181a3068263069c1a31c2b609e26"
   },
   "dock.mau.dev/gomuks/gomuks": {
     "tag": "latest",
-    "digest": "sha256:8d3c1dd7bba5e763391c483a330a99df24c81a7afd293203aac141c4449cfa53"
+    "digest": "sha256:14127fe76369772b1ec94b70f31c1004ce867d7257a880247633530b2040ec12"
   },
   "docker.io/matrixdotorg/synapse": {
     "tag": "latest",
-    "digest": "sha256:b425a347880b59350e76cee66da0a0aa68476b564c356952a9597f2e3fc2cfcc"
+    "digest": "sha256:e2fe2a5087ace65923dee10611996212f56219bccc56888e3585b95426dd0044"
   },
   "ghcr.io/debridmediamanager/zurg-testing": {
     "tag": "latest",
@@ -33,7 +33,7 @@
   },
   "ghcr.io/element-hq/lk-jwt-service": {
     "tag": "latest",
-    "digest": "sha256:b821befeb148929825f1a9059253d9faa0764991f45c07a91db5ad21a81c2dde"
+    "digest": "sha256:72fe4465669c0cd5ebd2ade5466f6d03737543b370fc9978c80088009765f037"
   },
   "ghcr.io/lukegus/termix": {
     "tag": "latest",
@@ -41,7 +41,7 @@
   },
   "ghcr.io/nealol/caddy-cloudflare-l4": {
     "tag": "latest",
-    "digest": "sha256:55e89f86f4dd21fc9bb97bae3a68e6c90b4384cf5b870e981afbe07f46198d9a"
+    "digest": "sha256:85c8d4bf2b8332c13104339f8b41c2bb7a808483565308b1985f5353d77a4ad8"
   },
   "ghcr.io/nealol/realtime-server": {
     "tag": "latest",
@@ -49,7 +49,7 @@
   },
   "ghcr.io/open-webui/open-webui": {
     "tag": "main",
-    "digest": "sha256:ff7f7cbb4545aacec2c22d085b2bc406b299c119bd98747421124a1a6c03795f"
+    "digest": "sha256:e395a16445712837b23b3ac3a23b9c02040a06b0db9fb6a5b95e68893ee5ee6c"
   },
   "ghcr.io/pocket-id/pocket-id": {
     "tag": "v2",
@@ -69,7 +69,7 @@
   },
   "grafana/grafana": {
     "tag": "latest",
-    "digest": "sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101"
+    "digest": "sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2"
   },
   "grafana/pyroscope": {
     "tag": "latest",
@@ -81,11 +81,11 @@
   },
   "itzg/mc-monitor": {
     "tag": "latest",
-    "digest": "sha256:37bd8087190cc4d528f9059e4f1c647f7f2bdd4da35be479d05f67f2e1d6f806"
+    "digest": "sha256:29ddb820b944a606aabc2dc73bcff52e9870c4d245f4ff58448cd4032f1d06dc"
   },
   "itzg/minecraft-server": {
     "tag": "java21",
-    "digest": "sha256:ad92773ad9ff81058556840f43d074f8fb5ad8b9366c637aa5b3e036ec84df43"
+    "digest": "sha256:883a9884c3bdd131fe702aa950adeafc94938d165453518331d9a1d02fb4d9ee"
   },
   "linuxserver/bazarr": {
     "tag": "latest",
@@ -121,11 +121,11 @@
   },
   "livekit/livekit-server": {
     "tag": "latest",
-    "digest": "sha256:25cd902de7cacbd5f1f779f6a6ac1eae20ba8f56b0935934ce6b0ab80d1e3d20"
+    "digest": "sha256:b0d5e14b41154c43a4b0128f58f82be2aa2ed1eaddbc4bb9aec2913b4fc23df2"
   },
   "nextcloud": {
     "tag": "stable",
-    "digest": "sha256:143c5910670b7364debbbbe99a82924d96dfe0a5fcc00c2c8639b366ffc4916c"
+    "digest": "sha256:f5c16074b7ddf0b82f2a66083470067198480dfdf20eb3026b832cb0b70922f0"
   },
   "nzbdav/nzbdav": {
     "tag": "latest",
@@ -134,7 +134,7 @@
   "postgres:15-alpine": {
     "name": "postgres",
     "tag": "15-alpine",
-    "digest": "sha256:71280c83ff4f237f613c69f706729310e1ab65f70f6c06824bc53ba6b7480875"
+    "digest": "sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d"
   },
   "postgres:latest": {
     "name": "postgres",
@@ -143,7 +143,7 @@
   },
   "rclone/rclone": {
     "tag": "latest",
-    "digest": "sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
+    "digest": "sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
   },
   "redis": {
     "tag": "7-alpine",
@@ -155,11 +155,11 @@
   },
   "victoriametrics/victoria-logs": {
     "tag": "latest",
-    "digest": "sha256:7bec543b83cbff641e4b568c6f28d8e9cd779e4eab3add9f8806c32af23ea1e1"
+    "digest": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
   },
   "victoriametrics/victoria-metrics": {
     "tag": "latest",
-    "digest": "sha256:322a7a92fdcc269280e9c38af94c83bc76827a31b792acbc60e44394e7f29c20"
+    "digest": "sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af"
   },
   "ghcr.io/nealol/nzbdav": {
     "tag": "0.6.5",
@@ -171,7 +171,7 @@
   },
   "docker.io/binwiederhier/ntfy": {
     "tag": "latest",
-    "digest": "sha256:874299b207a9815e7a0cf551b3a094241db7604fa2d274bbd86f569154b6ea51"
+    "digest": "sha256:921f9adcb8687d2e72904519b572f7dafdcba51fc37984d0df5466c88ec15559"
   },
   "ghcr.io/immich-app/immich-server": {
     "tag": "release",
@@ -188,7 +188,7 @@
   },
   "valkey/valkey": {
     "tag": "9",
-    "digest": "sha256:1b0f8bddc9e92cfb06880738844dcfab84133c7b6a4825f5379cfcd7b8d53c70"
+    "digest": "sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
   },
   "louislam/uptime-kuma": {
     "tag": "2",
@@ -196,19 +196,22 @@
   },
   "ghcr.io/mollyim/mollysocket": {
     "tag": "latest",
-    "digest": "sha256:9d0a3c4ea51d2fba931f495ad68dda37f93d1a317fa5ffbcaa4499cc4ec003b6"
+    "digest": "sha256:88ba83c76d98e49d673862367365647930f0fba3f804028421a8a64efddc99de"
   },
   "ghcr.io/element-hq/matrix-authentication-service": {
     "tag": "latest",
-    "digest": "sha256:9252ed4ae66a172864c73550eedb1e805ad52586cf1949d8172b9e6f0db44918"
+    "digest": "sha256:6010a05083a0a05458acbd534a55d040e73a3ea181a2c2f0b1c1abc7a2c37469"
   },
   "oci.element.io/element-admin": {
     "tag": "latest",
-    "digest": "sha256:76b1273e2e321f733acff62d3126ce514498c47c768acace7f0949f89dccb032"
+    "digest": "sha256:c48bc962737284536fdcf41cdbcb3d941ec0be6cfd403d9e864ea0e85cc13da5"
   },
   "ghcr.io/etkecc/ketesa": {
     "tag": "latest",
-    "digest": "sha256:6bf76f5576c6755d6783d015789d2b0db2fce4c364c9c3cd6b397fc88bc18bb6"
+    "digest": "sha256:cb1c564cdb6dbc337184e10ac7e181f63ed802a1e184536ab729b96ed32b6246"
   },
-  "alpine": { "tag": "3", "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc" }
+  "alpine": {
+    "tag": "3",
+    "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
 }
