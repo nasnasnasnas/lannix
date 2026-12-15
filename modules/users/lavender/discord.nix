@@ -2,12 +2,10 @@
   inputs,
   self,
   ...
-}:
-let
+}: let
   username = "lavender";
-in
-{
-  flake.modules.nixos."${username}" = { pkgs, ... }: {
+in {
+  flake.modules.nixos."${username}" = {pkgs, ...}: {
     # Discord Phoenix (alpha native client) with the Sunbird mod loader, as its
     # own "Sunbird" entry beside regular Discord.
     imports = with inputs.self.modules.nixos; [
@@ -22,12 +20,4 @@ in
       })
     ];
   };
-
-  # flake.modules.homeManager."${username}-linux" = {pkgs, ...}: {
-  #   services.arrpc = {
-  #     enable = true;
-  #     package = pkgs.arrpc; # Default
-  #     systemdTarget = "graphical-session.target"; # default
-  #   };
-  # };
 }

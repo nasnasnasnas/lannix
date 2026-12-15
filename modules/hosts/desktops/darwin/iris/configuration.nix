@@ -1,7 +1,7 @@
 {inputs, ...}: {
   flake.modules.darwin.iris = {pkgs, ...}: {
     imports = with inputs.self.modules.darwin; [
-      lavender # (adds lavender user + leah's home manager config)
+      lavender # (adds lavender user + home manager config)
       nea
       inputs.nix-homebrew.darwinModules.nix-homebrew
     ];

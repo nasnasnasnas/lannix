@@ -12,12 +12,11 @@ in {
 
     home-manager.users."${username}" = {
       imports = [
-        # leah's cross-platform home manager config
-        # (linux-only bits live in homeManager.leah-linux and are not imported here)
+        # lavender's cross-platform home manager config
+        # (linux-only bits live in homeManager.lavender-linux and are not imported here)
         inputs.self.modules.homeManager.lavender
         inputs.self.modules.homeManager.lavender-darwin
       ];
-      # the account on this mac is "lavender", not "leah"
       home.username = lib.mkForce username;
     };
 

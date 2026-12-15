@@ -1,4 +1,4 @@
-# Native Polyphony package for Leah's Linux profile; no Flatpak runtime required.
+# Native Polyphony package for Lavender's Linux profile; no Flatpak runtime required.
 # Playback requires a paid Apple Music subscription. Keep the Orchestrator
 # revision in polyphony/_orchestrator.nix aligned with python3-orchestrator.json.
 { ... }: {
