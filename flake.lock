@@ -55,11 +55,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797237547,
-        "narHash": "sha256-PNcT+lwjwciaHpb8COI8d6tGoMy4qMPp24xLiKNkdwg=",
+        "lastModified": 1797273593,
+        "narHash": "sha256-iraIbTBhQwGz8vd/481FAWOk9vQEPzT1FtXSfSA/XkA=",
         "ref": "refs/heads/main",
-        "rev": "3966e5a51dbaf59c59fca8e46b8ca7cc64d753d4",
-        "revCount": 234,
+        "rev": "881affcbedd3b699a7481d362bed8e9892d1e52b",
+        "revCount": 239,
         "type": "git",
         "url": "https://codeberg.org/wvhulle/bootvine"
       },
@@ -719,11 +719,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797267148,
-        "narHash": "sha256-HxC4+10HNMlw80YFNkBRbgTIMW6haVg4BA29sUS4o44=",
+        "lastModified": 1797291621,
+        "narHash": "sha256-h2cfJ5ICa7kV2ehRDFU4gQ+J/dMlrP+FZmoz8UBGmWA=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "381c1dbb2791a95a13320585247182234b555ea5",
+        "rev": "db4f3d62e9c989df04667207b2b8c7547ff4499d",
         "type": "github"
       },
       "original": {
@@ -735,11 +735,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797267336,
-        "narHash": "sha256-8/Id7ljNW6HuiCA6qgfj1IE64KvdeSO9tIkkBSgtBqc=",
+        "lastModified": 1797292462,
+        "narHash": "sha256-HqsXoIxu/Eczn1P9X1Womejk+x/n5FA8OiZGiDHUNfQ=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "5cc3739db4a79bd543e27f812a0076ed151a87cd",
+        "rev": "6237b00750445156e62c3f091ec98fb54657a248",
         "type": "github"
       },
       "original": {
@@ -1154,11 +1154,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1797270093,
-        "narHash": "sha256-dsm4LTMiCOxrs1lVuMGf7rE2MnSNKWZ2dNkBB8HXQk0=",
+        "lastModified": 1797292350,
+        "narHash": "sha256-U3CsfxAAAMgLTwvFf07fcLq7lKGnsW4sl59RiH3KUL4=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "27f6b6e35c1c8c54b4b0cb7194484e7696ff0173",
+        "rev": "2c8060572a08aac56cb2166419ca100d67149fa3",
         "type": "github"
       },
       "original": {
@@ -1521,11 +1521,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797271115,
-        "narHash": "sha256-de/zcLrOpTbBiqVCvkl2Ao/SASUs5/Z3zZ4pTUcgyWE=",
-        "rev": "a4b84195734de103095efc84d2af43ae416abc45",
+        "lastModified": 1797289461,
+        "narHash": "sha256-RyngPOymvYhP1FH41WOAblUaX5gBnbxNV2Dr+8HPVoU=",
+        "rev": "4590d489ce4588ba1b6162be3981e2e11c5ce292",
         "type": "tarball",
-        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/a4b84195734de103095efc84d2af43ae416abc45.tar.gz?rev=a4b84195734de103095efc84d2af43ae416abc45"
+        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/4590d489ce4588ba1b6162be3981e2e11c5ce292.tar.gz?rev=4590d489ce4588ba1b6162be3981e2e11c5ce292"
       },
       "original": {
         "type": "tarball",
@@ -1540,11 +1540,11 @@
         "systems": "systems_10"
       },
       "locked": {
-        "lastModified": 1796562189,
-        "narHash": "sha256-0k9qDhBBmtW00gO8/4ad3su0YPDkk+fj4J8Dkh0DV+M=",
+        "lastModified": 1797276068,
+        "narHash": "sha256-xux4PnqXHsPaSGIo/3b+VozEPooAhzmcZc783TJl9wg=",
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "rev": "a14e0837b28bfcb8ba2fffde0f8d74a114a54cc9",
+        "rev": "3f1de6e16cf7dced099c9d011cd1f00e4ce5eb4a",
         "type": "github"
       },
       "original": {
