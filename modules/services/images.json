@@ -204,7 +204,7 @@
   },
   "oci.element.io/element-admin": {
     "tag": "latest",
-    "digest": "sha256:76b1273e2e321f733acff62d3126ce514498c47c768acace7f0949f89dccb032"
+    "digest": "sha256:c48bc962737284536fdcf41cdbcb3d941ec0be6cfd403d9e864ea0e85cc13da5"
   },
   "ghcr.io/etkecc/ketesa": {
     "tag": "latest",
