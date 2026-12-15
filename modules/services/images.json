@@ -134,7 +134,7 @@
   "postgres:15-alpine": {
     "name": "postgres",
     "tag": "15-alpine",
-    "digest": "sha256:71280c83ff4f237f613c69f706729310e1ab65f70f6c06824bc53ba6b7480875"
+    "digest": "sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d"
   },
   "postgres:latest": {
     "name": "postgres",
