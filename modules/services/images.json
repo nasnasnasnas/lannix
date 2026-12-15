@@ -41,7 +41,7 @@
   },
   "ghcr.io/nealol/caddy-cloudflare-l4": {
     "tag": "latest",
-    "digest": "sha256:55e89f86f4dd21fc9bb97bae3a68e6c90b4384cf5b870e981afbe07f46198d9a"
+    "digest": "sha256:85c8d4bf2b8332c13104339f8b41c2bb7a808483565308b1985f5353d77a4ad8"
   },
   "ghcr.io/nealol/realtime-server": {
     "tag": "latest",
