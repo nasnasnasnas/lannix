@@ -428,6 +428,8 @@ in
               metrics {
                 per_host
               }
+              
+              key_type p384
           ''
         ]
         ++ lib.optional (globalOptions != "") (lib.removeSuffix "\n" globalOptions)
