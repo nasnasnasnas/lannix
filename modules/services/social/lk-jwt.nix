@@ -9,6 +9,7 @@
       serverName,
       registrationSecret,
       envSecrets ? { },
+      environment ? { },
       container_name ? "auth-service",
       image ? config.flake.lib.image "ghcr.io/element-hq/lk-jwt-service",
       restart ? "unless-stopped",
@@ -29,7 +30,7 @@
         LIVEKIT_FULL_ACCESS_HOMESERVERS = serverName;
         LIVEKIT_HS_SERVER_NAME = serverName;
         LIVEKIT_AS_REGISTRATION_FILE = "/etc/lk-jwt/registration.yaml";
-      };
+      } // environment;
       fileSecrets = {
         "/etc/lk-jwt/registration.yaml" = registrationSecret;
       };

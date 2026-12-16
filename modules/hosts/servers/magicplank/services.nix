@@ -268,6 +268,9 @@ in
               LIVEKIT_KEY = "op://Secrets/LiveKit/key";
               LIVEKIT_SECRET = "op://Secrets/LiveKit/secret";
             };
+            environment = {
+              LIVEKIT_REMOTE_CAN_PUBLISH_HOMESERVERS = "*";
+            };
           })
           (livekit {
             domains = [
