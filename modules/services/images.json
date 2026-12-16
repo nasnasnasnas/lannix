@@ -21,7 +21,7 @@
   },
   "dock.mau.dev/gomuks/gomuks": {
     "tag": "latest",
-    "digest": "sha256:14127fe76369772b1ec94b70f31c1004ce867d7257a880247633530b2040ec12"
+    "digest": "sha256:cd437c555cfc14723ea53f8d3d6b1e2ebabe69dcc634c3308a9da7b8cebeeab8"
   },
   "docker.io/matrixdotorg/synapse": {
     "tag": "latest",
