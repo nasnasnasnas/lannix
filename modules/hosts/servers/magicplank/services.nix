@@ -14,7 +14,10 @@ let
 in
 {
   flake.modules.nixos.magicplank = inputs.self.lib.mkHostServices {
-    publicIPs = [ "107.219.61.126" ];
+    dns = {
+      target = "magicplank.szpunar.cloud";
+      externalAddresses = true;
+    };
     caddyNetworkIPv6 = true;
     caddyExtraBackends = [ "auth-service" ];
     # Synapse and its RTC application service live in separate Compose projects.
@@ -116,10 +119,7 @@ in
       observability = {
         services = [
           (grafana {
-            domains = [
-              "https://grafana.szpunar.cloud"
-              "https://grafana.nea.rip"
-            ];
+            domains = [ "https://grafana.szpunar.cloud" ];
             dataDir = "/home/magicbox/data/grafana";
             envSecrets = {
               GF_SECURITY_ADMIN_PASSWORD = "op://Secrets/Magicbox Grafana/password";
@@ -134,27 +134,18 @@ in
 
           (victoriametrics {
             inherit ingestionAuthFiles;
-            domains = [
-              "https://victoriametrics.szpunar.cloud"
-              "https://victoriametrics.nea.rip"
-            ];
+            domains = [ "https://victoriametrics.szpunar.cloud" ];
             dataDir = "/home/magicbox/data/victoriametrics";
           })
 
           (victorialogs {
             inherit ingestionAuthFiles;
-            domains = [
-              "https://victorialogs.szpunar.cloud"
-              "https://victorialogs.nea.rip"
-            ];
+            domains = [ "https://victorialogs.szpunar.cloud" ];
             dataDir = "/home/magicbox/data/victorialogs";
           })
 
           (pyroscope {
-            domains = [
-              "https://pyroscope.szpunar.cloud"
-              "https://pyroscope.nea.rip"
-            ];
+            domains = [ "https://pyroscope.szpunar.cloud" ];
             dataDir = "/home/magicbox/data/pyroscope";
           })
         ];
