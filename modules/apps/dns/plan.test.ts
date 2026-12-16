@@ -179,7 +179,7 @@ test('global preflight rejects unavailable, unsafe, ambiguous and over-limit cha
     for (const inventory of [
       missing, ...[[], [ipv6], [{ ...ipv4, proxied: true }], [ipv4, { ...ipv6, proxied: true }], [ipv4, { ...ipv4, type: 'CNAME' }]]
         .map(rows => ({ 'example.net': [], 'example.org': rows })),
-      ...[[legacy, { ...legacy, id: 'other' }], [{ ...legacy, locked: true }], [{ ...legacy, meta: { managed_by_apps: true } }],
+      ...[[legacy, { ...legacy, id: 'other' }], [{ ...legacy, meta: { is_glue: true } }], [{ ...legacy, meta: { shadowed_by: ['shadow'] } }],
         [{ ...legacy, comment: 'operator' }], [{ ...legacy, type: 'TXT' }], [{ ...legacy, type: 'HTTPS' }],
         [{ ...legacy, type: 'CNAME', proxied: true }], [{ ...legacy, type: 'CNAME', comment: 'operator' }],
         ['a', 'b'].map(id => ({ ...legacy, name: 'example.net', type: 'TXT', id, comment: 'lannix:dns:verify' }))]

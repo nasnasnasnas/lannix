@@ -235,11 +235,7 @@ function matches(record: RecordResponse, want: DesiredRecord): boolean {
 }
 
 function protectedRecord(record: RecordResponse): boolean {
-  // Cloudflare also sends legacy lock/management flags not in the generated SDK schema.
-  const meta: Record<string, unknown> = { ...record.meta };
-  return !!(record.proxied || ('locked' in record && record.locked) || meta.auto_added ||
-    meta.managed_by_apps || meta.managed_by_argo_tunnel || meta.managed_by || meta.locked ||
-    meta.is_glue || meta.shadowed_by || meta.source);
+  return !!(record.proxied || record.meta?.is_glue || record.meta?.shadowed_by?.length);
 }
 
 function describe(record: RecordResponse | DesiredRecord): string {
@@ -353,7 +349,7 @@ export function planChanges(desired: DesiredState, current: Map<string, RecordRe
         continue;
       }
       if (protectedRecord(existing)) {
-        block('proxied, locked or provider-managed record');
+        block('proxied, glue or shadowed record');
         continue;
       }
       const sameData = matches(existing, want);
