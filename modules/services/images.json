@@ -179,7 +179,7 @@
   },
   "ghcr.io/immich-app/immich-machine-learning": {
     "tag": "v3-rocm",
-    "digest": "sha256:d6910817cb774b1211b2475eb5844af783386eaed00106dea1f0fee9d6184042"
+    "digest": "sha256:eb784835a76b23966d614c74463f16a3b13a8527d8e50aaf56748b36c4135361"
   },
   "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0": {
     "name": "ghcr.io/immich-app/postgres",
