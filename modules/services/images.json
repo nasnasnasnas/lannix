@@ -13,15 +13,15 @@
   },
   "dock.mau.dev/mautrix/signal": {
     "tag": "latest",
-    "digest": "sha256:69f4efa37aaf20f1d4e2d579872b8c09496be3161e70c248193b11f93779157c"
+    "digest": "sha256:edf05bf776400dabb513904f801143b5c257a3454e6b37d3dae7c50e22e7648f"
   },
   "dock.mau.dev/mautrix/telegram": {
     "tag": "latest",
-    "digest": "sha256:ce24ab67f50cee176c2ff4251c31c5a263be181a3068263069c1a31c2b609e26"
+    "digest": "sha256:04784a073e0acc32b2a166a402a8ff98c98223a3e25f3f1404151d6f79d0f295"
   },
   "dock.mau.dev/gomuks/gomuks": {
     "tag": "latest",
-    "digest": "sha256:14127fe76369772b1ec94b70f31c1004ce867d7257a880247633530b2040ec12"
+    "digest": "sha256:cd437c555cfc14723ea53f8d3d6b1e2ebabe69dcc634c3308a9da7b8cebeeab8"
   },
   "docker.io/matrixdotorg/synapse": {
     "tag": "latest",
@@ -85,7 +85,7 @@
   },
   "itzg/minecraft-server": {
     "tag": "java21",
-    "digest": "sha256:883a9884c3bdd131fe702aa950adeafc94938d165453518331d9a1d02fb4d9ee"
+    "digest": "sha256:9098b22a758b6d89a291211dc03e9708760ce2c746c57c03195dfc5bbff85160"
   },
   "linuxserver/bazarr": {
     "tag": "latest",
@@ -121,7 +121,7 @@
   },
   "livekit/livekit-server": {
     "tag": "latest",
-    "digest": "sha256:b0d5e14b41154c43a4b0128f58f82be2aa2ed1eaddbc4bb9aec2913b4fc23df2"
+    "digest": "sha256:d5156d09b1053fd51a11d4cb568031185813044ea6a93a19363705fa270b1b3c"
   },
   "nextcloud": {
     "tag": "stable",
@@ -134,12 +134,12 @@
   "postgres:15-alpine": {
     "name": "postgres",
     "tag": "15-alpine",
-    "digest": "sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d"
+    "digest": "sha256:2e7e6344f4d7374d441fadcf75f78025c797f3cc96938d7af60b733f10b43fe4"
   },
   "postgres:latest": {
     "name": "postgres",
     "tag": "latest",
-    "digest": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e"
+    "digest": "sha256:ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553"
   },
   "rclone/rclone": {
     "tag": "latest",
@@ -175,11 +175,11 @@
   },
   "ghcr.io/immich-app/immich-server": {
     "tag": "release",
-    "digest": "sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd"
+    "digest": "sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440"
   },
   "ghcr.io/immich-app/immich-machine-learning": {
     "tag": "v3-rocm",
-    "digest": "sha256:d6910817cb774b1211b2475eb5844af783386eaed00106dea1f0fee9d6184042"
+    "digest": "sha256:eb784835a76b23966d614c74463f16a3b13a8527d8e50aaf56748b36c4135361"
   },
   "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0": {
     "name": "ghcr.io/immich-app/postgres",
@@ -196,7 +196,7 @@
   },
   "ghcr.io/mollyim/mollysocket": {
     "tag": "latest",
-    "digest": "sha256:88ba83c76d98e49d673862367365647930f0fba3f804028421a8a64efddc99de"
+    "digest": "sha256:0d8646d6ebc413cdbca75bb6340a6387614de0c6fc0ac645564dd47e193b993f"
   },
   "ghcr.io/element-hq/matrix-authentication-service": {
     "tag": "latest",
@@ -208,10 +208,10 @@
   },
   "ghcr.io/etkecc/ketesa": {
     "tag": "latest",
-    "digest": "sha256:cb1c564cdb6dbc337184e10ac7e181f63ed802a1e184536ab729b96ed32b6246"
+    "digest": "sha256:5d47a6c17b05694f33a85d5acd4d31d0f4e1b35abae308df4bf34eb6074042cf"
   },
   "alpine": {
     "tag": "3",
-    "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+    "digest": "sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
   }
 }

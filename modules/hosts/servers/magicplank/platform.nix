@@ -80,6 +80,13 @@
       ];
 
       services.openssh.enable = true;
+      # Leave IPv6 :22 to Forgejo; host sshd stays on IPv4 for admin and deploys.
+      services.openssh.listenAddresses = [
+        {
+          addr = "0.0.0.0";
+          port = 22;
+        }
+      ];
       services.openssh.settings = {
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;

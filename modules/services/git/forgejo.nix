@@ -5,6 +5,7 @@
     image ? config.flake.lib.image "codeberg.org/forgejo/forgejo",
     volumes ? [],
     dataDir ? "/home/magicbox/data/forgejo",
+    ports ? [ "2222:22" ],
   }: {
     inherit domains;
     container_name = "forgejo";
@@ -23,7 +24,7 @@
     inherit image;
     restart = "unless-stopped";
     caddy_port = 3000;
-    ports = ["2222:22"];
+    inherit ports;
     inherit networks;
     volumes = volumes ++ ["${dataDir}:/data" "/etc/localtime:/etc/localtime:ro"];
     healthcheck = {
