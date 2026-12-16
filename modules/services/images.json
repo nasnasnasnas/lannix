@@ -93,7 +93,7 @@
   },
   "linuxserver/jellyfin": {
     "tag": "latest",
-    "digest": "sha256:1bb4f88d822a0510bb3604b68aacb80d77c1d2a30181e500090c65111b98723b"
+    "digest": "sha256:56ebae1f05cf14eee21da9321bc7e00f68c3522ac47091adb38b6104182710b9"
   },
   "linuxserver/lidarr": {
     "tag": "latest",
