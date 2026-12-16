@@ -719,11 +719,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797442379,
-        "narHash": "sha256-W1LwpFsP8S+KasSr574HMpBr3BfVPagMV7RvAMbAnoA=",
+        "lastModified": 1797447199,
+        "narHash": "sha256-WhfwW4/yVu3ST1fKm6P+ttFMdk89lWxBCzPeFQxB3QY=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "82d692301f3afc87e9bf86b4b5186fcbf48cc42d",
+        "rev": "7e52e76879d0fdd020cc0abfa414d48e2eef6988",
         "type": "github"
       },
       "original": {
@@ -1154,11 +1154,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1797441722,
-        "narHash": "sha256-LttKSrwGoZ+OKuXl3Tj+Kr0tvSgcsf/MeLLgkbcalng=",
+        "lastModified": 1797449632,
+        "narHash": "sha256-/R4Qo9xYRb0wo7Ip1w9nB+YF+dQl7z+d1FUDkOfQPcE=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "a263d0bc0d53e171ab48db6e0411c59436749888",
+        "rev": "ec49845aaf0c090d3bf3462bb5dacb0ea10cd202",
         "type": "github"
       },
       "original": {
@@ -1357,11 +1357,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797443431,
-        "narHash": "sha256-4lj9usxBHGEtB2DMwTO285pf7T//9LC80Eu4PtoQldE=",
+        "lastModified": 1797447388,
+        "narHash": "sha256-T1uCp93h45hKMcWj0Pr9No46rZ7TLX/X7Gsixuv1u5s=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "2ae5030d624029db70fac3cafa5c45fb588b1b90",
+        "rev": "14e9165497a8aaea06b98624f3582aa04f750a46",
         "type": "github"
       },
       "original": {
@@ -1521,11 +1521,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797435423,
-        "narHash": "sha256-v87CLgUBT0pWPXnD+6CB0Vvpf9AkA+MMonqLe7A0myE=",
-        "rev": "c0489c56f56b7ac9987de2c2459631442525dc98",
+        "lastModified": 1797445005,
+        "narHash": "sha256-AITF8A5G0LHZ/I4AVuwbKT19FSEh1Ot9dQl3a39vmIE=",
+        "rev": "fdd2a6beafac6f544178af1b797bb485ab9fea77",
         "type": "tarball",
-        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/c0489c56f56b7ac9987de2c2459631442525dc98.tar.gz?rev=c0489c56f56b7ac9987de2c2459631442525dc98"
+        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/fdd2a6beafac6f544178af1b797bb485ab9fea77.tar.gz?rev=fdd2a6beafac6f544178af1b797bb485ab9fea77"
       },
       "original": {
         "type": "tarball",
