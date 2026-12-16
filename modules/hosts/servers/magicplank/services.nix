@@ -83,7 +83,12 @@ in
       };
       forgejo = {
         services = [
-          (forgejo { domains = [ "https://git.szpunar.cloud" ]; })
+          (forgejo {
+            domains = [ "https://git.szpunar.cloud" ];
+            # IPv4 :2222 is what the router forwards public :22 to. IPv6 has no
+            # port forwarding, so publish Forgejo directly on IPv6 :22.
+            ports = [ "2222:22" "[::]:22:22" ];
+          })
         ];
       };
       attic = {
