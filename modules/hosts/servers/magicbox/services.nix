@@ -1,6 +1,9 @@
 {inputs, ...}: {
   flake.modules.nixos.magicbox = inputs.self.lib.mkHostServices {
-    publicIPs = ["10.177.177.117"];
+    dns = {
+      target = "magicbox.szpunar.cloud";
+      ipv4 = "10.177.177.117";
+    };
     caddy = {
       envSecrets = {
         CF_API_TOKEN = "op://Secrets/Caddy Cloudflare Token for HTTPS/password";

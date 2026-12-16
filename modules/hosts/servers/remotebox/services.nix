@@ -1,6 +1,9 @@
 {inputs, ...}: {
   flake.modules.nixos.remotebox = inputs.self.lib.mkHostServices {
-    publicIPs = ["45.8.201.111"];
+    dns = {
+      target = "remotebox.szpunar.cloud";
+      ipv4 = "45.8.201.111";
+    };
     caddyExtraBackends = ["wokecraft-monitor"];
     caddy = {
       envSecrets = {

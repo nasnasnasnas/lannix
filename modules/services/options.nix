@@ -479,7 +479,7 @@ in
     #
     # Example:
     #   flake.modules.nixos.myhost = inputs.self.lib.mkHostServices {
-    #     publicIPs = [ "1.2.3.4" "5.6.7.8" ];
+    #     dns = { target = "myhost.example.com"; ipv4 = "1.2.3.4"; };
     #     projects = {
     #       web = { services = [ (jellyfin { domains = [ "https://stream.example.com" ]; }) ]; };
     #     };
@@ -488,7 +488,7 @@ in
       {
         projects ? { },
         externalNetworks ? [ ],
-        publicIPs ? [ ],
+        dns ? null,
         caddy ? { },
         caddyExtraBackends ? [ ],
         caddyNetworkIPv6 ? false,
@@ -812,7 +812,7 @@ in
         ];
 
         host.caddyDomains = lib.concatMap (s: s.domains or [ ]) allServices;
-        host.publicIPs = publicIPs;
+        host.dns = dns;
         server-observability = lib.mkIf observabilityEnabled {
           inherit caddyAccessLogFile;
           extraPrometheusScrapeTargets.caddy = [ caddyMetricsTarget ];
