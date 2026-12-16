@@ -97,7 +97,7 @@
   },
   "linuxserver/lidarr": {
     "tag": "latest",
-    "digest": "sha256:67887807b13ae025c0fe979da298347c8609969087ab064c81d8e9acc1e06bbf"
+    "digest": "sha256:840da67c4cb3994238e3d05002851a0ff8f311eb0a37e622720b1e909ee987c9"
   },
   "linuxserver/mylar": {
     "tag": "latest",
