@@ -85,7 +85,7 @@
   },
   "itzg/minecraft-server": {
     "tag": "java21",
-    "digest": "sha256:883a9884c3bdd131fe702aa950adeafc94938d165453518331d9a1d02fb4d9ee"
+    "digest": "sha256:9098b22a758b6d89a291211dc03e9708760ce2c746c57c03195dfc5bbff85160"
   },
   "linuxserver/bazarr": {
     "tag": "latest",
