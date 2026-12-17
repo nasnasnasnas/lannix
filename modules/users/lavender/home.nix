@@ -46,7 +46,7 @@ in
     programs._1password-shell-plugins = {
       enable = true;
       package = null;
-      plugins = [ pkgs.gh ];
+      plugins = [ pkgs.gh pkgs.flyctl ];
     };
 
     home.packages = [
