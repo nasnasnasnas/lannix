@@ -213,5 +213,17 @@
   "alpine": {
     "tag": "3",
     "digest": "sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
+  },
+  "ghcr.io/splashcat-ink/splashcat": {
+    "tag": "sha-ddd3238a6b831c8ead78c39845bd293bc5a45656",
+    "digest": "sha256:2a46ec9605c0b0c64ced3011d698713197e02c1413468d0723c59ecd8e266339"
+  },
+  "ghcr.io/splashcat-ink/splashcat-assets": {
+    "tag": "sha-ddd3238a6b831c8ead78c39845bd293bc5a45656",
+    "digest": "sha256:ac262e753dd22ed39bc6e98e3a75ed4069341c205a0bfc6d0f0482d25d16103e"
+  },
+  "ghcr.io/splashcat-ink/splashcat-image-render": {
+    "tag": "sha-67a57eb4de5aecb04f3aea25bd2f987ff9f8e7f1",
+    "digest": "sha256:363c6dbdae482d0f331879d54d273ae1a66883419751756d2c9d938cfcab0701"
   }
 }

@@ -1,16 +1,22 @@
-{inputs, ...}: {
+{inputs, ...}: let
+  splashcatService = inputs.self.services.splashcat {
+    live = true;
+    checkoutEnabled = true;
+  };
+in {
   flake.modules.nixos.remotebox = inputs.self.lib.mkHostServices {
     dns = {
       target = "remotebox.szpunar.cloud";
       ipv4 = "45.8.201.111";
     };
-    caddyExtraBackends = ["wokecraft-monitor"];
-    caddy = {
+    caddyExtraBackends = ["wokecraft-monitor"] ++ splashcatService.caddyExtraBackends;
+    caddy = splashcatService.caddy // {
       envSecrets = {
         CF_API_TOKEN = "op://Secrets/Caddy Cloudflare Token for HTTPS/password";
       };
     };
     projects = {
+      splashcat = splashcatService.project;
       helloworld = {
         services = with inputs.self.services; [
           (helloworld {domains = ["https://helloworld.szpunar.cloud"];})

@@ -11,6 +11,7 @@ in {
       databases = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         default = [];
+        apply = lib.unique;
         description = "A list of database names to generate.";
       };
     };
