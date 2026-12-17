@@ -660,11 +660,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797052598,
-        "narHash": "sha256-zybrwawu3muLEEEariE7Jb8cQQV/UyjmL5q3OzTJVmU=",
+        "lastModified": 1797499535,
+        "narHash": "sha256-OOuIG3z2opCga47+/GvUKIxi47Xdslk0OCxGDE6A5ng=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "3be7d9ff828ecc71ea5f1228ccaa235e59c510a0",
+        "rev": "51bc9304396d3db61783985de641b2b02ab02ff0",
         "type": "github"
       },
       "original": {
@@ -719,11 +719,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797482685,
-        "narHash": "sha256-p/XdGHaiA/PFPM7ZlaB2WQBJgqpJ9GwsZdna9m1YHuM=",
+        "lastModified": 1797502204,
+        "narHash": "sha256-A451PC2FFQdjBMqreOeqI6LmM+jXaAbgW6U7WatExpA=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "e4ab13163939eedc25d317b9495e9afec060bb40",
+        "rev": "0fc5bb822fbd19400339b4ffcb991aa5fd633245",
         "type": "github"
       },
       "original": {
@@ -735,11 +735,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797486801,
-        "narHash": "sha256-DfUacor4yu0WrwsctnTGdYwPRJ2Umkw1E51iaD0yqS0=",
+        "lastModified": 1797507789,
+        "narHash": "sha256-Daz0r/DG3J6KWdVrIjOKs2teSx//NQQzTvA70oOmakI=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "b11bedaf82e160df3cca14e3595ce087098ce640",
+        "rev": "70c371912b1a003207abbebd3d3cf9a3b8d5ba00",
         "type": "github"
       },
       "original": {
@@ -786,11 +786,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797408088,
-        "narHash": "sha256-gSIvMRKKN1asuf5q+d8H0ZudeHKiyVkWSqMZHJtYfr0=",
+        "lastModified": 1797490543,
+        "narHash": "sha256-esWfXv7dCWgXTzc449lqOqjCD29fgSZh0mUKUiI81lA=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "17a27dfe28161c315e2f60c773e50fe926de973d",
+        "rev": "6745d2b0087e9ad23f5eb309c3244681695d409a",
         "type": "github"
       },
       "original": {
@@ -864,11 +864,11 @@
         "systems": "systems_5"
       },
       "locked": {
-        "lastModified": 1797484138,
-        "narHash": "sha256-haTAgqYAvsFsKxnlyjUzSDGZiHhM/m+kA44BgQLnKvs=",
+        "lastModified": 1797499250,
+        "narHash": "sha256-Ok2HCXOsiHl3UUceh8AZQFVYEk6N9x+XtvEjAAg00S4=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "4c38182705abbceb60ade2a401c1d912635e3dbc",
+        "rev": "9a7d0a883d1da85d420eb58839fba7b857b213c7",
         "type": "github"
       },
       "original": {
@@ -1154,11 +1154,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1797484667,
-        "narHash": "sha256-BWMfmDVFE16PL4JZYx1tto2vh9/79uIabsy+rw+ugo4=",
+        "lastModified": 1797508185,
+        "narHash": "sha256-8aBTAfrja5g0U8FcK3oVcPtFz1q3QvWRyqxCTqR4L6g=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "0098018506905fbc53b003e43c5e90624ccff5bc",
+        "rev": "a4e1af0d315d0e696f8841db840f588fe12c32b2",
         "type": "github"
       },
       "original": {
@@ -1521,11 +1521,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797458168,
-        "narHash": "sha256-MZzf5vsbsrOq+8Q5SwEuvOxWkGSRofFehnLehY2m7h0=",
-        "rev": "6cf10e633b300afc98608303f6ba1c02516aaf67",
+        "lastModified": 1797502875,
+        "narHash": "sha256-awOTwJrsUDF9EV008eEnMKVSnM1+k+pHfKMYuOIvWzU=",
+        "rev": "a6f46366a834297185872467f53d670856c3320e",
         "type": "tarball",
-        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/6cf10e633b300afc98608303f6ba1c02516aaf67.tar.gz?rev=6cf10e633b300afc98608303f6ba1c02516aaf67"
+        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/a6f46366a834297185872467f53d670856c3320e.tar.gz?rev=a6f46366a834297185872467f53d670856c3320e"
       },
       "original": {
         "type": "tarball",
