@@ -8,7 +8,7 @@ let
 in
 {
   flake.modules.nixos."${username}" =
-    { config, pkgs, ... }:
+    { config, lib, pkgs, ... }:
     let
       agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
     in
@@ -162,7 +162,21 @@ in
         unstable.antigravity-cli
         unstable.lite-xl
 
-        btop
+        # btop PR with intel xe support https://github.com/aristocratos/btop/pull/1771
+        (unstable.btop.overrideAttrs (finalAttrs: prevAttrs: {
+          src = pkgs.fetchFromGitHub {
+            owner = "ca1ic0";
+            repo = "btop";
+            rev = "edc116b9e7c95bbce29a6aa3b29185866fd9784a";
+            hash = "sha256-L4baUFKapPcpzds0mTMSXOsSCpURrFG3ox3U+7jfOZg=";
+          };
+
+          buildInputs = prevAttrs.buildInputs ++ [ pkgs.level-zero ];
+
+          cmakeFlags = [
+            (lib.cmakeBool "USE_LEVELZERO" true)
+          ];
+        }))
         unstable.typst
         unstable.tinymist
         unstable.typstyle
