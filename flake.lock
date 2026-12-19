@@ -719,11 +719,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797658342,
-        "narHash": "sha256-8jXp1g8U/hXwieFlWltvE5PRlFkI+nuulVwtScPio5E=",
+        "lastModified": 1797677976,
+        "narHash": "sha256-novkDzBtnTp7YchoOYiKYTMtcgFycsV6FY1Q6H6h/0c=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "62c458234475f9885ddc4bcaa396f69a964da727",
+        "rev": "32cb57d4770e91713bb27cc5242988ee0bd70add",
         "type": "github"
       },
       "original": {
@@ -735,11 +735,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797659606,
-        "narHash": "sha256-CM6M6FFqc4YBi4Pm5jNeX6x8tTQzKcGbR3hoRjZrjFo=",
+        "lastModified": 1797680995,
+        "narHash": "sha256-vjZRDKNNWqM2m3uQCjNvxghzObBqZ/DMakc7C0LKwZA=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "ee82b140216cdcb9bd71d2ac98021b1a683fb8c7",
+        "rev": "3469fbe532b3c0fc805c825e15506544c4a1ba09",
         "type": "github"
       },
       "original": {
@@ -864,11 +864,11 @@
         "systems": "systems_5"
       },
       "locked": {
-        "lastModified": 1797657698,
-        "narHash": "sha256-anQGUJfuNGr2SiJd7IIYdejzx5g3Ls4xzjrZ5TR5Od4=",
+        "lastModified": 1797673239,
+        "narHash": "sha256-NWKFV0ZldL28sVD3VtExf3woUAgvxLBnt3+BWFI80ZQ=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "cede4f58fdc93a97ed0c503c2c809963f07db021",
+        "rev": "2e706c66d91674e7c2fb5de9dcfa934e5549c054",
         "type": "github"
       },
       "original": {
@@ -1154,11 +1154,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1797659639,
-        "narHash": "sha256-fTGeETSj8cOa6fYdqUzAtC+n5rhg0R1gqFdC3XpvV5U=",
+        "lastModified": 1797681044,
+        "narHash": "sha256-dWSzMZAGmOtMEpZzTtEKzjOCtoXKBaFFa89cKk9k0mU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "5a40e48b31ccd1069294181a3c41bc281b10f868",
+        "rev": "603b740e0219e141ca7798a62eb1e0141d26c64e",
         "type": "github"
       },
       "original": {
@@ -1313,11 +1313,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797647384,
-        "narHash": "sha256-5VMOWxiS8Qb+ZV8koliklYXhFen7zaafvR1u0BnNoW4=",
+        "lastModified": 1797679300,
+        "narHash": "sha256-H+X+DhOwhtMVVnI17h9jRWSdC0bh+9TFOWnzu7h8Q1s=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "f112674cda76c294a3da93e67d20f1453da1382d",
+        "rev": "7c6dd914df4eaa63e8af6376a895f7bcc1b0af4d",
         "type": "github"
       },
       "original": {
@@ -1357,11 +1357,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797655525,
-        "narHash": "sha256-Nw7tX6xW63ughb0j8bWFJIuIqpi9lyLQESN5fuIjdoc=",
+        "lastModified": 1797662926,
+        "narHash": "sha256-kYc7liDsRAD+3CS7oL3Ex2VZU4CWUW/1uCKYKiW4Yys=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "15fa4caa8e0e0d6ac55de904a615846b316f1ab0",
+        "rev": "8894f6f8e14a056e48b35d0c8d3dd7067f8b2cb2",
         "type": "github"
       },
       "original": {
@@ -1521,11 +1521,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797634559,
-        "narHash": "sha256-CPN5qtXDmJVT4+XVM26itQvE2+0vjeUIqR67bD3jv38=",
-        "rev": "5c75ace9b87eb79bf3c75d86e8130c207da04125",
+        "lastModified": 1797681493,
+        "narHash": "sha256-bCiMIQAJGR2WVd9fsDVXhE9qXauWLEwRYlyWxYtYm/o=",
+        "rev": "da16988e972b33dbdf40ad343fce55dd66e9ae02",
         "type": "tarball",
-        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/5c75ace9b87eb79bf3c75d86e8130c207da04125.tar.gz?rev=5c75ace9b87eb79bf3c75d86e8130c207da04125"
+        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/da16988e972b33dbdf40ad343fce55dd66e9ae02.tar.gz?rev=da16988e972b33dbdf40ad343fce55dd66e9ae02"
       },
       "original": {
         "type": "tarball",
