@@ -207,7 +207,7 @@ jobs:
             --skip-cached \
             --no-nom \
             --option fallback true \
-            --option cores 6 \
+            --option cores 5 \
             --attic-cache "$ATTIC_CACHE" \
             --flake ".#checks.x86_64-linux"
 
