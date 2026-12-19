@@ -216,7 +216,7 @@
   },
   "ghcr.io/splashcat-ink/splashcat": {
     "tag": "latest",
-    "digest": "sha256:2a46ec9605c0b0c64ced3011d698713197e02c1413468d0723c59ecd8e266339"
+    "digest": "sha256:c06e9d5522f2f74b62cb70afea9a07ad136e53fd23e442eecf6ef26098738dbc"
   },
   "ghcr.io/splashcat-ink/splashcat-assets": {
     "tag": "latest",
