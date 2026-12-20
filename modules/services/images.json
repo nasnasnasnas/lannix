@@ -13,15 +13,15 @@
   },
   "dock.mau.dev/mautrix/signal": {
     "tag": "latest",
-    "digest": "sha256:46e4b9fee0b731fbe1914f89e00b8d7dec1cc822665bc4580259103e55946a3a"
+    "digest": "sha256:84757df3ddb0f7cfb5e326b2c20a27c9d668fdc2d2c7d77fb8203586eed71426"
   },
   "dock.mau.dev/mautrix/telegram": {
     "tag": "latest",
-    "digest": "sha256:b5c31b1cb3ced8af2d52ad491fad104dc8d4c1df6e3669d4a01d0e79604d0b14"
+    "digest": "sha256:c0e229f7ddccd2c8a7b8f773e778137447fdcf3dbd2dffac2a5f6b6565b1e095"
   },
   "dock.mau.dev/gomuks/gomuks": {
     "tag": "latest",
-    "digest": "sha256:cd437c555cfc14723ea53f8d3d6b1e2ebabe69dcc634c3308a9da7b8cebeeab8"
+    "digest": "sha256:7fe7833dfb4b46ace7d477fea41697f4e517dfacdbd16bbc1e5d235bcdd43972"
   },
   "docker.io/matrixdotorg/synapse": {
     "tag": "latest",
@@ -41,7 +41,7 @@
   },
   "ghcr.io/nealol/caddy-cloudflare-l4": {
     "tag": "latest",
-    "digest": "sha256:85c8d4bf2b8332c13104339f8b41c2bb7a808483565308b1985f5353d77a4ad8"
+    "digest": "sha256:f44430baf558a5f40dd98a1ef5ee53bc29d800f0a7fbd9bc2b99a24bb6b8e506"
   },
   "ghcr.io/nealol/realtime-server": {
     "tag": "latest",
@@ -125,7 +125,7 @@
   },
   "nextcloud": {
     "tag": "stable",
-    "digest": "sha256:f062a1886476b433a7ded69f2ca1d17937ceba0f9c08476a4328f0df020428f0"
+    "digest": "sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc"
   },
   "nzbdav/nzbdav": {
     "tag": "latest",
@@ -139,7 +139,7 @@
   "postgres:latest": {
     "name": "postgres",
     "tag": "latest",
-    "digest": "sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c9270984041e274027"
+    "digest": "sha256:f8f9045d6c44914ba11f543c384de341695e210d2af440c6b82a409de20a80c6"
   },
   "rclone/rclone": {
     "tag": "latest",
@@ -196,7 +196,7 @@
   },
   "ghcr.io/mollyim/mollysocket": {
     "tag": "latest",
-    "digest": "sha256:a1d2e03e2f49a7b01148b2955a3a67805a6f7b09de98e0b1e29b36d726650fff"
+    "digest": "sha256:c600505383cfbe6a9fc136ddfbcc01a7729730c77447cf4021d260384b23d9c8"
   },
   "ghcr.io/element-hq/matrix-authentication-service": {
     "tag": "latest",
