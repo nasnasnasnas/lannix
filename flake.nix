@@ -28,6 +28,10 @@
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    fenix = {
+      url = "github:nix-community/fenix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     flake-file.url = "github:denful/flake-file";
     flake-parts.url = "github:hercules-ci/flake-parts";
     helium = {
@@ -111,8 +115,8 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     tern = {
-      url = "github:theoparis/nix-tern";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      url = "github:stencil-hq/tern/v1.0.0";
+      flake = false;
     };
     umbriel.url = "github:noctalia-dev/umbriel";
     winapps = {

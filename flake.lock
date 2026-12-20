@@ -259,10 +259,31 @@
     "fenix": {
       "inputs": {
         "nixpkgs": [
+          "nixpkgs-unstable"
+        ],
+        "rust-analyzer-src": "rust-analyzer-src"
+      },
+      "locked": {
+        "lastModified": 1797768663,
+        "narHash": "sha256-5nsFIfTtv6JMJFBIEXNWG6CcFXVPQQ2MLP97Z/6BXGA=",
+        "owner": "nix-community",
+        "repo": "fenix",
+        "rev": "66700cdbbb2ce4ba0009665bcb008f4525d4aaf2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "fenix",
+        "type": "github"
+      }
+    },
+    "fenix_2": {
+      "inputs": {
+        "nixpkgs": [
           "nirinit",
           "nixpkgs"
         ],
-        "rust-analyzer-src": "rust-analyzer-src"
+        "rust-analyzer-src": "rust-analyzer-src_2"
       },
       "locked": {
         "lastModified": 1797112326,
@@ -899,7 +920,7 @@
     },
     "nirinit": {
       "inputs": {
-        "fenix": "fenix",
+        "fenix": "fenix_2",
         "nixpkgs": [
           "nixpkgs-unstable"
         ]
@@ -1418,6 +1439,7 @@
         "bun2nix": "bun2nix",
         "cider": "cider",
         "disko": "disko",
+        "fenix": "fenix",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts_4",
         "helium": "helium",
@@ -1456,6 +1478,23 @@
       }
     },
     "rust-analyzer-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797702797,
+        "narHash": "sha256-y5nvSosIciUZ0auKbAM9yuIgNDrx2PDwAnYn6ZVQpv8=",
+        "owner": "rust-lang",
+        "repo": "rust-analyzer",
+        "rev": "642572e08c39b7108e9dba45edfad95cb8966a0c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rust-lang",
+        "ref": "nightly",
+        "repo": "rust-analyzer",
+        "type": "github"
+      }
+    },
+    "rust-analyzer-src_2": {
       "flake": false,
       "locked": {
         "lastModified": 1796950381,
@@ -1719,22 +1758,19 @@
       }
     },
     "tern": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
+      "flake": false,
       "locked": {
-        "lastModified": 1792532759,
-        "narHash": "sha256-/E0X4T7G5p3VYYCxSDLt5AKswBcO5Ve81ig4pUgids4=",
-        "owner": "theoparis",
-        "repo": "nix-tern",
-        "rev": "c6b007f5d4f027acaf433b3dfdff97494c8ffa8c",
+        "lastModified": 1797755847,
+        "narHash": "sha256-Vefw5Npqw8U2Z0o1xILEBmKvL/r7lhRK5X/TdVhbB8E=",
+        "owner": "stencil-hq",
+        "repo": "tern",
+        "rev": "02e75c17b911e9dcbce7e77285e505fcf335d7f8",
         "type": "github"
       },
       "original": {
-        "owner": "theoparis",
-        "repo": "nix-tern",
+        "owner": "stencil-hq",
+        "ref": "v1.0.0",
+        "repo": "tern",
         "type": "github"
       }
     },

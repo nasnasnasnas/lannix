@@ -162,27 +162,24 @@ to a `lix` store path.
   needed. JavaScript code-skew detection and install checks stay enabled.
   Update this input independently with `nix flake update omp`. Native Rust
   compilation belongs on the CI runner rather than the desktop.
-- Tern is shared with `lilac` through `modules/apps/tern.nix`, which defines
-  `packages.tern` and the common NixOS desktop integration. It uses
-  `theoparis/nix-tern`, overridden to package the Stencil Linux x86_64
-  archive and use Fish. To update the pin, sign in to
-  [Stencil Builds](https://build.stencil.so/) in Helium’s Default profile,
-  then run from the repo root:
+- Tern is shared with `lilac` through `modules/apps/tern.nix`, which builds
+  the official open-source release from `github:stencil-hq/tern` (currently
+  `v1.0.0`, a non-flake flake input in `modules/flake/misc/imports.nix`).
+  `nix build .#tern` builds the release package without a system rebuild and
+  installs its license, icons, launcher, `tern://` URL handler, file-type
+  handlers, and XFCE terminal helper from Tern’s own `tern register` output.
+  The package targets x86_64-linux; the upstream ARM packages have not been
+  smoke-tested natively.
 
-  ```sh
-  ./download-tern.mjs
-  ```
+  To update Tern, change the tag in `modules/flake/misc/imports.nix`, run
+  `nix run .#write-flake` to regenerate `flake.nix`, then
+  `nix flake update tern`. If `rust-toolchain.toml` moves to a new nightly
+  date, refresh `rustToolchainSha256` in `modules/apps/tern.nix` with
+  `nix store prefetch-file https://static.rust-lang.org/dist/<date>/channel-rust-nightly.toml`;
+  the build verifies the fetched manifest date against the pin.
 
-  The script needs Node.js 24+ and access to Helium’s GNOME keyring. It checks
-  the archive against Stencil’s SHA-256, saves it under `~/Downloads` (or an
-  optional output directory), and prints JSON with its `version`, `path`, and
-  Nix `hash`. Update the version and hash in `modules/apps/tern.nix`, then
-  import and upload the archive as described below.
-
-  The expected hash is pinned in `modules/apps/tern.nix`; the archive is not
-  part of this repo. `nix build .#tern` builds the shared package without a
-  system rebuild. Both hosts use the same pin, Fish override, WebKit/GIO TLS
-  environment, runtime library fix, and desktop entry. `lilac` additionally
+  Both hosts use the same pin and runtime library fix (`patchelf` RPATH for
+  WebKit/GIO and PAM/pulseaudio). `lilac` additionally
   defines its `tern-remote` user service, using that same package; its
   `niri-tern` keybinding helper uses the system-installed Tern. It waits for
   the new tab's prompt, then sends `exec /run/current-system/sw/bin/fish -l`
@@ -281,13 +278,11 @@ may resolve to an IPv6 address, since this listener is IPv4-only.
 
 CI already reads `https://attic.szpunar.cloud/lannix` and trusts its signing
 key through `modules/flake/nix-cache/nix-cache.nix`. Local imports alone do not
-populate that cache. Upload the pinned source archives explicitly: pushing
-the finished Tern package does not include its build-time source archive.
+populate that cache. Tern’s source is a pinned flake input fetched by Nix;
+private archives imported with `requireFile` (such as the `macOS27` icon
+archive) still need to be pushed explicitly.
 
-The cache is intentionally public, including these download artifacts; Tern
-still requires its own Stencil account sign-in.
-
-1. Import Tern’s downloaded archive using `nix store add-file` with the
+1. Import an archive using `nix-prefetch-url` or `nix store add-file` with the
    printed `path`. Save the resulting Nix store path for the push below.
    For other archives, use their import commands above.
 2. Install `attic-client` or enter a Nix shell containing it.
@@ -309,11 +304,11 @@ still requires its own Stencil account sign-in.
    bash -c 'read -rsp "Attic push token: " token; printf "\n"; attic login personal https://attic.szpunar.cloud/ "$token"'
    ```
 
-4. Push each changed source path. For Tern, use the path printed by
-   `nix store add-file`:
+4. Push each changed source path. For imported archives, use the store path
+   printed by `nix-prefetch-url` or `nix store add-file`:
 
    ```sh
-   attic push --no-closure personal:lannix /nix/store/<imported-Tern-archive>
+   attic push --no-closure personal:lannix /nix/store/<imported-archive>
    ```
 
    Here `personal` is the server name chosen during `attic login`. Repeat the
