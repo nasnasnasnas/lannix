@@ -220,7 +220,7 @@
   },
   "ghcr.io/splashcat-ink/splashcat-assets": {
     "tag": "latest",
-    "digest": "sha256:3c582a48dbadd0dfb4cc019390649dbb4e7819b7d0cb76e4544c88694fbc148b"
+    "digest": "sha256:64db8fde71266a1311bc1d30d1f89937b01081e0860c77f4a65922b18b39fd48"
   },
   "ghcr.io/splashcat-ink/splashcat-image-render": {
     "tag": "latest",
