@@ -216,11 +216,11 @@
   },
   "ghcr.io/splashcat-ink/splashcat": {
     "tag": "latest",
-    "digest": "sha256:c06e9d5522f2f74b62cb70afea9a07ad136e53fd23e442eecf6ef26098738dbc"
+    "digest": "sha256:64e6bb1ebe49e9040200c2b81eaa54adf7141a140d8d5740e13740909ae79e43"
   },
   "ghcr.io/splashcat-ink/splashcat-assets": {
     "tag": "latest",
-    "digest": "sha256:0c9d62357731cc88966e618e5f08fd42a8fabe8da6388de0f87564d1da241a1a"
+    "digest": "sha256:3c582a48dbadd0dfb4cc019390649dbb4e7819b7d0cb76e4544c88694fbc148b"
   },
   "ghcr.io/splashcat-ink/splashcat-image-render": {
     "tag": "latest",

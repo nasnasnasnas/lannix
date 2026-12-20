@@ -159,8 +159,10 @@ in {
           command = ["daphne" "-b" "0.0.0.0" "-p" "8080" "--proxy-headers" "splashcat.asgi:application"];
           healthcheck = httpHealth [
             "CMD" "python" "-c"
-            "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health-check/', timeout=3).close()"
-          ];
+            "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/ready-check/', timeout=7).close()"
+          ] // {
+            timeout = "8s";
+          };
         })
         (runApp // {
           container_name = "splashcat-worker";
