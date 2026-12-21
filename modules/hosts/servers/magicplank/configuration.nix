@@ -42,17 +42,7 @@
         bun
         htop
         dua
-        master.kdePackages.plasma-bigscreen
-        master.kdePackages.plasma-nm
         unstable.vacuum-tube
-      ];
-
-      # Use nixpkgs-master only for kdePackages (Plasma 6 etc.)
-      nixpkgs.overlays = [
-        (final: _prev: {
-          kdePackages = final.unstable.kdePackages;
-        })
-        inputs.nix-cachyos-kernel.overlays.default
       ];
 
       nix.settings.trusted-users = [ "magicbox" ];
