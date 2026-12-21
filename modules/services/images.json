@@ -37,7 +37,7 @@
   },
   "ghcr.io/lukegus/termix": {
     "tag": "latest",
-    "digest": "sha256:3b893227a5a4bb45104b7ba07a7b4520b1b5c571a27eb08a32a7ea7a203712a5"
+    "digest": "sha256:7d91608715874d2739ddb3f8a5510046ee155fee125559d08174b4b24380a314"
   },
   "ghcr.io/nealol/caddy-cloudflare-l4": {
     "tag": "latest",
