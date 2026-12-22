@@ -47,7 +47,7 @@
       };
 
       nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.default ];
-      boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-x86_64-v3";
+      # boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-x86_64-v3";
 
       # nix.settings.substituters = [ "https://attic.xuyh0120.win/lantian" ];
       # nix.settings.trusted-public-keys = [ "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=" ];
@@ -64,6 +64,7 @@
         packages = with pkgs; [];
         openssh.authorizedKeys.keys = [
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5TLqC2CVL78/Clc5Rc4FKQGJP1FbUKpV7N1kU/+WIw"
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIQE1xp7my+LZ+ReTDg1kf/orVLCB7cOBPfsdRnqin1u"
         ];
       };
 
