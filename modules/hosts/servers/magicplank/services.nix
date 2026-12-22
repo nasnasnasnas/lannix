@@ -4,6 +4,7 @@ let
     "/etc/caddy/observability/magicbox.auth"
     "/etc/caddy/observability/magicplank.auth"
     "/etc/caddy/observability/remotebox.auth"
+    "/etc/caddy/observability/Savannah.auth"
   ];
   matrixAuth = {
     networks = [ "synapse-net" ];
@@ -72,6 +73,8 @@ in
           "op://Secrets/Observability Ingestion magicplank/caddy-auth";
         "/etc/caddy/observability/remotebox.auth" =
           "op://Secrets/Observability Ingestion remotebox/caddy-auth";
+        "/etc/caddy/observability/Savannah.auth" =
+          "op://Secrets/Observability Ingestion Savannah/caddy-auth";
       };
     };
     projects = with inputs.self.services; {
