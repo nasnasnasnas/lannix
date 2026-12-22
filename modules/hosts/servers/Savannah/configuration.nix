@@ -36,7 +36,7 @@
         htop
         dua
       ];
-      
+
       boot.loader.systemd-boot.enable = true;
       boot.loader.efi.canTouchEfiVariables = true;
 
@@ -67,6 +67,10 @@
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIQE1xp7my+LZ+ReTDg1kf/orVLCB7cOBPfsdRnqin1u"
         ];
       };
+
+      users.users.root.openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM+9gEtoUZS0D6LAu7Jz8WnIRrKNna2zfH6F7QxzaeZa"
+      ];
 
       services.openssh.enable = true;
       # Leave IPv6 :22 to Forgejo (published by its container); host sshd stays on
