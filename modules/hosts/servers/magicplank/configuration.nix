@@ -51,7 +51,7 @@
         enable = true;
       };
 
-      # nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.default ];
+      nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.default ];
       # zen4 LTO takes too long to build; share lilac's x86_64-v3 kernel build instead.
       boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-x86_64-v3";
 
