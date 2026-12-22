@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       hosts:
-        description: "Hosts to deploy (space- or comma-separated). Defaults to all three servers."
+        description: "Hosts to deploy (space- or comma-separated). Defaults to all four servers."
         required: false
         default: ""
         type: string
@@ -157,12 +157,13 @@ jobs:
               magicbox) echo "100.83.201.118" ;;
               remotebox) echo "100.117.147.116" ;;
               magicplank) echo "100.100.165.5" ;;
+              Savannah) echo "100.112.243.18" ;;
               *) echo "Unknown host: $1" >&2; return 1 ;;
             esac
           }
 
           case "$JOB_TARGETS" in
-            others) DEFAULT="remotebox magicbox" ;;
+            others) DEFAULT="remotebox magicbox Savannah" ;;
             magicplank) DEFAULT="magicplank" ;;
             *) echo "Unknown JOB_TARGETS=$JOB_TARGETS" >&2; exit 1 ;;
           esac
@@ -269,12 +270,13 @@ jobs:
               magicbox) echo "100.83.201.118" ;;
               remotebox) echo "100.117.147.116" ;;
               magicplank) echo "100.100.165.5" ;;
+              Savannah) echo "100.112.243.18" ;;
               *) echo "Unknown host: $1" >&2; return 1 ;;
             esac
           }
 
           case "$JOB_TARGETS" in
-            others) DEFAULT="remotebox magicbox" ;;
+            others) DEFAULT="remotebox magicbox Savannah" ;;
             magicplank) DEFAULT="magicplank" ;;
             *) echo "Unknown JOB_TARGETS=$JOB_TARGETS" >&2; exit 1 ;;
           esac
