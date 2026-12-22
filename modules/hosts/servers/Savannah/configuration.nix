@@ -46,8 +46,15 @@
         enable = true;
       };
 
+      systemd.oomd.enable = true;
+      boot.zswap = {
+        enable = true;
+        compressor = "zstd";
+        maxPoolPercent = 20;
+      };
+
       nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.default ];
-      # boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-x86_64-v3";
+      boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-x86_64-v3";
 
       # nix.settings.substituters = [ "https://attic.xuyh0120.win/lantian" ];
       # nix.settings.trusted-public-keys = [ "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=" ];
