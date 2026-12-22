@@ -21,7 +21,7 @@ env:
 
 jobs:
   build-and-cache:
-    runs-on: native
+    runs-on: native-Savannah
     timeout-minutes: 360
     defaults:
       run:
