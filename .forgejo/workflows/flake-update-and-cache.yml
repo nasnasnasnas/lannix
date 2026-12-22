@@ -203,11 +203,11 @@ jobs:
           set -euo pipefail
           nix-fast-build \
             --eval-workers 2 \
-            -j 6 \
+            -j 5 \
             --skip-cached \
             --no-nom \
             --option fallback true \
-            --option cores 8 \
+            --option cores 12 \
             --attic-cache "$ATTIC_CACHE" \
             --flake ".#checks.x86_64-linux"
 
