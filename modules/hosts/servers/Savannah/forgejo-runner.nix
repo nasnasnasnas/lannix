@@ -33,7 +33,7 @@
           "debian-latest:docker://debian:latest"
           "ubuntu-latest:docker://ubuntu:latest"
           "rust-latest:docker://rust:latest"
-          "native:host"
+          "native-Savannah:host"
         ];
         hostPackages = with pkgs; [
           bash
