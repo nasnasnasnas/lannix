@@ -21,7 +21,7 @@ env:
 
 jobs:
   build-and-cache:
-    runs-on: native
+    runs-on: native-Savannah
     timeout-minutes: 360
     defaults:
       run:
@@ -203,11 +203,11 @@ jobs:
           set -euo pipefail
           nix-fast-build \
             --eval-workers 2 \
-            -j 4 \
+            -j 5 \
             --skip-cached \
             --no-nom \
             --option fallback true \
-            --option cores 5 \
+            --option cores 12 \
             --attic-cache "$ATTIC_CACHE" \
             --flake ".#checks.x86_64-linux"
 
