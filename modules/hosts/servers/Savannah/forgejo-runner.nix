@@ -1,5 +1,9 @@
 {inputs, ...}: {
   flake.modules.nixos.Savannah = {pkgs, ...}: {
+    imports = [
+      inputs.self.modules.nixos.arion
+    ];
+
     services.onepassword-secrets = {
       enable = true;
       secrets = {
