@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.nixos.magicplank = {pkgs, ...}: {
+  flake.modules.nixos.Savannah = {pkgs, ...}: {
     services.onepassword-secrets = {
       enable = true;
       secrets = {
