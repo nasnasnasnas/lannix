@@ -89,7 +89,7 @@
   },
   "linuxserver/bazarr": {
     "tag": "latest",
-    "digest": "sha256:c1673816321156b904af9b7e6415ea547ae9622e4acc375358f1e1eb9ed1e904"
+    "digest": "sha256:80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa"
   },
   "linuxserver/jellyfin": {
     "tag": "latest",
