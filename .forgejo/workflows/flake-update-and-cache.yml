@@ -2,7 +2,7 @@ name: flake-update-and-cache
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # - cron: "0 */6 * * *"
   workflow_dispatch:
   # When someone commits a new flake.lock, build + cache immediately so
   # hosts are ready to deploy without waiting for the next scheduled run.
