@@ -17,10 +17,16 @@ output "HDMI-A-1" {
     scale 1.5
     position x=0 y=-45
 }
-output "DP-1" {
+output "LG Electronics LG Ultra HD 0x0003CCD5" {
     mode "3840x2160@60.000"
     scale 1.5
     position x=5120 y=0
+}
+// Virtual monitor for Sunshine (sunshine.nix), present only while streaming.
+output "DP-1" {
+    mode "3840x2160"
+    scale 1
+    position x=7680 y=0
 }
 cursor {
     xcursor-theme "breeze_cursors"
@@ -63,6 +69,11 @@ window-rule {
 window-rule {
     match title="^Picture.in.[Pp]icture$"
     open-floating true
+}
+window-rule {
+    match app-id="^astrobot-stream$"
+    open-on-output "DP-1"
+    open-fullscreen true
 }
 window-rule {
     geometry-corner-radius 8

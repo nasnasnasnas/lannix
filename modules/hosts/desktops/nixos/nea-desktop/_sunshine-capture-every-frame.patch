@@ -1,0 +1,62 @@
+diff -r a/src/platform/linux/wayland.cpp b/src/platform/linux/wayland.cpp
+--- a/src/platform/linux/wayland.cpp	2026-12-23 23:38:53.715038773 -0500
++++ b/src/platform/linux/wayland.cpp	2026-12-23 23:38:53.721409058 -0500
+@@ -507,9 +507,10 @@
+     // Store for cleanup
+     self->current_wl_buffer = buffer;
+ 
+-    // Start the actual copy
++    // Start the actual copy, done with the next new frame. A plain copy takes what is on screen at
++    // that moment, and sampling with a timer repeats and skips frames.
+     zwp_linux_buffer_params_v1_destroy(params);
+-    zwlr_screencopy_frame_v1_copy(frame, buffer);
++    zwlr_screencopy_frame_v1_copy_with_damage(frame, buffer);
+   }
+ 
+   // Buffer params failed callback
+@@ -571,7 +572,7 @@
+     status = REINIT;
+   }
+ 
+-  // Only called if using zwlr_screencopy_frame_v1_copy_with_damage()
++  // The whole frame is copied, so the damage is not needed
+   void dmabuf_t::damage(
+     zwlr_screencopy_frame_v1 *frame,
+     std::uint32_t x,
+diff -r a/src/platform/linux/wlgrab.cpp b/src/platform/linux/wlgrab.cpp
+--- a/src/platform/linux/wlgrab.cpp	2026-12-23 23:38:53.714793354 -0500
++++ b/src/platform/linux/wlgrab.cpp	2026-12-23 23:38:53.720875979 -0500
+@@ -175,7 +175,10 @@
+       auto to = std::chrono::steady_clock::now() + timeout;
+ 
+       // Dispatch events until we get a new frame or the timeout expires
+-      dmabuf.listen(interface.screencopy_manager, interface.dmabuf_interface, &interface.supported_modifiers, output, cursor);
++      // A request that timed out is still queued in the compositor: keep waiting for it.
++      if (dmabuf.status != dmabuf_t::WAITING) {
++        dmabuf.listen(interface.screencopy_manager, interface.dmabuf_interface, &interface.supported_modifiers, output, cursor);
++      }
+       do {
+         auto remaining_time_ms = std::chrono::duration_cast<std::chrono::milliseconds>(to - std::chrono::steady_clock::now());
+         if (remaining_time_ms.count() < 0 || !display.dispatch(remaining_time_ms)) {
+@@ -218,7 +221,9 @@
+       sleep_overshoot_logger.reset();
+ 
+       while (true) {
+-        platf::handle_pacing(next_frame, delay, sleep_overshoot_logger);
++        // The compositor paces the capture (copy_with_damage). A timer at the full interval would
++        // ask too late for some frames; half of it only limits the rate on faster monitors.
++        platf::handle_pacing(next_frame, delay / 2, sleep_overshoot_logger);
+ 
+         std::shared_ptr<platf::img_t> img_out;
+         auto status = snapshot(pull_free_image_cb, img_out, 1000ms, *cursor);
+@@ -371,7 +376,9 @@
+       sleep_overshoot_logger.reset();
+ 
+       while (true) {
+-        platf::handle_pacing(next_frame, delay, sleep_overshoot_logger);
++        // The compositor paces the capture (copy_with_damage). A timer at the full interval would
++        // ask too late for some frames; half of it only limits the rate on faster monitors.
++        platf::handle_pacing(next_frame, delay / 2, sleep_overshoot_logger);
+ 
+         std::shared_ptr<platf::img_t> img_out;
+         auto status = snapshot(pull_free_image_cb, img_out, 1000ms, *cursor);

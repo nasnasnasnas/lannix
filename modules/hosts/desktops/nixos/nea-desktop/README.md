@@ -274,6 +274,52 @@ If a connection fails, check Tailscale connectivity and that the tailnet policy
 allows TCP 5900 to this desktop. Use the IPv4 above rather than a hostname that
 may resolve to an IPv6 address, since this listener is IPv4-only.
 
+## Game streaming with Sunshine
+
+`sunshine.nix` starts Sunshine with Nea's Niri session. Each app in Moonlight
+turns on a virtual 3840x2160@60 monitor on the RX 9070 XT's empty `DP-1`
+connector, streams only that monitor, and removes it when the app is quit.
+Keep `DP-1` unplugged; the service refuses to override a real monitor.
+
+- **Astro Bot** runs `astrohybrid-stream`, which starts the game at 4K60 from
+  `~/Games/AstroHybrid-nea`. It follows the launcher's (`astrohybrid`) settings
+  except cheats, the window and the frame limit.
+- **Astro Bot (record)** also saves the controller input and every frame's time
+  to `~/.local/state/astrohybrid/recordings`. It plays the game folder linked at
+  `~/.local/state/astrohybrid/record-game` when there is one.
+  `astrohybrid-pad replay <pad.bin>` plays a recording back.
+- **Virtual Desktop** shows the empty monitor, for testing or other games.
+
+`~/Games/AstroHybrid-nea` is a custom build of AstroHybrid 1.2.41 with open
+upstream pull requests, from the `nea` branch of `~/src/pcportastrobot`. Its
+updater is off. To run an official release instead, set `ASTROHYBRID_DIR`:
+
+```sh
+ASTROHYBRID_DIR=~/Downloads/AstroBotPC-AstroHybrid-1.2.41-Linux-x64 astrohybrid
+```
+
+`astrohybrid-prepare-shaders` compiles the known shaders before playing (about
+20 seconds). Run it again after changing Upscaling, updating Mesa, or rebuilding
+the game in the launcher.
+
+The build starts the game with the engine settings of the Windows release
+(`Tools/linux/u59-preset.json`). To go back to the engine's defaults, start the
+launcher with `ASTROHYBRID_PRESET=0 astrohybrid`.
+
+Sunshine carries a patch (`_sunshine-capture-every-frame.patch`) that sends every
+new frame once instead of sampling the screen with a timer. If it stops applying
+after an update, dropping it only brings back occasional uneven motion.
+
+Before the first stream, open <https://localhost:47990> on the desktop, create
+the login, and enter the PIN Moonlight shows. The web UI only accepts this PC;
+apps and settings come from `sunshine.nix`.
+
+```sh
+systemctl start virtual-display   # monitor on, without Sunshine
+systemctl stop virtual-display    # monitor off
+journalctl --user -u sunshine -n 50 --no-pager
+```
+
 ## CI source caching
 
 CI already reads `https://attic.szpunar.cloud/lannix` and trusts its signing
