@@ -75,7 +75,7 @@ jobs:
           set -euo pipefail
           nix-fast-build \
             --eval-workers 2 \
-            -j 5 \
+            -j 3 \
             --skip-cached \
             --no-nom \
             --option fallback true \

@@ -10,7 +10,7 @@ concurrency:
 
 jobs:
   evaluate:
-    runs-on: native
+    runs-on: native-Savannah
     timeout-minutes: 60
     defaults:
       run:
@@ -61,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           # nix-eval-jobs reports individual evaluation failures as JSON rows.
-          nix-eval-jobs --flake .#checks --force-recurse --workers 2 --show-trace \
+          nix-eval-jobs --flake .#checks --force-recurse --workers 8 --show-trace \
             | jq --slurp --exit-status '
                 if any(.[]; has("error")) then
                   error(map(select(has("error"))) | tojson)
