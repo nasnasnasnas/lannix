@@ -60,14 +60,13 @@
         environment.shellAliases = lib.mkIf cfg.addShellAlias {
           set-fan-speed = "${lib.getExe (pkgs.writeShellApplication {
             name = "PowerEdge-Set-Fan-Speed";
-            runtimeInputs = with pkgs; [ systemd ];
             text = ''
               FANSPEED="''${1:-${toString cfg.fanSpeedPercent}}"
               if ! [[ "$FANSPEED" =~ ^(100|[1-9]?[0-9])$ ]]; then
                 echo "Fan speed must be a whole number between 0 and 100" >&2
                 exit 1
               fi
-              run0 ${lib.getExe applyFanSpeedAsRoot} "$FANSPEED"
+              sudo ${lib.getExe applyFanSpeedAsRoot} "$FANSPEED"
             '';
           })}";
         };
