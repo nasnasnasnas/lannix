@@ -12,19 +12,19 @@
       # Use the Linux x86-64 client recommended by Sunbird's prerelease manifest:
       # https://assets.sunbird.tools/prerelease/discord.json
       # Discord's full.distro is a brotli-compressed tar of the unpacked client.
-      version = "2.0.101321";
+      version = "2.0.101652";
 
       phoenix = pkgs.fetchurl {
         url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/${version}/full.distro";
-        hash = "sha256-UMvHljG9H0JvAbd1MzwMLVeapOVlwifYu7X+OMYShXc=";
+        hash = "sha256-UXd5pUiBUTFOCiiwI3ZQm+iWwF7L/iNf0GJpO/kaZN0=";
       };
 
-      # Sunbird's prerelease loader 2026.12.13.2208-6e2a14fcb-pre.1797199733.
-      # The URL rolls forward; this binary matches CRC-32 1133220015 in
+      # Sunbird's prerelease loader 2026.12.23.1730-8c0f8bf4c-pre.1798047049.
+      # The URL rolls forward; this binary matches CRC-32 2201018178 in
       # https://assets.sunbird.tools/prerelease/version.json.
       sunbirdLoader = pkgs.fetchurl {
         url = "https://assets.sunbird.tools/prerelease/plugins/libphoenix-linux-x86_64.so";
-        hash = "sha256-5/weCBCQSCToHVmQXyagXa+0BAdl3SfiZoQeyZPqLVs=";
+        hash = "sha256-0WrpNKcQd5mtnZqs7e2ggVcW5W3UBucFJLKZCw/HlF4=";
       };
 
       # Phoenix no longer bundles a desktop icon. Use Sunbird's own artwork.
