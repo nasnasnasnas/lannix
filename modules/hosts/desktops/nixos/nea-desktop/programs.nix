@@ -48,6 +48,7 @@
       microsoft-edge
       fastfetch
       prismlauncher
+      lutris
       lunar-client
       powertop
       rustup

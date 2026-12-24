@@ -125,6 +125,22 @@
       ppdSupport = true;
     };
     services.cpupower-gui.enable = true;
+    # cpupower-gui 1.0.0 declares `config`'s `apply` as a positional
+    # store_true, which Python 3.14 argparse rejects at parser build time,
+    # crashing every invocation. Positional store_true always evaluated True,
+    # so an optional flag defaulting to True keeps `cpupower-gui config` applying.
+    nixpkgs.overlays = [
+      (_: prev: {
+        cpupower-gui = prev.cpupower-gui.overridePythonAttrs (old: {
+          postPatch =
+            (old.postPatch or "")
+            + ''
+              substituteInPlace cpupower_gui/cpupower-gui.in \
+                --replace-fail '"apply", action="store_true",' '"--apply", action="store_true", default=True,'
+            '';
+        });
+      })
+    ];
 
     programs._1password.enable = true;
     programs._1password-gui = {
