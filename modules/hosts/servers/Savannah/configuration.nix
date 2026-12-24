@@ -16,11 +16,21 @@
       #   #inputs.arion.nixosModules.arion
       # ];
 
+      imports = with inputs.self.modules.nixos; [
+        dell-poweredge
+      ];
+
       server-observability = {
         enable = true;
         extraPrometheusScrapeTargets = {
           # synapse = [ "127.0.0.1:19000/_synapse/metrics" ];
         };
+      };
+
+      services.dell-poweredge.fan-control = {
+        enable = true;
+        fanSpeedPercent = 18;
+        addShellAlias = true;
       };
 
       environment.systemPackages = with pkgs; [
