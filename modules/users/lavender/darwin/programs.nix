@@ -31,9 +31,9 @@ in {
       prismlauncher
       vesktop
 
-      unstable.jetbrains.webstorm
-      unstable.jetbrains.idea
-      unstable.jetbrains.rust-rover
+      unstable.webstorm
+      unstable.intellij-idea
+      unstable.rust-rover
 
       hyfetch
       fastfetch

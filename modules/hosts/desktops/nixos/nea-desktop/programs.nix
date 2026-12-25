@@ -38,7 +38,7 @@
       alacritty
       # Stable's Toolbox 3.1.0 archive is unavailable; use the locked newer release.
       unstable.jetbrains-toolbox
-      unstable.jetbrains.rust-rover
+      unstable.rust-rover
       # Stable predates --repair; keep Vencord recovery available on the desktop.
       unstable.vesktop
       unstable.element-desktop

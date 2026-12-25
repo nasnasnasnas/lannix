@@ -150,13 +150,13 @@ in
         agents.junie
         agents.herdr
 
-        unstable.jetbrains.webstorm
-        unstable.jetbrains.idea
+        unstable.webstorm
+        unstable.intellij-idea
         # unstable.jetbrains.rider
-        unstable.jetbrains.rust-rover
+        unstable.rust-rover
         # unstable.jetbrains.clion
-        unstable.jetbrains.phpstorm
-        unstable.jetbrains.goland
+        unstable.phpstorm
+        unstable.goland
         unstable.antigravity-ide-fhs
         unstable.antigravity-hub
         unstable.antigravity-cli
