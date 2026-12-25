@@ -208,7 +208,7 @@
   },
   "ghcr.io/etkecc/ketesa": {
     "tag": "latest",
-    "digest": "sha256:17624d72b53bc5e9aa6912ba582c3a8cab4e89395042875897859d0e7ba65848"
+    "digest": "sha256:e118b2a2693d7efe59f8d1452fdcb670ccc71f0f87b66bc03a0b7cc0bcd2a631"
   },
   "alpine": {
     "tag": "3",
