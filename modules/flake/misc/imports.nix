@@ -90,8 +90,10 @@
     };
 
     # Use the archive to avoid Lix 2.94's Git fetcher failing on packed refs.
+    # Pin to the release tag; main tracks unreleased changes (and has shipped a
+    # broken cargoDeps hash before).
     sable = {
-      url = "https://git.sable.moe/SableClient/sable-next/archive/main.tar.gz";
+      url = "https://git.sable.moe/SableClient/sable-next/archive/v26.12.3.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 

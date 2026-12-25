@@ -1560,15 +1560,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1797980332,
-        "narHash": "sha256-xbkbcj7Kwmp2rFJvCl0UbXe4yMFkg0n/IuOp6kDaJhU=",
-        "rev": "23f6e5a60a500bcc8596b6940a839830e6269488",
+        "lastModified": 1796501944,
+        "narHash": "sha256-J88f+frvZQB99vqD3DnMjZ+6In4iaTA2F1mB2VFLhSA=",
+        "rev": "f707103f1fa9357d946a8e1463277c4b37948dab",
         "type": "tarball",
-        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/23f6e5a60a500bcc8596b6940a839830e6269488.tar.gz?rev=23f6e5a60a500bcc8596b6940a839830e6269488"
+        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/f707103f1fa9357d946a8e1463277c4b37948dab.tar.gz?rev=f707103f1fa9357d946a8e1463277c4b37948dab"
       },
       "original": {
         "type": "tarball",
-        "url": "https://git.sable.moe/SableClient/sable-next/archive/main.tar.gz"
+        "url": "https://git.sable.moe/SableClient/sable-next/archive/v26.12.3.tar.gz"
       }
     },
     "spicetify-nix": {

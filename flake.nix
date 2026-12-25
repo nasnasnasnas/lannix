@@ -107,7 +107,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sable = {
-      url = "https://git.sable.moe/SableClient/sable-next/archive/main.tar.gz";
+      url = "https://git.sable.moe/SableClient/sable-next/archive/v26.12.3.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     spicetify-nix = {
