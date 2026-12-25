@@ -17,7 +17,7 @@
   },
   "dock.mau.dev/mautrix/telegram": {
     "tag": "latest",
-    "digest": "sha256:c0e229f7ddccd2c8a7b8f773e778137447fdcf3dbd2dffac2a5f6b6565b1e095"
+    "digest": "sha256:21a412a6d41fd338a6f51a7dc68390e04cb9bba8aa53aafd27091caccbf7ff17"
   },
   "dock.mau.dev/gomuks/gomuks": {
     "tag": "latest",
