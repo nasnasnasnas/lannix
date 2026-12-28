@@ -93,7 +93,7 @@
     # Pin to the release tag; main tracks unreleased changes (and has shipped a
     # broken cargoDeps hash before).
     sable = {
-      url = "https://git.sable.moe/SableClient/sable-next/archive/v26.12.3.tar.gz";
+      url = "https://git.sable.moe/SableClient/sable-next/archive/v26.12.5.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 

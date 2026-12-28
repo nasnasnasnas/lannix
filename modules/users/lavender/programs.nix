@@ -196,8 +196,9 @@ in
         freecad
 
         unstable.signal-desktop
-
         inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.sable
+
+        unstable.feishin
       ];
 
       programs.zsh.enable = true;
