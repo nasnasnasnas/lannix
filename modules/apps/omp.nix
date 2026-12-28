@@ -6,12 +6,24 @@
     # Upstream omp 19.8.15 added emnapi to bun.lock but omitted it from
     # nix/bun.nix, so bun install tries to fetch it from npm inside the Nix
     # sandbox. Append the missing cache entry until upstream regenerates it.
-    upstreamBunNix = inputs.omp.outPath + "/nix/bun.nix";
+    upstreamSource = inputs.omp.outPath;
+    upstreamBunNix = upstreamSource + "/nix/bun.nix";
     upstreamHasEmnapi =
       (import upstreamBunNix {
         inherit (pkgs) copyPathToStore fetchFromGitHub fetchgit fetchurl;
       })
       ? "${emnapiKey}";
+    legacyVirtualModule =
+      upstreamSource + "/packages/coding-agent/scripts/legacy-pi-virtual-module.ts";
+    # Upstream's browser wasm artifact is gitignored and only built by its
+    # release pipeline, while the legacy Pi registry imports every package
+    # export. Skip the .wasm export in the Nix build until upstream ships it.
+    needsWasmExportSkip =
+      !(builtins.pathExists (upstreamSource + "/packages/natives/native/pi_natives.wasm32-wasip1.wasm"))
+      && pkgs.lib.hasInfix "\"./wasm.wasm\""
+        (builtins.readFile (upstreamSource + "/packages/natives/package.json"))
+      && !(pkgs.lib.hasInfix "subpath.endsWith(\".wasm\")"
+        (builtins.readFile legacyVirtualModule));
     bun2nix = inputs.bun2nix.packages.${system}.bun2nix;
   in {
     # Figma's remote MCP server only registers catalog clients by name, so omp
@@ -35,9 +47,8 @@
               })
             ];
           };
-      patches = (old.patches or [ ]) ++ [
-        # ./omp-opencode-client.patch
-      ];
+      patches = (old.patches or [ ])
+        ++ pkgs.lib.optional needsWasmExportSkip ./omp-skip-wasm-export.patch;
     });
   };
 }

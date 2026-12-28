@@ -60,6 +60,12 @@ jobs:
       - name: Evaluate all host configurations
         run: |
           set -euo pipefail
+          # Keep Nix archive extraction off /tmp, whose small tmpfs can run out
+          # of inodes when several flake inputs are unpacked concurrently.
+          RUNNER_TEMP="${RUNNER_TEMP:-$HOME/.cache/runner-tmp}"
+          mkdir -p "$RUNNER_TEMP"
+          export TMPDIR="$(mktemp -d "$RUNNER_TEMP/nix-eval-tmp.XXXXXX")"
+          trap 'rm -rf "$TMPDIR"' EXIT
           # nix-eval-jobs reports individual evaluation failures as JSON rows.
           nix-eval-jobs --flake .#checks --force-recurse --workers 8 --show-trace \
             | jq --slurp --exit-status '

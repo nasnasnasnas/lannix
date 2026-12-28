@@ -201,6 +201,12 @@ jobs:
         if: steps.update.outputs.changed == 'true'
         run: |
           set -euo pipefail
+          # Keep Nix archive extraction off /tmp, whose small tmpfs can run out
+          # of inodes when several flake inputs are unpacked concurrently.
+          RUNNER_TEMP="${RUNNER_TEMP:-$HOME/.cache/runner-tmp}"
+          mkdir -p "$RUNNER_TEMP"
+          export TMPDIR="$(mktemp -d "$RUNNER_TEMP/nix-build-tmp.XXXXXX")"
+          trap 'rm -rf "$TMPDIR"' EXIT
           nix-fast-build \
             --eval-workers 8 \
             -j 4 \
