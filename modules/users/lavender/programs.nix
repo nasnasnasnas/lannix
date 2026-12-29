@@ -118,7 +118,7 @@ in
         gimp3
         android-studio
         brightnessctl
-        ripgrepp
+        ripgrep
 
         # kde stuff
         kdePackages.ark
