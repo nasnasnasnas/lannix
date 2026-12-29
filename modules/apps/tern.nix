@@ -84,7 +84,8 @@
       cargoLock = {
         lockFile = ternSrc + "/Cargo.lock";
         outputHashes = {
-          "omp-voice-19.8.3" = "sha256-Nw7tX6xW63ughb0j8bWFJIuIqpi9lyLQESN5fuIjdoc=";
+          "etude-0.1.0" = "sha256-K669iQyQsvtsUBPRnwSOKy7oIhlGmrsjay2o++712So=";
+          "omp-voice-19.8.15" = "sha256-7MeqUu1PbwJfJUlpciu4tEqqR6taqaR7cjH3KZslsIc=";
         };
       };
 

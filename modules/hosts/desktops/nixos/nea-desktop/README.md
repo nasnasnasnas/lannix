@@ -163,17 +163,15 @@ to a `lix` store path.
   Update this input independently with `nix flake update omp`. Native Rust
   compilation belongs on the CI runner rather than the desktop.
 - Tern is shared with `lilac` through `modules/apps/tern.nix`, which builds
-  the official open-source release from `github:stencil-hq/tern` (currently
-  `v1.0.0`, a non-flake flake input in `modules/flake/misc/imports.nix`).
+  the official open-source release from `github:stencil-hq/tern` (tracking the
+  default branch via a non-flake flake input in `modules/flake/misc/imports.nix`).
   `nix build .#tern` builds the release package without a system rebuild and
   installs its license, icons, launcher, `tern://` URL handler, file-type
   handlers, and XFCE terminal helper from Tern’s own `tern register` output.
   The package targets x86_64-linux; the upstream ARM packages have not been
   smoke-tested natively.
 
-  To update Tern, change the tag in `modules/flake/misc/imports.nix`, run
-  `nix run .#write-flake` to regenerate `flake.nix`, then
-  `nix flake update tern`. If `rust-toolchain.toml` moves to a new nightly
+  To update Tern, run `nix flake update tern`. If `rust-toolchain.toml` moves to a new nightly
   date, refresh `rustToolchainSha256` in `modules/apps/tern.nix` with
   `nix store prefetch-file https://static.rust-lang.org/dist/<date>/channel-rust-nightly.toml`;
   the build verifies the fetched manifest date against the pin.

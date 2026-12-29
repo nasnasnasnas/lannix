@@ -1782,16 +1782,15 @@
     "tern": {
       "flake": false,
       "locked": {
-        "lastModified": 1797755847,
-        "narHash": "sha256-Vefw5Npqw8U2Z0o1xILEBmKvL/r7lhRK5X/TdVhbB8E=",
+        "lastModified": 1798498138,
+        "narHash": "sha256-kQ4aBZ6vcrMSR0HCaiK2GmXXe1gyZ9XS9znvE/zePsA=",
         "owner": "stencil-hq",
         "repo": "tern",
-        "rev": "02e75c17b911e9dcbce7e77285e505fcf335d7f8",
+        "rev": "5dfe810df0e9ed87beb69c76459cbf06cc956ccb",
         "type": "github"
       },
       "original": {
         "owner": "stencil-hq",
-        "ref": "v1.0.0",
         "repo": "tern",
         "type": "github"
       }

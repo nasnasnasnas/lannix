@@ -115,7 +115,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     tern = {
-      url = "github:stencil-hq/tern/v1.0.0";
+      url = "github:stencil-hq/tern";
       flake = false;
     };
     umbriel.url = "github:noctalia-dev/umbriel";

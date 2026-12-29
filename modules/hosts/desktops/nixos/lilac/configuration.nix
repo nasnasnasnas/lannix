@@ -85,7 +85,7 @@
     hardware.framework.enableKmod = true;
 
     boot.loader.systemd-boot.enable = true;
-    boot.loader.systemd-boot.configurationLimit = 5;
+    boot.loader.systemd-boot.configurationLimit = 10;
     boot.loader.efi.canTouchEfiVariables = true;
 
     services.logind.settings.Login.HandlePowerKey = "suspend";
