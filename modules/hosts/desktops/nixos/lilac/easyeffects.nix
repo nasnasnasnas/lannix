@@ -2,6 +2,21 @@
   flake.modules.nixos.lilac = {
     programs.dconf.enable = true;
 
+    # Keep FFTW/LSP from cache.nixos.org (they already runtime-dispatch AVX2/AVX-512).
+    # Build EasyEffects and zita-convolver for x86-64-v3 via cc-wrapper flags.
+    nixpkgs.overlays = [
+      (_: prev: let
+        v3Stdenv = prev.stdenvAdapters.withCFlags ["-march=x86-64-v3"] prev.stdenv;
+      in {
+        easyeffects = prev.easyeffects.override {
+          stdenv = v3Stdenv;
+          zita-convolver = prev.zita-convolver.override {
+            stdenv = v3Stdenv;
+          };
+        };
+      })
+    ];
+
     home-manager.users.lavender = {config, pkgs, ...}: let
       converter = pkgs.fetchFromGitHub {
         owner = "antoinecellerier";

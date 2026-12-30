@@ -37,6 +37,7 @@
       # Keep shared-secret provisioning off the public listener.
       caddyRaw = ''
         ${builtins.concatStringsSep ", " domains} {
+            encode
             import access_log
             @mas path_regexp ^/_matrix/client/[^/]+/(login|logout|refresh)(/|$)
             handle @mas {

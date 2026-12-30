@@ -7,7 +7,8 @@
     inherit (lib.lists) findFirst head optional optionals;
     inherit (lib.strings) makeLibraryPath match;
     inherit (lib.trivial) importTOML;
-    inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+    inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux isx86_64;
+    useX8664V3 = isLinux && isx86_64;
 
     ternSrc = inputs.tern;
     src = ternSrc;
@@ -57,7 +58,11 @@
 
     buildRustPackage = rustPlatform.buildRustPackage.override {
       stdenv =
-        if isLinux
+        if useX8664V3
+        then
+          pkgs.stdenvAdapters.withCFlags [ "-march=x86-64-v3" ]
+            (pkgs.stdenvAdapters.useMoldLinker pkgs.stdenv)
+        else if isLinux
         then pkgs.stdenvAdapters.useMoldLinker pkgs.stdenv
         else pkgs.stdenv;
     };
@@ -133,11 +138,15 @@
         "tern/devtools"
       ];
 
-      env = {
-        CARGO_INCREMENTAL = "0";
-        # Leave TERN_BUILD_COMMIT unset to disable self-updates.
-        TERN_VERSION = finalAttrs.version;
-      };
+      env =
+        {
+          CARGO_INCREMENTAL = "0";
+          # Leave TERN_BUILD_COMMIT unset to disable self-updates.
+          TERN_VERSION = finalAttrs.version;
+        }
+        // lib.optionalAttrs useX8664V3 {
+          RUSTFLAGS = "-C target-cpu=x86-64-v3";
+        };
 
       preBuild = ''
         manifest_date="$(sed -n 's/^date = "\(.*\)"$/\1/p' ${rustManifest})"

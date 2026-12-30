@@ -83,6 +83,7 @@ in {
     caddy = {
       extraSites = ''
         https://splashcat.ink {
+          encode
           ${tls "CF_API_TOKEN"}
           ${if live then ''
             ${assetPaths}
@@ -118,6 +119,7 @@ in {
           caddy_port = 3000;
           caddyRaw = ''
             https://${origin} {
+              encode
               ${tls "CF_API_TOKEN"}
               handle /static/* {
                 reverse_proxy splashcat-assets:8081

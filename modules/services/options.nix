@@ -400,6 +400,7 @@ in
               reverseProxy = "reverse_proxy ${entry.container_name}:${toString entry.port}";
               httpsBlock = lib.optionalString (httpsDomains != [ ]) ''
                 ${lib.concatStringsSep ", " httpsDomains} {
+                    encode
                     import access_log
                     ${reverseProxy}
 
@@ -414,6 +415,7 @@ in
               '';
               httpBlock = lib.optionalString (httpDomains != [ ]) ''
                 ${lib.concatStringsSep ", " httpDomains} {
+                    encode
                     import access_log
                     ${reverseProxy}
                 }
