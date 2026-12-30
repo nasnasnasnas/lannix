@@ -105,7 +105,7 @@
   },
   "linuxserver/prowlarr": {
     "tag": "latest",
-    "digest": "sha256:f9151e5bc1025c6d0a630d503210cdcb6bb55a7cc098562609d96a408d838902"
+    "digest": "sha256:1e7ebf860496bf38d1fd2886a8589ec13b833f56f41e5a02f2ced826292673ae"
   },
   "linuxserver/radarr": {
     "tag": "latest",
