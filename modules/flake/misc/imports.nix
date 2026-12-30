@@ -39,7 +39,7 @@
 
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
-    lazyvim.url = "github:pfassina/lazyvim-nix/v16.0.1"; # TODO: Go back to main once #117 is resolved
+    lazyvim.url = "github:pfassina/lazyvim-nix";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
     omp.url = "github:can1357/oh-my-pi";

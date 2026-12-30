@@ -151,12 +151,9 @@ to a `lix` store path.
   `programs.nix` adds libglvnd and the OpenGL driver directory to its
   `LD_LIBRARY_PATH`. Without them, ANGLE can't load `libEGL.so.1` and WebGL
   and GPU compositing are turned off.
-- oh-my-pi comes from its upstream `can1357/oh-my-pi` flake, patched by
-  `modules/apps/omp.nix` so it identifies as `opencode` during Figma MCP OAuth.
-  Figma's dynamic client registration endpoint
-  (`https://api.figma.com/v1/oauth/mcp/register`) returns 403 to every RFC 7591
-  `client_name` outside its MCP catalog; `omp-opencode-client.patch` rewrites
-  omp's `client_name` and MCP `clientInfo`, which is all Figma checks.
+- oh-my-pi comes from its upstream `can1357/oh-my-pi` flake. Upstream now
+  identifies as `Codex` during MCP OAuth dynamic client registration, so no
+  local Figma compatibility patch is applied.
   Upstream excludes native addons from worker code-skew detection, including
   freshly extracted addons in standalone binaries; no local workaround is
   needed. JavaScript code-skew detection and install checks stay enabled.
