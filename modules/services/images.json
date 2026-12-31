@@ -113,7 +113,7 @@
   },
   "linuxserver/sabnzbd": {
     "tag": "latest",
-    "digest": "sha256:382f9bd4e3f6df2abf7bcc92edada0c5bd4d4ff26eb5416f257ac54989464fa1"
+    "digest": "sha256:dfadf85afbfbc13e93454e6f281cfdfc0ede61f91430274c095d35905862466b"
   },
   "linuxserver/sonarr": {
     "tag": "latest",
