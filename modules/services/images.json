@@ -145,6 +145,10 @@
     "tag": "latest",
     "digest": "sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
   },
+  "rommapp/romm": {
+    "tag": "latest",
+    "digest": "sha256:2a25d29b01e74189b6d64565a9a71ca4c5bd578a2acf45abdc13477599da7076"
+  },
   "redis": {
     "tag": "7-alpine",
     "digest": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"

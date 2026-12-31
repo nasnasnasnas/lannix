@@ -165,6 +165,42 @@
           })
         ];
       };
+      romm = {
+        networks = ["romm-net"];
+        services = [
+          (romm {
+            domains = ["https://romm.szpunar.cloud"];
+            networks = ["romm-net"];
+            dataDir = "/var/lib/romm";
+            romsDir = "/home/magicbox/gayming";
+            dbHost = "romm-db";
+            dbPasswordFile = "/var/lib/romm/secrets/db-password";
+            authSecretKeyFile = "/var/lib/romm/secrets/auth-secret-key";
+            settings = {
+              # A 3DS compression tool, not a platform.
+              exclude.platforms = ["z3ds"];
+              system.platforms = {
+                ds = "nds";
+                ps1 = "psx";
+              };
+            };
+            environment = {
+              TZ = "America/Indiana/Indianapolis";
+              ROMM_BASE_URL = "https://romm.szpunar.cloud";
+              ROMM_SESSION_SECURE_COOKIE = "true";
+            };
+          })
+          (dedicated-postgres {
+            container_name = "romm-db";
+            networks = ["romm-net"];
+            dataDir = "/var/lib/romm/postgres";
+            db = "romm";
+            user = "romm";
+            environment.POSTGRES_PASSWORD_FILE = "/run/secrets/db_password";
+            extraVolumes = ["/var/lib/romm/secrets/db-password:/run/secrets/db_password:ro"];
+          })
+        ];
+      };
       postgres = {
         services = [
           (postgres {
