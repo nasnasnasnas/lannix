@@ -189,6 +189,12 @@
               ROMM_BASE_URL = "https://romm.szpunar.cloud";
               ROMM_SESSION_SECURE_COOKIE = "true";
             };
+            envSecrets = {
+              IGDB_CLIENT_ID = "op://Secrets/RomM Metadata Providers/IGDB Client ID";
+              IGDB_CLIENT_SECRET = "op://Secrets/RomM Metadata Providers/IGDB Client Secret";
+              STEAMGRIDDB_API_KEY = "op://Secrets/RomM Metadata Providers/SteamGridDB API Key";
+              RETROACHIEVEMENTS_API_KEY = "op://Secrets/RomM Metadata Providers/RetroAchievements API Key";
+            };
           })
           (dedicated-postgres {
             container_name = "romm-db";

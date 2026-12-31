@@ -12,10 +12,11 @@
     dbPasswordFile,
     authSecretKeyFile,
     environment ? {},
+    envSecrets ? {},
     volumes ? [],
   }: {
     container_name = "romm";
-    inherit domains image networks;
+    inherit domains image networks envSecrets;
     restart = "unless-stopped";
     caddy_port = 8080;
     depends_on.${dbHost}.condition = "service_healthy";
