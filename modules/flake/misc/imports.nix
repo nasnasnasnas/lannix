@@ -44,17 +44,13 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     omp.url = "github:can1357/oh-my-pi";
 
-    fenix = {
-      url = "github:nix-community/fenix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     helium = {
       url = "github:tomsch/helium-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     tern = {
       url = "github:stencil-hq/tern";
-      flake = false;
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     bun2nix.url = "github:nix-community/bun2nix";
