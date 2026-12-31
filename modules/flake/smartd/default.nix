@@ -14,7 +14,9 @@
         name = "ntfy-send";
         runtimeInputs = with pkgs; [ curl ];
         text = ''
-            curl -d "$SMARTD_MESSAGE" -H "X-Priority: ${lib.toString cfg.notifications.ntfy.priority}" -H "Title:${cfg.notifications.ntfy.title}" ${cfg.notifications.ntfy.ntfyUrl}
+            curl -d "$SMARTD_DEVICESTRING
+
+            $SMARTD_MESSAGE" -H "X-Priority: ${lib.toString cfg.notifications.ntfy.priority}" -H "Title:${cfg.notifications.ntfy.title}" ${cfg.notifications.ntfy.ntfyUrl}
         '';
       };
     in
