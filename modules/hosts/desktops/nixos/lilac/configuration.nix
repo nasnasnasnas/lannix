@@ -5,7 +5,6 @@
       lavender # (adds leah user + home manager config)
       inputs.nix-flatpak.nixosModules.nix-flatpak
       inputs.noctalia-greeter.nixosModules.default
-      inputs.bootvine.nixosModules.default
     ];
 
     environment.systemPackages = with pkgs; [

@@ -60,11 +60,6 @@
     bun2nix.url = "github:nix-community/bun2nix";
     bun2nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    bootvine = {
-      url = "git+https://codeberg.org/wvhulle/bootvine";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     hex = {
       # Stable release; the default `dev` branch is untested on Linux.
       url = "github:anomalyco/hex/v3.2.0";
