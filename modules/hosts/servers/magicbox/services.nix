@@ -8,6 +8,23 @@
       envSecrets = {
         CF_API_TOKEN = "op://Secrets/Caddy Cloudflare Token for HTTPS/password";
       };
+      # Public RomM name. DNS points at remotebox, which proxies here over Tailscale,
+      # so this is not a service domain (those get DNS records for this host).
+      extraSites = ''
+        https://romm.szp.lol {
+            import access_log
+            reverse_proxy romm:8080 {
+                # Keep the visitor address remotebox reports.
+                trusted_proxies 100.117.147.116
+            }
+
+            tls {
+                dns cloudflare {env.CF_API_TOKEN}
+                propagation_timeout 10m
+                resolvers 1.1.1.1
+            }
+        }
+      '';
     };
     externalNetworks = ["magicbox-network"];
     projects = with inputs.self.services; {
@@ -186,7 +203,7 @@
             };
             environment = {
               TZ = "America/Indiana/Indianapolis";
-              ROMM_BASE_URL = "https://romm.szpunar.cloud";
+              ROMM_BASE_URL = "https://romm.szp.lol";
               ROMM_SESSION_SECURE_COOKIE = "true";
             };
             envSecrets = {

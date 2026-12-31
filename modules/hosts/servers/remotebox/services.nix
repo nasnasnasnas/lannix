@@ -14,6 +14,27 @@ in {
       envSecrets = {
         CF_API_TOKEN = "op://Secrets/Caddy Cloudflare Token for HTTPS/password";
       };
+      # RomM runs on magicbox; its Caddy serves this name to us over Tailscale.
+      # (Registered in configuration.nix host.caddyDomains.)
+      extraSites = splashcatService.caddy.extraSites + ''
+        https://romm.szp.lol {
+            encode
+            import access_log
+            reverse_proxy https://100.83.201.118 {
+                # Caddy otherwise sends the upstream address as Host.
+                header_up Host {host}
+                transport http {
+                    tls_server_name romm.szp.lol
+                }
+            }
+
+            tls {
+                dns cloudflare {env.CF_API_TOKEN}
+                propagation_timeout 10m
+                resolvers 1.1.1.1
+            }
+        }
+      '';
     };
     projects = {
       splashcat = splashcatService.project;

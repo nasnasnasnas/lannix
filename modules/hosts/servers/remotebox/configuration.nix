@@ -136,6 +136,9 @@
       useRoutingFeatures = "server";
     };
 
+    # Off-host sites in services.nix caddy.extraSites need explicit DNS registration.
+    host.caddyDomains = ["https://romm.szp.lol"];
+
     networking.firewall.allowedTCPPorts = [
       22
       80
