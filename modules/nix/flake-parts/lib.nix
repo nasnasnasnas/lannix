@@ -93,7 +93,6 @@ in {
             nix.settings.experimental-features = ["nix-command" "flakes"];
             nixpkgs.config.allowUnfree = true;
             nixpkgs.overlays = [
-              pythonDocSearchScorerOverlay
               (final: _prev:
                 (inputs.self.packages.${system} or {})
                 // {

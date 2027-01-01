@@ -181,7 +181,7 @@ in
         unstable.typst
         unstable.tinymist
         unstable.typstyle
-        zotero
+        # zotero
 
         inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.radaromega
         (unstable.vivaldi.override {
