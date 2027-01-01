@@ -48,13 +48,11 @@ to a `lix` store path.
   occupied, `#3A3A3C` empty) instead of palette colors, without a hover tint.
   Noctalia picks pill text color by fill luminance; these grays keep it white.
 - Apple's San Francisco and New York fonts (`modules/apps/apple-fonts.nix`,
-  fetched from Apple's developer site) are the fontconfig defaults: SF Pro
+  mirrored in the Forgejo package registry) are the fontconfig defaults: SF Pro
   Text for sans-serif, New York for serif, and SF Mono for monospace. GTK
   (`gtk.font`, GSettings document/monospace fonts), qt6ct, Noctalia
   (`shell.font_family`, which the greeter syncs), and Ghostty name them
-  explicitly. Apple publishes the installers at unversioned URLs, so a new
-  release breaks the pinned hashes until they are updated. Apple's license
-  only covers use on Apple platforms.
+  explicitly. Apple's license only covers use on Apple platforms.
 - GNOME Files (Nautilus) replaces Dolphin and opens folders by default. Its
   context menu has Ghostty's own "Open in Ghostty" action, loaded through
   nautilus-python (`NAUTILUS_4_EXTENSION_DIR`). Ghostty is installed only by
@@ -81,17 +79,11 @@ to a `lix` store path.
     MacTahoe-Light-purple and the light Kvantum theme are fixed here.
   - Community templates' app-specific GTK CSS extensions, which load only
     through the built-in GTK templates.
-- Icons use the light `macOS27` theme from a private archive, packaged in
-  `icons.nix` and applied to GTK (GSettings, `settings.ini`), qt6ct, and
+- Icons use the light `macOS27` theme, packaged in `icons.nix` from the Forgejo
+  package registry and applied to GTK (GSettings, `settings.ini`), qt6ct, and
   `kdeglobals`. It covers app, place, device, and MIME icons and inherits the
-  rest from Adwaita, which is installed alongside it. Import the archive before
-  building this host, then follow the CI source caching instructions below:
-
-  ```sh
-  nix-prefetch-url file://$HOME/Downloads/macOS27.tar.gz
-  ```
-
-  Apps without a `macOS27` icon fall back to their own hicolor icons.
+  rest from Adwaita, which is installed alongside it. Apps without a `macOS27`
+  icon fall back to their own hicolor icons.
 - The top bar's left and right margins match Niri's 8 px window gaps.
 - Noctalia carries two patches: `noctalia-translucent-tooltips.patch` makes
   tooltips follow `shell.panel.transparency_mode` with compositor blur, and
@@ -315,52 +307,26 @@ systemctl stop virtual-display    # monitor off
 journalctl --user -u sunshine -n 50 --no-pager
 ```
 
-## CI source caching
+## Theme asset sources
 
-CI already reads `https://attic.szpunar.cloud/lannix` and trusts its signing
-key through `modules/flake/nix-cache/nix-cache.nix`. Local imports alone do not
-populate that cache. Tern’s source is a pinned flake input fetched by Nix;
-private archives imported with `requireFile` (such as the `macOS27` icon
-archive) still need to be pushed explicitly.
+The `macOS27` icon archive and Apple's font installers live in the `LAN`
+organization's generic packages on Forgejo (`macos27-icons` and `apple-fonts`)
+and are fetched without credentials. Attic only caches them, so eviction there
+is harmless. Do not delete a package version that a commit still pins.
 
-1. Import an archive using `nix-prefetch-url` or `nix store add-file` with the
-   printed `path`. Save the resulting Nix store path for the push below.
-   For other archives, use their import commands above.
-2. Install `attic-client` or enter a Nix shell containing it.
-3. Log in to `https://attic.szpunar.cloud/` using an Attic client token with
-   pull and push permission for `lannix` (the same kind of token as Forgejo's
-   `ATTIC_TOKEN`, not the server's signing secret).
+To publish a new version, upload the files with a Forgejo token that has
+`write:package`, using the release date as the version:
 
-   If a client token needs to be generated, run this on magicplank:
+```bash
+read -rsp "Forgejo token: " TOKEN; echo
+curl --fail-with-body \
+  --config <(printf 'header = "Authorization: token %s"\n' "$TOKEN") \
+  --upload-file SF-Pro.dmg \
+  https://git.szpunar.cloud/api/packages/LAN/generic/apple-fonts/<version>/SF-Pro.dmg
+```
 
-   ```sh
-   docker exec atticd atticadm -f /attic/server.toml make-token \
-     --sub nea --validity 1y --pull lannix --push lannix
-   ```
-
-   On the desktop, this Bash command prompts without putting the token
-   itself in shell history:
-
-   ```sh
-   bash -c 'read -rsp "Attic push token: " token; printf "\n"; attic login personal https://attic.szpunar.cloud/ "$token"'
-   ```
-
-4. Push each changed source path. For imported archives, use the store path
-   printed by `nix-prefetch-url` or `nix store add-file`:
-
-   ```sh
-   attic push --no-closure personal:lannix /nix/store/<imported-archive>
-   ```
-
-   Here `personal` is the server name chosen during `attic login`. Repeat the
-   upload when an archive pin changes. Retain the local downloads and GC roots
-   as a backup if cache retention eventually removes an unused source.
-
-   To cache the finished shared Tern package and its runtime closure as well:
-
-   ```sh
-   nix build .#tern --no-link --print-out-paths | xargs attic push personal:lannix
-   ```
-
-5. Retry CI. Its existing Attic push step caches successful build outputs;
-   no runner SSH provisioning or new cache is needed.
+Every `apple-fonts` version needs all three installers (`SF-Pro.dmg`,
+`SF-Mono.dmg`, `NY.dmg`), available from
+`https://devimages-cdn.apple.com/design/resources/download/`. Then update
+`version` and the hashes (`nix hash file <file>`) in
+`modules/apps/apple-fonts.nix` or `icons.nix`.
