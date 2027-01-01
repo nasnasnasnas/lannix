@@ -5,21 +5,14 @@
     pkgs,
     ...
   }: let
-    # Import the downloaded archive and push its fixed-output store path to
-    # Attic so CI can substitute it; see README.md.
-    macos27-icon-theme = pkgs.stdenvNoCC.mkDerivation {
+    # The archive lives in the Forgejo package registry; see README.md.
+    macos27-icon-theme = pkgs.stdenvNoCC.mkDerivation rec {
       pname = "macos27-icon-theme";
       version = "2026-11-02";
 
-      src = pkgs.requireFile {
-        name = "macOS27.tar.gz";
+      src = pkgs.fetchurl {
+        url = "https://git.szpunar.cloud/api/packages/LAN/generic/macos27-icons/${version}/macOS27.tar.gz";
         hash = "sha256-oYdLADXQSwvuutRU1wVtEcthtR5lvuawmzSW6KOSeg0=";
-        message = ''
-          Import the icon archive with:
-            nix-prefetch-url file://$HOME/Downloads/macOS27.tar.gz
-          Push the imported archive to the lannix Attic cache for CI;
-          see modules/hosts/desktops/nixos/nea-desktop/README.md.
-        '';
       };
       # The archive also carries macOS27-Dark; only the light theme is used.
       sourceRoot = "macOS27";

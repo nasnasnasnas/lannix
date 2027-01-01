@@ -4,10 +4,12 @@
     lib,
     ...
   }: let
-    # Apple publishes these at unversioned URLs; a new release changes the
-    # hash, so re-run nix-prefetch-url on the URL and update it here.
+    # Apple publishes these at unversioned URLs and replaces them in place, so
+    # each release is mirrored to the Forgejo package registry under its date.
+    # To update, see modules/hosts/desktops/nixos/nea-desktop/README.md.
+    version = "2026-12-15";
     dmgs = {
-      SF-Pro = "sha256-loqzuLH5LC2K9h6waA9cIiTE541ZuYa/AEUCp/wBKRg=";
+      SF-Pro = "sha256-W5FliCV8KIw7PISpE96NUmipbppqCYofjZFgQodGBcY=";
       SF-Mono = "sha256-bUoLeOOqzQb5E/ZCzq0cfbSvNO1IhW1xcaLgtV2aeUU=";
       NY = "sha256-HC7ttFJswPMm+Lfql49aQzdWR2osjFYHJTdgjtuI+PQ=";
     };
@@ -17,11 +19,11 @@
     # only covers use on Apple platforms.
     packages.apple-fonts = pkgs.stdenvNoCC.mkDerivation {
       pname = "apple-fonts";
-      version = "2026-11-02";
+      inherit version;
 
       srcs = lib.mapAttrsToList (name: hash:
         pkgs.fetchurl {
-          url = "https://devimages-cdn.apple.com/design/resources/download/${name}.dmg";
+          url = "https://git.szpunar.cloud/api/packages/LAN/generic/apple-fonts/${version}/${name}.dmg";
           inherit hash;
         })
       dmgs;
