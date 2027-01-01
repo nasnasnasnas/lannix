@@ -1,21 +1,8 @@
-{
-  inputs,
-  self,
-  ...
-}:
+{inputs, ...}:
 let
   username = "lavender";
 in
 {
-  flake-file.inputs = {
-    luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-unstable";
-      };
-    };
-  };
-
   flake.modules.nixos."${username}" = {pkgs, ...}: {
     services.gvfs.enable = true;
     environment.pathsToLink = [
@@ -27,7 +14,7 @@ in
       enable = true;
       # Home Manager's discovery path must retain the host's other backends.
       extraPortals = [
-        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+        inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system}.luciole
       ];
       config = {
         common."org.freedesktop.impl.portal.FileChooser" = [
@@ -44,16 +31,14 @@ in
 
   flake.modules.homeManager."${username}-linux" =
     { pkgs, osConfig, ... }:
+    let
+      luciole = inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system}.luciole;
+    in
     {
-      imports = [ inputs.luciole.homeModules.default ];
-
       xdg.portal = {
         enable = true;
         # Home Manager's discovery path must retain the host's other backends.
-        extraPortals = [
-          inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-        ]
-        ++ osConfig.xdg.portal.extraPortals;
+        extraPortals = [luciole] ++ osConfig.xdg.portal.extraPortals;
         configPackages = osConfig.xdg.portal.configPackages;
         config = {
           common."org.freedesktop.impl.portal.FileChooser" = [
@@ -67,15 +52,12 @@ in
         };
       };
 
-      programs.luciole = {
-        enable = true;
-        checkConfig = true;
-        settings = {
+      xdg.configFile."luciole/config.toml".source =
+        (pkgs.formats.toml {}).generate "luciole-config.toml" {
           browser = {
             view_mode = "grid";
             show_hidden = false;
           };
         };
-      };
     };
 }

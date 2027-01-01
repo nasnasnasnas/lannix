@@ -1,4 +1,4 @@
-{ lib, ternLauncher }:
+{ lib, ternLauncher, shellMsg }:
 let
   once = action: { inherit action; repeat = false; };
   wheel = action: { inherit action; cooldown_ms = 150; };
@@ -102,35 +102,35 @@ in
   "Mod+Alt+Left" = "column-focus-tab-previous";
   "Mod+Alt+Right" = "column-focus-tab-next";
 
-  # Use Noctalia's capture UI instead of Niri's built-in screenshot UI.
-  "Print" = once "spawn noctalia msg screenshot-region";
-  "Ctrl+Print" = once "spawn noctalia msg screenshot-fullscreen";
-  "Alt+Print" = once "spawn noctalia msg screenshot-window";
+  # Let the active shell (Pollen or Noctalia) handle its own capture UI.
+  "Print" = once "spawn ${shellMsg} screenshot-region";
+  "Ctrl+Print" = once "spawn ${shellMsg} screenshot-fullscreen";
+  "Alt+Print" = once "spawn ${shellMsg} screenshot-window";
   "Mod+Escape" = { action = "shortcuts-inhibit-toggle"; allow_when_inhibited = true; repeat = false; };
   "Mod+Shift+E" = once "session-quit";
   "Ctrl+Alt+Delete" = once "session-quit";
   "Mod+Shift+P" = once "dpms-off";
 
-  "Mod" = once "spawn noctalia msg panel-toggle launcher";
-  "Mod+S" = once "spawn noctalia msg panel-toggle control-center";
-  "Mod+Comma" = once "spawn noctalia msg settings-toggle";
-  "Mod+V" = once "spawn noctalia msg panel-toggle clipboard";
-  "Mod+Shift+L" = once "spawn noctalia msg session lock";
+  "Mod" = once "spawn ${shellMsg} panel-toggle launcher";
+  "Mod+S" = once "spawn ${shellMsg} panel-toggle control-center";
+  "Mod+Comma" = once "spawn ${shellMsg} settings-toggle";
+  "Mod+V" = once "spawn ${shellMsg} panel-toggle clipboard";
+  "Mod+Shift+L" = once "session-lock";
   "Mod+Shift+Space" = once "spawn 1password --quick-access";
-  "Alt+Tab" = once "spawn noctalia msg window-switcher hold";
+  "Alt+Tab" = once "window-switcher-hold";
   # Framework gear key controls the auto-launching terminal scratchpad.
   "XF86AudioMedia" = once "scratchpad-toggle terminal";
   "Ctrl+XF86AudioMedia" = once "window-toggle-scratchpad terminal";
-  "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up"; allow_when_locked = true; };
-  "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down"; allow_when_locked = true; };
-  "XF86AudioMute" = { action = "spawn noctalia msg volume-mute"; allow_when_locked = true; repeat = false; };
-  "XF86AudioPlay" = { action = "spawn noctalia msg media toggle"; allow_when_locked = true; repeat = false; };
-  "XF86AudioNext" = { action = "spawn noctalia msg media next"; allow_when_locked = true; };
-  "XF86AudioPrev" = { action = "spawn noctalia msg media previous"; allow_when_locked = true; };
-  "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up"; allow_when_locked = true; };
-  "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down"; allow_when_locked = true; };
-  
-  "Super+P" = once "spawn noctalia msg caffeine-toggle";
+  "XF86AudioRaiseVolume" = { action = "spawn ${shellMsg} volume-up"; allow_when_locked = true; };
+  "XF86AudioLowerVolume" = { action = "spawn ${shellMsg} volume-down"; allow_when_locked = true; };
+  "XF86AudioMute" = { action = "spawn ${shellMsg} volume-mute"; allow_when_locked = true; repeat = false; };
+  "XF86AudioPlay" = { action = "spawn ${shellMsg} media toggle"; allow_when_locked = true; repeat = false; };
+  "XF86AudioNext" = { action = "spawn ${shellMsg} media next"; allow_when_locked = true; };
+  "XF86AudioPrev" = { action = "spawn ${shellMsg} media previous"; allow_when_locked = true; };
+  "XF86MonBrightnessUp" = { action = "spawn ${shellMsg} brightness-up"; allow_when_locked = true; };
+  "XF86MonBrightnessDown" = { action = "spawn ${shellMsg} brightness-down"; allow_when_locked = true; };
+
+  "Super+P" = once "spawn ${shellMsg} caffeine-toggle";
 }
 // lib.listToAttrs (lib.concatMap (n:
   let number = toString n; in [

@@ -1,10 +1,6 @@
-{inputs, ...}: {
+{...}: {
   flake.modules.nixos.lilac = {config, ...}: {
-    imports = [inputs.umbriel.nixosModules.default];
-    programs.umbriel.enable = true;
-
-    # Rebuild with --flake path:.#lilac while this file is untracked, then
-    # select Umbriel in Noctalia Greeter. Niri remains the default session.
+    # programs.umbriel and its packages are declared in pollen.nix.
     home-manager.users.lavender = {
       pkgs,
       lib,
@@ -28,6 +24,14 @@
         ];
         text = builtins.readFile ./_umbriel-scratchpad-tern.sh;
       };
+      shellMsgLauncher = pkgs.writeShellApplication {
+        name = "umbriel-shell-msg";
+        text = builtins.readFile ./_umbriel-shell-msg.sh;
+      };
+      noctaliaAutostart = pkgs.writeShellApplication {
+        name = "umbriel-noctalia-autostart";
+        text = builtins.readFile ./_umbriel-noctalia-autostart.sh;
+      };
       # Keep packaged appearance/shell rules, but discard its shortcut table:
       # merging it would retain conflicting Niri and Umbriel defaults.
       defaults = pkgs.runCommand "umbriel-defaults.toml" {} ''
@@ -36,18 +40,14 @@
           | ${pkgs.jq}/bin/jq 'del(.keybinds)' \
           | ${pkgs.remarshal}/bin/json2toml > "$out"
       '';
-    in {
-      home.packages = [ternLauncher];
-      xdg.configFile."umbriel/config.toml".source =
-        (pkgs.formats.toml {}).generate "umbriel-config.toml"
-        {
-          include.files = ["${defaults}"];
-          include.optional.files = ["${hm.config.xdg.configHome}/umbriel/noctalia.toml"];
-          general.autostart = [
-            "noctalia"
-            "kdeconnect-indicator"
-            "1password --silent"
-          ];
+      settings = {
+        include.files = ["${defaults}"];
+        include.optional.files = ["${hm.config.xdg.configHome}/umbriel/noctalia.toml"];
+        general.autostart = [
+          "${lib.getExe noctaliaAutostart}"
+          "kdeconnect-indicator"
+          "1password --silent"
+        ];
           # One shared Tern daemon: the launcher restores its primary window
           # outside the pad before opening a secondary scratchpad frontend.
           # Only the secondary frontend inherits the pad's placement token.
@@ -63,6 +63,7 @@
           keybinds = import ./_umbriel-keybinds.nix {
             inherit lib;
             ternLauncher = lib.getExe ternLauncher;
+            shellMsg = lib.getExe shellMsgLauncher;
           };
           output = {
             eDP-1 = {
@@ -153,6 +154,15 @@
           # Shortcuts follow Leah's niri.kdl; Umbriel-specific approximations
           # are documented beside their bindings in _umbriel-keybinds.nix.
         };
+      in {
+        home.packages = [
+          ternLauncher
+          shellMsgLauncher
+          noctaliaAutostart
+        ];
+        xdg.configFile."umbriel/config.toml".source =
+          (pkgs.formats.toml {}).generate "umbriel-config.toml"
+          (lib.recursiveUpdate settings (import ./_pollen-umbriel.nix));
+      };
     };
-  };
 }

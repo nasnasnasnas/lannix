@@ -2,7 +2,31 @@
   inputs,
   lib,
   ...
-}: {
+}: let
+  # CPython 3.14.11 made python3.doc unbuildable: Doc/conf.py points
+  # html_search_scorer at a path relative to Doc/, but sphinx-hook runs
+  # sphinx-build from the source root. NixOS pulls python3.doc into every
+  # system path that has python3 (extraOutputsToInstall), so this breaks each
+  # host. Mirrors the upstream fix (https://github.com/NixOS/nixpkgs/pull/607275,
+  # backported to release-26.11 by https://github.com/NixOS/nixpkgs/pull/609762):
+  # https://github.com/NixOS/nixpkgs/issues/607229
+  # The nixos-26.11 channel head is still a349d4b3 (2026-12-09), which predates
+  # it. Remove this overlay once the nixpkgs input moves past the backport; it is
+  # identical to the upstream value, so leaving it in place is harmless.
+  # Only passthru.doc is replaced; python3's own derivation is unchanged.
+  pythonDocSearchScorerOverlay = _final: prev: {
+    python3 = prev.python3.overrideAttrs (_: {
+      passthru = prev.python3.passthru // {
+        doc = prev.python3.doc.overrideAttrs (_: {
+          preBuildSphinx =
+            if prev.python3.pythonAtLeast "3.14"
+            then "ln -s Doc/tools tools"
+            else null;
+        });
+      };
+    });
+  };
+in {
   # Helper functions for creating system / home-manager configurations
 
   options.flake.lib = lib.mkOption {
@@ -27,6 +51,7 @@
             # TODO: move these to somewhere that isn't here
             nix.settings.experimental-features = ["nix-command" "flakes"];
             nixpkgs.overlays = [
+              pythonDocSearchScorerOverlay
               (final: _prev:
                 (inputs.self.packages.${system} or {})
                 // {
@@ -68,6 +93,7 @@
             nix.settings.experimental-features = ["nix-command" "flakes"];
             nixpkgs.config.allowUnfree = true;
             nixpkgs.overlays = [
+              pythonDocSearchScorerOverlay
               (final: _prev:
                 (inputs.self.packages.${system} or {})
                 // {

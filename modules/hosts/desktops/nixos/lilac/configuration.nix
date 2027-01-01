@@ -4,7 +4,6 @@
       home-manager
       lavender # (adds leah user + home manager config)
       inputs.nix-flatpak.nixosModules.nix-flatpak
-      inputs.noctalia-greeter.nixosModules.default
     ];
 
     environment.systemPackages = with pkgs; [
@@ -167,14 +166,6 @@
       wayland.enable = true;
     };
     # services.displayManager.cosmic-greeter.enable = true;
-    services.displayManager.noctalia-greeter = {
-      enable = true;
-      package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      passwordless-sync-users = [ "lavender" ];
-
-      # Optional configuration
-      greeter-args = "--session Umbriel";
-    };
     hardware.i2c.enable = true;
     boot.loader.systemd-boot.memtest86.enable = true;
     boot.loader.grub.memtest86.enable = true;

@@ -64,10 +64,6 @@
     };
     lazyvim.url = "github:pfassina/lazyvim-nix";
     llm-agents.url = "github:numtide/llm-agents.nix";
-    luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     nirinit = {
       url = "github:amaanq/nirinit";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -94,6 +90,10 @@
     };
     omp.url = "github:can1357/oh-my-pi";
     opnix.url = "github:brizzbuzz/opnix";
+    pollen = {
+      url = "github:noctalia-dev/pollen";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     procon-scrape = {
       url = "github:nealol/procon-scrape";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -110,7 +110,6 @@
       url = "github:stencil-hq/tern";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    umbriel.url = "github:noctalia-dev/umbriel";
     winapps = {
       url = "github:winapps-org/winapps";
       inputs.nixpkgs.follows = "nixpkgs-unstable";

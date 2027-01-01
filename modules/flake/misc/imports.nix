@@ -29,8 +29,10 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    # Keep Umbriel's own nixpkgs lock so upstream's binary cache can match.
-    umbriel.url = "github:noctalia-dev/umbriel";
+    pollen = {
+      url = "github:noctalia-dev/pollen";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
 
     winapps = {
       url = "github:winapps-org/winapps";
