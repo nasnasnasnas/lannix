@@ -22,8 +22,10 @@
       
       services.dell-poweredge.fan-control = {
         enable = true;
-        fanSpeedPercent = 18;
-        addShellAlias = true;
+        maxFanSpeed = 45;
+        minFanSpeed = 16;
+        fanSpeedIncrement = 1;
+        refreshInterval = 1;
       };
 
       server-observability = {
