@@ -100,7 +100,14 @@
 
     services.bootvine.enable = true;
 
-    nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.default ];
+    nixpkgs.overlays = [
+      inputs.nix-cachyos-kernel.overlays.default
+      (_: prev: {
+        freecad = inputs.self.lib.withArch "x86-64-v3" prev prev.freecad {
+          inherit (prev) opencascade-occt;
+        };
+      })
+    ];
     boot.kernelPackages = pkgs.cachyosKernels."linuxPackages-cachyos-latest-lto-x86_64-v3";
 
     networking.networkmanager.enable = true;

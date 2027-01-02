@@ -35,6 +35,44 @@ in {
   };
 
   config.flake.lib = {
+    # Wrap a stdenv with `-march=${arch}` via cc-wrapper.
+    archStdenv = arch: pkgs: baseStdenv:
+      pkgs.stdenvAdapters.withCFlags ["-march=${arch}"] baseStdenv;
+
+    # Override a package (and selected deps) to compile C/C++ with `-march=${arch}`
+    # while keeping all other dependencies on cache.nixos.org.
+    withArch = arch: pkgs: pkg: deps: let
+      stdenv = inputs.self.lib.archStdenv arch pkgs pkgs.stdenv;
+      overrideDeps = builtins.mapAttrs (_: dep: dep.override {inherit stdenv;}) deps;
+    in
+      pkg.override ({inherit stdenv;} // overrideDeps);
+
+    # Override a Rust package to compile Rust with `-C target-cpu=${arch}` and
+    # C/C++ build-script deps with `-march=${arch}`.
+    withRustArch = arch: pkgs: pkg: let
+      stdenv = inputs.self.lib.archStdenv arch pkgs pkgs.stdenv;
+      hasStdenvOverride = pkg ? override && (pkg.override.__functionArgs or {}) ? stdenv;
+      base =
+        if hasStdenvOverride
+        then pkg.override {inherit stdenv;}
+        else pkg;
+      appendFlag = prev: flag:
+        lib.concatStringsSep " "
+        (lib.filter (s: s != "") [prev flag]);
+    in
+      base.overrideAttrs (old: let
+        oldEnv = old.env or {};
+      in {
+        env =
+          oldEnv
+          // {
+            RUSTFLAGS = appendFlag (oldEnv.RUSTFLAGS or "") "-C target-cpu=${arch}";
+          }
+          // lib.optionalAttrs (!hasStdenvOverride) {
+            NIX_CFLAGS_COMPILE = appendFlag (oldEnv.NIX_CFLAGS_COMPILE or "") "-march=${arch}";
+          };
+      });
+
     mkNixos = system: name: {
       ${name} = inputs.nixpkgs.lib.nixosSystem {
         modules = [
